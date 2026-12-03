@@ -1,7 +1,7 @@
 import { motion } from 'motion/react';
 import { ArrowLeft, X } from 'lucide-react';
 import { marked } from 'marked';
-import type { BlogPostMeta } from './BlogList';
+import type { BlogPostMeta } from '../../data/blogPosts';
 
 // Import all blog markdown files — add a new line here for each post
 const markdownFiles = import.meta.glob('/src/content/blog/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;

@@ -123,7 +123,7 @@ export function MyProcess({ onLearnMore }: { onLearnMore?: () => void }) {
                     lineHeight: '1.8'
                   }}
                 >
-                  As a Staff/Principle Product Designer, I help teams understand people, deeply and honestly, in the most complex technical or niche spaces. I use human-centered design, systems thinking, and AI-augmented insight to analyze problems clearly and build solutions responsibly.
+                  I help teams understand the people who use complex technical products. I bring research, systems thinking, and AI-assisted analysis together to make problems clearer and design responsibly.
                 </motion.p>
 
                 <motion.p

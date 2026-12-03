@@ -71,19 +71,5 @@
       "destination": "/work/rioja",
       "permanent": true
     }
-  ],
-  "rewrites": [
-    {
-      "source": "/about",
-      "destination": "/about.html"
-    },
-    {
-      "source": "/work/:slug",
-      "destination": "/work/:slug.html"
-    },
-    {
-      "source": "/((?!robots\\.txt$|sitemap\\.xml$|og-image\\.png$|about\\.html$|work/).*)",
-      "destination": "/index.html"
-    }
   ]
 }

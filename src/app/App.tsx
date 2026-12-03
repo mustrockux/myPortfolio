@@ -10,7 +10,8 @@ import { MyProcess } from './components/MyProcess';
 import { ProcessPage } from './components/ProcessPage';
 import { WhatShapesMe } from './components/WhatShapesMe';
 import { ContactForm } from './components/ContactForm';
-import { BlogList, type BlogPostMeta } from './components/BlogList';
+import { BlogList } from './components/BlogList';
+import { blogPosts } from '../data/blogPosts';
 import { BlogPost } from './components/BlogPost';
 import { featuredCaseStudies, projects, type Project } from '../data/projects';
 import { Seo } from '../seo/Seo';
@@ -32,16 +33,6 @@ export default function App() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const blogPosts: BlogPostMeta[] = [
-    {
-      id: 'designers-stop-thinking-in-screens',
-      title: 'Designers Should Stop Thinking in Screens',
-      subtitle: 'And other things I had to learn the hard way.',
-      date: 'July 2026',
-      readTime: '14 min read',
-      tags: ['Systems Thinking', 'Product Design', 'AI'],
-    },
-  ];
   const [hoveredNavItem, setHoveredNavItem] = useState<string | null>(null);
   const [showComingSoon, setShowComingSoon] = useState(false);
   const [showContactForm, setShowContactForm] = useState(false);
@@ -255,12 +246,7 @@ export default function App() {
         project.tags.some(tag => selectedFilters.includes(tag))
       );
 
-  const pageSeo = { ...getSeoPage(path) };
-  if (selectedPost) {
-    pageSeo.title = `${selectedPost.title} | Roxanne Mustafa`;
-    pageSeo.description = selectedPost.subtitle;
-    pageSeo.path = `/blog/${selectedPost.id}`;
-  }
+  const pageSeo = getSeoPage(path);
 
   return (
     <div className="min-h-screen bg-background">

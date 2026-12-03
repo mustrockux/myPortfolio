@@ -1,14 +1,7 @@
 import { motion } from 'motion/react';
 import { ArrowRight, X } from 'lucide-react';
 
-export interface BlogPostMeta {
-  id: string;
-  title: string;
-  subtitle: string;
-  date: string;
-  readTime: string;
-  tags: string[];
-}
+import type { BlogPostMeta } from '../../data/blogPosts';
 
 interface BlogListProps {
   posts: BlogPostMeta[];

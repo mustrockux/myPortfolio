@@ -1,8 +1,16 @@
+import { blogPosts } from '../data/blogPosts.ts'
+
 export const SITE_ORIGIN = 'https://www.roxannemustafa.com'
 
 export const PERSON_ID = `${SITE_ORIGIN}/#person`
 
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/roxannemustafa'
+
+export const RESUME_PDF_URL =
+  'https://drive.google.com/uc?export=download&id=1Ve2cCJFuauj3nz8dnvICKyQ0S-FEDVEG'
+
+export const RESUME_SUMMARY =
+  'Senior Staff / Principal Product Designer with 13 years of experience shaping AI-enabled developer tools, enterprise platforms, and observability. I lead design strategy across teams, build AI-assisted investigation workflows, and scale design systems that help teams adopt technical platforms.'
 
 export const OG_IMAGE_PATH = '/og-image.png'
 
@@ -38,7 +46,7 @@ export const ABOUT_DESCRIPTION = IDENTITY_DESCRIPTION
 export const ABOUT_BIO = [
   'Across her career, Roxanne has designed products and platforms for engineers, data teams, and technical organizations. Her work spans developer experience, machine learning and experimentation, application modernization, cloud infrastructure, and observability.',
   'She has worked across design leadership and senior individual contributor roles at organizations including Pivotal, VMware, Spotify, and Chronosphere. Her approach combines product strategy, systems thinking, user research, interaction design, and close collaboration with engineering and product teams.',
-  'More recently, she is a Senior Staff Product designer focusing on how AI changes the way engineers investigate systems, make decisions, and operate complex infrastructure, including knowledge graphs, AI-assisted troubleshooting, and new models for developer platforms, tooling and productivity.',
+  'Most recently, she was a Senior Staff Product Designer at Palo Alto Networks, following its acquisition of Chronosphere. Her work explored how AI can help engineers investigate problems, make decisions, and operate complex infrastructure.',
   'She is particularly interested in design problems where powerful technical systems need to become understandable, trustworthy, and actionable.',
 ] as const
 
@@ -154,7 +162,11 @@ export function workSlugForId(id: number): string {
   return page.slug
 }
 
-export const INDEXABLE_PATHS = ['/', '/about', ...CASE_STUDY_PATHS] as const
+export const INDEXABLE_PATHS = [
+  '/', '/about', '/resume', '/process', '/blog',
+  ...blogPosts.map(({ id }) => `/blog/${id}`),
+  ...CASE_STUDY_PATHS,
+] as const
 
 export interface SeoPage {
   path: string
@@ -202,8 +214,8 @@ export function getSeoPage(pathname: string): SeoPage {
   if (path === '/resume') {
     return {
       path: '/resume',
-      title: 'Resume | Roxanne Mustafa',
-      description: HOME_DESCRIPTION,
+      title: 'Résumé | Roxanne Mustafa',
+      description: RESUME_SUMMARY,
       ogType: 'website',
       jsonLd: [personJsonLd()],
     }
@@ -229,11 +241,12 @@ export function getSeoPage(pathname: string): SeoPage {
     }
   }
 
-  if (path.startsWith('/blog/')) {
+  const post = blogPosts.find(({ id }) => path === `/blog/${id}`)
+  if (post) {
     return {
       path,
-      title: 'Writing | Roxanne Mustafa',
-      description: HOME_DESCRIPTION,
+      title: `${post.title} | Roxanne Mustafa`,
+      description: post.subtitle,
       ogType: 'website',
       jsonLd: [personJsonLd()],
     }

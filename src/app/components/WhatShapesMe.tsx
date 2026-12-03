@@ -234,7 +234,7 @@ export function WhatShapesMe({ onClose, caseStudies }: WhatShapesMeProps) {
                       lineHeight: '1.8'
                     }}
                   >
-                    This work taught me how to collaborate in a creative and technical disciplines, how to operate within tight constraints, and what it means to deliver under pressure. These skills would later become foundational to my design practice.
+                    This work taught me how to collaborate across creative and technical disciplines, how to operate within tight constraints, and what it means to deliver under pressure. These skills would later become foundational to my design practice.
                   </p>
                 </div>
               </section>
@@ -290,7 +290,7 @@ export function WhatShapesMe({ onClose, caseStudies }: WhatShapesMeProps) {
                       lineHeight: '1.8'
                     }}
                   >
-                    Since then, I've taught user experience, consulted for Fortune 100 companies, and worked across startups and agencies of varying sizes. Today, I'm a Product Designer at an observability startup, collaborating closely with senior designers, engineers, product managers, and sales teams. The work is complex and highly cross-functional, requiring constant tradeoffs between human needs, technical constraints, and business goals—an environment where systems thinking and balance matter.
+                    Since then, I've taught user experience, consulted for Fortune 100 companies, and worked across startups and agencies of varying sizes. At Chronosphere, I worked with designers, engineers, product managers, and sales teams to make complex observability tools easier to use. That work meant weighing what engineers needed against what the technology and the business could support.
                   </p>
                 </div>
               </section>

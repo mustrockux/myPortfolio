@@ -10,7 +10,7 @@ export interface BlogPostMeta {
 export const blogPosts: BlogPostMeta[] = [
   {
     id: 'designers-stop-thinking-in-screens',
-    title: 'Designers Have to Think Beyond Screens',
+    title: 'Thinking Beyond Screens',
     subtitle: 'And other things I had to learn the hard way.',
     date: 'July 2026',
     readTime: '14 min read',

@@ -49,7 +49,8 @@ const projectRecords: ProjectRecord[] = [
   },
   {
     ...WORK_PREVIEWS.baton,
-    client: 'Design proposal',
+    client: 'XCOR · Design proposal',
+    year: '2026',
     tags: ['AI-Workflow', 'Data Visualization', 'Product Strategy', 'Visual Design'],
     workPreview: 'baton',
     images: [],

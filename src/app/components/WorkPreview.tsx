@@ -1,5 +1,5 @@
 import { useId, useRef } from 'react'
-import { useInView } from 'motion/react'
+import { useInView, useReducedMotion } from 'motion/react'
 import type { WorkPreviewKind } from '../../data/projects'
 import './work-preview.css'
 
@@ -7,7 +7,7 @@ const PALETTES = {
   haystack: ['#223750', '#11151f', '#48dbd4', '#a694ef'],
   synthetics: ['#123b34', '#071714', '#67e99b', '#54dce0'],
   integrations: ['#143e3b', '#091b1c', '#64e7ab', '#58b8eb'],
-  baton: ['#153576', '#0a1330', '#7eabff', '#cc9aff'],
+  baton: ['#2b1939', '#100e1a', '#e67ce4', '#80a5ff'],
 } as const
 
 function Signal({ d, color, delay = 0 }: { d: string; color: string; delay?: number }) {
@@ -90,37 +90,50 @@ function Integrations({ primary, secondary }: { primary: string; secondary: stri
   )
 }
 
-function Baton({ primary, secondary }: { primary: string; secondary: string }) {
+const batonRoute = 'M116 269L259 131 400 263 541 131 684 269'
+const agents = [[116, 269], [259, 131], [400, 263], [541, 131], [684, 269]]
+
+function Baton({ primary, secondary, animate }: { primary: string; secondary: string; animate: boolean }) {
   return (
     <>
-      <rect x="80" y="99" width="422" height="237" rx="19" fill="#101e3d" stroke={primary} strokeOpacity=".4" strokeWidth="2" />
-      <rect x="285" y="117" width="100" height="199" rx="9" fill={secondary} fillOpacity=".12" stroke={secondary} strokeOpacity=".43" strokeDasharray="4 6" />
-      {[150, 216, 282].map((y, i) => (
-        <g key={y}>
-          <path d={`M109 ${y}H471`} stroke={primary} strokeOpacity=".31" strokeWidth="2" />
-          <rect x={306 + i * 14} y={y - 7} width={40 - i * 4} height="14" rx="7" fill={i === 1 ? primary : secondary} />
-          <circle cx={i % 2 ? 186 : 428} cy={y} r="5" fill={primary} fillOpacity=".61" />
+      <Signal d={batonRoute} color={secondary} />
+      {agents.map(([x, y], i) => {
+        const color = i % 2 ? secondary : primary
+        return (
+          <g key={x} transform={`translate(${x} ${y})`}>
+            <circle r="31" fill="#181422" stroke={color} strokeWidth="2" strokeOpacity=".4" />
+            <circle r="19" fill={color} fillOpacity=".19" stroke={color} strokeWidth="2" />
+            <path d="M-6 1h1m10 0h1" stroke={color} strokeWidth="4" strokeLinecap="round" />
+          </g>
+        )
+      })}
+      <g data-baton-token transform={animate ? undefined : 'translate(116 269) rotate(-44)'}>
+        {animate && (
+          <animateMotion path={batonRoute} rotate="auto" begin="indefinite" dur="4.75s" fill="freeze" calcMode="linear"
+            ref={(node) => { if (node) (node as SVGAnimationElement).beginElement() }}
+            keyPoints="0;0;.252;.252;.5;.5;.748;.748;1;1"
+            keyTimes="0;.07;.235;.29;.455;.51;.675;.73;.9;1" />
+        )}
+        <g transform="translate(0 -25)">
+          <rect x="-25" y="-8" width="50" height="16" rx="8" fill={primary} opacity=".35" style={{ filter: 'blur(5px)' }} />
+          <rect x="-21" y="-6" width="42" height="12" rx="6" fill={primary} />
+          <path d="M-12-2H9" fill="none" stroke="#fff0fe" strokeWidth="1.6" strokeLinecap="round" />
         </g>
-      ))}
-      <Signal d="M348 150C440 150 453 200 551 212" color={secondary} />
-      <Signal d="M329 216H551" color={primary} delay={0.27} />
-      <Signal d="M365 282C440 282 457 229 551 222" color={secondary} delay={0.54} />
-      <rect x="551" y="158" width="168" height="118" rx="16" fill="#17274e" stroke={primary} strokeOpacity=".8" strokeWidth="2" />
-      <path d="M579 190h82m-82 26h108m-108 27h69" fill="none" stroke={primary} strokeWidth="4" strokeOpacity=".66" strokeLinecap="round" />
-      <circle cx="579" cy="190" r="4" fill={secondary} />
-      <Label x={288} y={378}>RELATED SIGNALS</Label><Label x={635} y={378}>SHARED CONTEXT</Label>
+      </g>
+      <Label x={400} y={378}>MAKING EVERY CHANGE OBSERVABLE</Label>
     </>
   )
 }
 
-const visuals = { haystack: Haystack, synthetics: Synthetics, integrations: Integrations, baton: Baton }
+const visuals = { haystack: Haystack, synthetics: Synthetics, integrations: Integrations }
 
 export function WorkPreview({ kind }: { kind: WorkPreviewKind }) {
   const id = useId()
   const ref = useRef<SVGSVGElement>(null)
   const inView = useInView(ref, { amount: 0.25 })
+  const reduceMotion = useReducedMotion()
   const [light, dark, primary, secondary] = PALETTES[kind]
-  const Visual = visuals[kind]
+  const Visual = kind === 'baton' ? null : visuals[kind]
 
   return (
     <svg ref={ref} aria-hidden="true" focusable="false" viewBox="0 0 800 450"
@@ -136,7 +149,9 @@ export function WorkPreview({ kind }: { kind: WorkPreviewKind }) {
       </defs>
       <rect width="800" height="450" fill={`url(#${id}-background)`} />
       <rect width="800" height="450" fill={`url(#${id}-grid)`} />
-      <Visual primary={primary} secondary={secondary} />
+      {Visual
+        ? <Visual primary={primary} secondary={secondary} />
+        : <Baton primary={primary} secondary={secondary} animate={inView && !reduceMotion} />}
     </svg>
   )
 }

@@ -85,7 +85,7 @@ export const WORK_PREVIEWS = {
   },
   baton: {
     id: 14, slug: 'baton', title: 'Baton',
-    description: 'An AI-assisted workflow prototype that brings related signals together so engineers can understand what changed.',
+    description: 'Making every change observable: a proposed agent workflow that carries context from code changes into observability.',
   },
 } as const
 

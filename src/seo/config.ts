@@ -39,7 +39,10 @@ export const HOME_POSITIONING =
 export const HOME_INTRO =
   'I design complex technical products for engineers and enterprise teams. My work spans AI, developer tools, observability, machine learning, and infrastructure, turning technically dense systems into products people can understand and act on.'
 
-export const ABOUT_TITLE = 'About Roxanne Mustafa | Staff Product Designer'
+export const ABOUT_LABEL = 'About'
+export const CONTACT_LABEL = 'Contact'
+
+export const ABOUT_TITLE = `${ABOUT_LABEL} | Roxanne Mustafa`
 
 export const ABOUT_DESCRIPTION = IDENTITY_DESCRIPTION
 

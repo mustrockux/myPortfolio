@@ -3,7 +3,7 @@ import { X } from 'lucide-react';
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import type { Project } from '../../data/projects';
-import { ABOUT_BIO, workPath } from '../../seo/config';
+import { ABOUT_BIO, ABOUT_LABEL, workPath } from '../../seo/config';
 import conferenceImage from 'figma:asset/d231690d168aace877e3590ec36899953d768ba4.png';
 import audioEngineeringImage from 'figma:asset/0179ede01c91262d3f5550b376a8f81b794d6ec9.png';
 import designWorkshopImage from 'figma:asset/ef0510e639a02617380b3548f142a950929c046c.png';
@@ -106,21 +106,26 @@ export function WhatShapesMe({ onClose, caseStudies }: WhatShapesMeProps) {
           
           {/* Left column - page title */}
           <div className="lg:col-span-4 order-1">
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="text-[#e67ce4] lg:sticky lg:top-32"
-              style={{ 
-                fontFamily: '"EB Garamond", Georgia, serif',
-                fontSize: '48px',
-                lineHeight: '1.4',
-                fontWeight: 400
-              }}
-            >
-              Redesigning A Life
-            </motion.h1>
+            <div className="lg:sticky lg:top-32">
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8 }}
+                className="text-[#e67ce4]"
+                style={{
+                  fontFamily: '"EB Garamond", Georgia, serif',
+                  fontSize: '48px',
+                  lineHeight: '1.4',
+                  fontWeight: 400
+                }}
+              >
+                {ABOUT_LABEL}
+              </motion.h1>
+              <p className="text-xl text-muted-foreground" style={{ fontFamily: '"EB Garamond", Georgia, serif' }}>
+                Redesigning a Life
+              </p>
+            </div>
           </div>
 
           {/* Right column - Content */}

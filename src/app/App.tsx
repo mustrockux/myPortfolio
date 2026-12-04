@@ -16,6 +16,8 @@ import { BlogPost } from './components/BlogPost';
 import { featuredCaseStudies, projects, type Project } from '../data/projects';
 import { Seo } from '../seo/Seo';
 import {
+  ABOUT_LABEL,
+  CONTACT_LABEL,
   HOME_FOCUS_AREAS,
   HOME_H1,
   LINKEDIN_URL,
@@ -273,7 +275,7 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* What Shapes Me Page - Full Screen Overlay */}
+      {/* About page overlay */}
       <AnimatePresence>
         {showWhatShapesMe && (
           <WhatShapesMe
@@ -475,7 +477,7 @@ export default function App() {
                     setTimeout(() => goToHomeSection('about'), 300);
                   }}
                 >
-                  ABOUT ME
+                  {ABOUT_LABEL.toUpperCase()}
                 </motion.a>
                 <motion.a
                   whileHover={{ x: 8, color: 'hsl(301, 68%, 69%)' }}
@@ -495,7 +497,7 @@ export default function App() {
                     }, 300); // Wait for menu close animation
                   }}
                 >
-                  CONTACT ME
+                  {CONTACT_LABEL.toUpperCase()}
                 </motion.a>
                 <motion.a
                   whileHover={{ x: 8, color: 'hsl(301, 68%, 69%)' }}
@@ -743,7 +745,7 @@ export default function App() {
                 onFocus={() => setHoveredNavItem('about')}
                 onBlur={() => setHoveredNavItem(null)}
               >
-                ABOUT ME
+                {ABOUT_LABEL.toUpperCase()}
                 <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[hsl(301,68%,69%)] group-hover:w-full transition-all duration-100"></span>
               </motion.a>
               <motion.a
@@ -761,7 +763,7 @@ export default function App() {
                 onFocus={() => setHoveredNavItem('contact')}
                 onBlur={() => setHoveredNavItem(null)}
               >
-                CONTACT ME
+                {CONTACT_LABEL.toUpperCase()}
                 <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[hsl(301,68%,69%)] group-hover:w-full transition-all duration-100"></span>
               </motion.a>
               <motion.a
@@ -916,7 +918,7 @@ export default function App() {
           )}
         </AnimatePresence>
 
-        {/* About Me Section */}
+        {/* About Section */}
         <AnimatePresence mode="wait">
           {showHomeHero && (
             <motion.section
@@ -944,7 +946,7 @@ export default function App() {
                         fontWeight: 700
                       }}
                     >
-                      ABOUT ME
+                      {ABOUT_LABEL.toUpperCase()}
                     </h2>
                   </div>
 
@@ -961,7 +963,7 @@ export default function App() {
                         fontWeight: 700
                       }}
                     >
-                      ABOUT ME
+                      {ABOUT_LABEL.toUpperCase()}
                     </h2>
                     <motion.h2
                       initial={{ opacity: 0, y: 20 }}
@@ -1077,7 +1079,7 @@ export default function App() {
                       fontWeight: 700
                     }}
                   >
-                    CONTACT ME
+                    {CONTACT_LABEL.toUpperCase()}
                   </h2>
                 </div>
 
@@ -1094,7 +1096,7 @@ export default function App() {
                       fontWeight: 700
                     }}
                   >
-                    CONTACT ME
+                    {CONTACT_LABEL.toUpperCase()}
                   </h2>
                   <motion.h2
                     initial={{ opacity: 0, y: 20 }}

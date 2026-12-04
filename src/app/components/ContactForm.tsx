@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from "motion/react";
 import { X, Send, Loader2, CheckCircle } from "lucide-react";
 import { useState } from "react";
+import { CONTACT_LABEL } from "../../seo/config";
 
 interface ContactFormProps {
   isOpen: boolean;
@@ -84,7 +85,7 @@ export function ContactForm({ isOpen, onClose }: ContactFormProps) {
                   letterSpacing: '0.1em'
                 }}
               >
-                CONTACT ME
+                {CONTACT_LABEL.toUpperCase()}
               </h2>
               <button
                 onClick={handleClose}

@@ -10,17 +10,22 @@ import { MyProcess } from './components/MyProcess';
 import { ProcessPage } from './components/ProcessPage';
 import { WhatShapesMe } from './components/WhatShapesMe';
 import { ContactForm } from './components/ContactForm';
-import { BlogList, type BlogPostMeta } from './components/BlogList';
+import { BlogList } from './components/BlogList';
+import { blogPosts } from '../data/blogPosts';
 import { BlogPost } from './components/BlogPost';
 import { featuredCaseStudies, projects, type Project } from '../data/projects';
 import { Seo } from '../seo/Seo';
 import {
+  ABOUT_LABEL,
+  CONTACT_LABEL,
+  IDEAS_LABEL,
   HOME_FOCUS_AREAS,
   HOME_H1,
   LINKEDIN_URL,
   getSeoPage,
   workPath,
 } from '../seo/config';
+import ideasIcon from '../assets/ideas-hero-icon.svg';
 import balanceIcon from 'figma:asset/92bce02428686bcce9c41d88339ae8a5646ebba0.png';
 import penIcon from "figma:asset/6cd455197da7d4377698c1048f1f62600c81c809.png";
 import processIcon from "figma:asset/69f971fcb27c459905b38880b1dd3f5e80470fc3.png";
@@ -32,16 +37,6 @@ export default function App() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const blogPosts: BlogPostMeta[] = [
-    {
-      id: 'designers-stop-thinking-in-screens',
-      title: 'Designers Should Stop Thinking in Screens',
-      subtitle: 'And other things I had to learn the hard way.',
-      date: 'July 2026',
-      readTime: '14 min read',
-      tags: ['Systems Thinking', 'Product Design', 'AI'],
-    },
-  ];
   const [hoveredNavItem, setHoveredNavItem] = useState<string | null>(null);
   const [showComingSoon, setShowComingSoon] = useState(false);
   const [showContactForm, setShowContactForm] = useState(false);
@@ -223,6 +218,7 @@ export default function App() {
 
   const navIcons: Record<string, string> = {
     'work': penIcon,
+    'ideas': ideasIcon,
     'process': processIcon,
     'about': silhouetteIcon,
     'contact': envelopeIcon,
@@ -255,12 +251,7 @@ export default function App() {
         project.tags.some(tag => selectedFilters.includes(tag))
       );
 
-  const pageSeo = { ...getSeoPage(path) };
-  if (selectedPost) {
-    pageSeo.title = `${selectedPost.title} | Roxanne Mustafa`;
-    pageSeo.description = selectedPost.subtitle;
-    pageSeo.path = `/blog/${selectedPost.id}`;
-  }
+  const pageSeo = getSeoPage(path);
 
   return (
     <div className="min-h-screen bg-background">
@@ -285,7 +276,7 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* What Shapes Me Page - Full Screen Overlay */}
+      {/* About page overlay */}
       <AnimatePresence>
         {showWhatShapesMe && (
           <WhatShapesMe
@@ -454,7 +445,7 @@ export default function App() {
                     }, 300); // Wait for menu close animation
                   }}
                 >
-                  MY PROCESS
+                  PROCESS
                 </motion.a>
                 <motion.a
                   whileHover={{ x: 8, color: 'hsl(301, 68%, 69%)' }}
@@ -474,7 +465,7 @@ export default function App() {
                     }, 300); // Wait for menu close animation
                   }}
                 >
-                  MY WORK
+                  WORK
                 </motion.a>
                 <motion.a
                   whileHover={{ x: 8, color: 'hsl(301, 68%, 69%)' }}
@@ -487,7 +478,7 @@ export default function App() {
                     setTimeout(() => goToHomeSection('about'), 300);
                   }}
                 >
-                  ABOUT ME
+                  {ABOUT_LABEL.toUpperCase()}
                 </motion.a>
                 <motion.a
                   whileHover={{ x: 8, color: 'hsl(301, 68%, 69%)' }}
@@ -507,7 +498,7 @@ export default function App() {
                     }, 300); // Wait for menu close animation
                   }}
                 >
-                  CONTACT ME
+                  {CONTACT_LABEL.toUpperCase()}
                 </motion.a>
                 <motion.a
                   whileHover={{ x: 8, color: 'hsl(301, 68%, 69%)' }}
@@ -520,7 +511,7 @@ export default function App() {
                     setTimeout(() => navigate('/blog'), 300);
                   }}
                 >
-                  MY WRITING
+                  {IDEAS_LABEL.toUpperCase()}
                 </motion.a>
                 <motion.a
                   whileHover={{ x: 8, color: 'hsl(301, 68%, 69%)' }}
@@ -533,7 +524,7 @@ export default function App() {
                     setTimeout(() => navigate('/resume'), 300);
                   }}
                 >
-                  MY RESUME
+                  RÉSUMÉ
                 </motion.a>
               </nav>
             </motion.div>
@@ -618,12 +609,14 @@ export default function App() {
                   {hoveredNavItem && (
                     <motion.div
                       key={hoveredNavItem}
+                      data-hero-icon={hoveredNavItem}
+                      aria-hidden="true"
                       initial={{ opacity: 0, scale: 0.8 }}
                       animate={{ 
                         opacity: 0.4, 
                         scale: [1, 1.03, 1]
                       }}
-                      exit={{ opacity: 0, scale: 0.8 }}
+                      exit={{ opacity: 0, scale: 0.8, transition: { duration: 0.25, ease: "easeOut" } }}
                       transition={{ 
                         opacity: { duration: 0.6, ease: "easeOut" },
                         scale: { 
@@ -714,8 +707,10 @@ export default function App() {
                 }}
                 onMouseEnter={() => setHoveredNavItem('process')}
                 onMouseLeave={() => setHoveredNavItem(null)}
+                onFocus={() => setHoveredNavItem('process')}
+                onBlur={() => setHoveredNavItem(null)}
               >
-                MY PROCESS
+                PROCESS
                 <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[hsl(301,68%,69%)] group-hover:w-full transition-all duration-100"></span>
               </motion.a>
               <motion.a
@@ -730,8 +725,10 @@ export default function App() {
                 }}
                 onMouseEnter={() => setHoveredNavItem('work')}
                 onMouseLeave={() => setHoveredNavItem(null)}
+                onFocus={() => setHoveredNavItem('work')}
+                onBlur={() => setHoveredNavItem(null)}
               >
-                MY WORK
+                WORK
                 <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[hsl(301,68%,69%)] group-hover:w-full transition-all duration-100"></span>
               </motion.a>
               <motion.a
@@ -746,8 +743,10 @@ export default function App() {
                 }}
                 onMouseEnter={() => setHoveredNavItem('about')}
                 onMouseLeave={() => setHoveredNavItem(null)}
+                onFocus={() => setHoveredNavItem('about')}
+                onBlur={() => setHoveredNavItem(null)}
               >
-                ABOUT ME
+                {ABOUT_LABEL.toUpperCase()}
                 <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[hsl(301,68%,69%)] group-hover:w-full transition-all duration-100"></span>
               </motion.a>
               <motion.a
@@ -762,8 +761,10 @@ export default function App() {
                 }}
                 onMouseEnter={() => setHoveredNavItem('contact')}
                 onMouseLeave={() => setHoveredNavItem(null)}
+                onFocus={() => setHoveredNavItem('contact')}
+                onBlur={() => setHoveredNavItem(null)}
               >
-                CONTACT ME
+                {CONTACT_LABEL.toUpperCase()}
                 <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[hsl(301,68%,69%)] group-hover:w-full transition-all duration-100"></span>
               </motion.a>
               <motion.a
@@ -779,8 +780,10 @@ export default function App() {
                 }}
                 onMouseEnter={() => setHoveredNavItem('resume')}
                 onMouseLeave={() => setHoveredNavItem(null)}
+                onFocus={() => setHoveredNavItem('resume')}
+                onBlur={() => setHoveredNavItem(null)}
               >
-                MY RESUME
+                RÉSUMÉ
                 <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[hsl(301,68%,69%)] group-hover:w-full transition-all duration-100"></span>
               </motion.a>
               <motion.a
@@ -794,8 +797,12 @@ export default function App() {
                   setHoveredNavItem(null);
                   navigate('/blog');
                 }}
+                onMouseEnter={() => setHoveredNavItem('ideas')}
+                onMouseLeave={() => setHoveredNavItem(null)}
+                onFocus={() => setHoveredNavItem('ideas')}
+                onBlur={() => setHoveredNavItem(null)}
               >
-                MY WRITING
+                {IDEAS_LABEL.toUpperCase()}
                 <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[hsl(301,68%,69%)] group-hover:w-full transition-all duration-100"></span>
               </motion.a>
             </div>
@@ -840,7 +847,7 @@ export default function App() {
                       fontWeight: 700
                     }}
                   >
-                    MY WORK
+                    WORK
                   </h2>
                 </motion.div>
                 
@@ -912,7 +919,7 @@ export default function App() {
           )}
         </AnimatePresence>
 
-        {/* About Me Section */}
+        {/* About Section */}
         <AnimatePresence mode="wait">
           {showHomeHero && (
             <motion.section
@@ -940,7 +947,7 @@ export default function App() {
                         fontWeight: 700
                       }}
                     >
-                      ABOUT ME
+                      {ABOUT_LABEL.toUpperCase()}
                     </h2>
                   </div>
 
@@ -957,7 +964,7 @@ export default function App() {
                         fontWeight: 700
                       }}
                     >
-                      ABOUT ME
+                      {ABOUT_LABEL.toUpperCase()}
                     </h2>
                     <motion.h2
                       initial={{ opacity: 0, y: 20 }}
@@ -1073,7 +1080,7 @@ export default function App() {
                       fontWeight: 700
                     }}
                   >
-                    CONTACT ME
+                    {CONTACT_LABEL.toUpperCase()}
                   </h2>
                 </div>
 
@@ -1090,7 +1097,7 @@ export default function App() {
                       fontWeight: 700
                     }}
                   >
-                    CONTACT ME
+                    {CONTACT_LABEL.toUpperCase()}
                   </h2>
                   <motion.h2
                     initial={{ opacity: 0, y: 20 }}

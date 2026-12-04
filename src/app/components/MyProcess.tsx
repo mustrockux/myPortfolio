@@ -36,7 +36,7 @@ export function MyProcess({ onLearnMore }: { onLearnMore?: () => void }) {
                 letterSpacing: '0.1em'
               }}
             >
-              MY PROCESS
+              PROCESS
             </h2>
           </div>
 
@@ -52,7 +52,7 @@ export function MyProcess({ onLearnMore }: { onLearnMore?: () => void }) {
                 letterSpacing: '0.1em'
               }}
             >
-              MY PROCESS
+              PROCESS
             </h2>
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
@@ -123,7 +123,7 @@ export function MyProcess({ onLearnMore }: { onLearnMore?: () => void }) {
                     lineHeight: '1.8'
                   }}
                 >
-                  As a Staff/Principle Product Designer, I help teams understand people, deeply and honestly, in the most complex technical or niche spaces. I use human-centered design, systems thinking, and AI-augmented insight to analyze problems clearly and build solutions responsibly.
+                  I help teams understand the people who use complex technical products. I bring research, systems thinking, and AI-assisted analysis together to make problems clearer and design responsibly.
                 </motion.p>
 
                 <motion.p
@@ -148,7 +148,7 @@ export function MyProcess({ onLearnMore }: { onLearnMore?: () => void }) {
                   transition={{ duration: 0.6, delay: 0.5 }}
                   className="flex flex-row gap-4 sm:gap-8 items-start w-full justify-between sm:justify-start"
                 >
-                  {/* Primary Button - View My Work */}
+                  {/* Primary Button - View Work */}
                   <motion.button
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
@@ -163,7 +163,7 @@ export function MyProcess({ onLearnMore }: { onLearnMore?: () => void }) {
                       letterSpacing: '0.1em'
                     }}
                   >
-                    MY WORK
+                    WORK
                     <ChevronDown 
                       size={16} 
                       className="group-hover:translate-y-1 transition-transform duration-300"

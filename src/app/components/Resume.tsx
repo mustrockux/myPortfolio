@@ -1,384 +1,186 @@
-import { motion } from "motion/react";
-import { X } from "lucide-react";
+import { ArrowDownToLine, X } from 'lucide-react';
+import { motion } from 'motion/react';
+import { LINKEDIN_URL, RESUME_PDF_URL, RESUME_SUMMARY } from '../../seo/config';
 
-interface ResumeProps {
-  onClose: () => void;
-}
+const experience = [
+  {
+    dates: 'Apr 2023–Oct 2026',
+    company: 'Palo Alto Networks (formerly Chronosphere) · XCOR',
+    title: 'Senior Staff Product Designer',
+    details: [
+      'Led UX for Trace Control Plane, Synthetics, and Integrations Hub, supporting competitive takeouts, tracing deals, and a $2.8M total contract value account expansion.',
+      'Designed head- and tail-sampling configurations that reduced trace volume by 68–75% while retaining 100% of critical error data.',
+      'Led enterprise onboarding UX, cutting time to value from hours to minutes and supporting the migration of 866 users, 3,200+ monitors, and 497+ dashboards.',
+      'Led the redesign of Trace Explorer, the Waterfall UI, and Differential Diagnosis (DDx), automating root-cause analysis and removing manual query construction for on-call engineers.',
+    ],
+  },
+  {
+    dates: 'Sep 2021–Jan 2023',
+    company: 'Spotify Data & Insights',
+    title: 'Design Manager',
+    details: [
+      'Managed eight designers across ML Platform, Experimentation, Analytics, and Governance.',
+      'Established UX metrics, practice maturity, and ecosystem frameworks.',
+    ],
+  },
+  {
+    dates: 'Jan 2020–Aug 2021',
+    company: 'VMware (formerly Pivotal) · Tanzu App Transformer',
+    title: 'Design Lead',
+    details: [
+      'Led UX for the modernization platform.',
+      'Built enterprise workflows that laid the groundwork for AI-driven automation.',
+    ],
+  },
+  {
+    dates: 'Jul 2019–Jan 2020',
+    company: 'VMware (formerly Pivotal) · Pivotal Tracker',
+    title: 'Design Lead, Manager',
+    details: [
+      'Defined and executed design and product strategy for the Program Portfolio.',
+      'Led design strategy and process for three product designers, establishing shared design patterns across product teams.',
+    ],
+  },
+  {
+    dates: 'Sep 2015–Jul 2019',
+    company: 'Pivotal Labs',
+    title: 'Senior Product Designer, Consultant, People Manager',
+    details: [
+      'Coached Fortune 500 client teams in agile and lean methods.',
+      'Created low- and high-fidelity prototypes to meet user and business goals.',
+      'Managed designers, product managers, and engineers and communicated their growth to leadership.',
+    ],
+  },
+  {
+    dates: 'May 2014–Aug 2015',
+    company: 'Nickelfish IDM / Endava',
+    title: 'Senior User Experience Designer',
+    details: ['Designed native apps and responsive web experiences for consumer-facing and internal products.'],
+  },
+];
 
-export function Resume({ onClose }: ResumeProps) {
+const expertise = [
+  'AI-augmented design', 'Agentic workflows', 'Distributed tracing and root-cause analysis',
+  'Observability', 'Data visualization', 'Developer and platform UX',
+  'AI-augmented research, synthesis, and insights', 'Design strategy and leadership',
+  'Stakeholder and contextual interviews',
+];
+
+const projects = [
+  ['AI evaluation app', 'Independent exploration of evaluation workflows for AI-enabled systems.'],
+  ['Braintrust experimentation', 'Independent experimentation with AI evaluation tooling.'],
+  ['Change Agent', 'Proposal for a code review tool to improve pull request reviews and time to production.'],
+  ['Knowunity', 'Teaching app with voice recall.'],
+];
+
+const tools = [
+  'Cursor', 'Claude Code', 'Google Gemini', 'NotebookLM', 'Figma', 'Figma Make',
+  'FigJam', 'Miro', 'Mural', 'Adobe Suite', 'GitHub', 'Vercel', 'HTML', 'CSS',
+  'SQL', 'Excel', 'Google Sheets', 'Tableau',
+];
+
+const sectionHeading = 'mb-5 border-b border-border pb-2 text-sm font-black tracking-widest uppercase';
+const serif = { fontFamily: '"EB Garamond", Georgia, serif' };
+
+export function Resume({ onClose }: { onClose: () => void }) {
   return (
-    <motion.div
+    <motion.article
+      aria-labelledby="resume-title"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.6 }}
-      className="min-h-screen pt-32 pb-24 px-8 md:px-16"
+      className="mx-auto min-h-screen max-w-[1200px] px-6 pt-24 pb-20 sm:px-10 lg:px-16"
+      style={{ fontFamily: 'var(--font-lato)' }}
     >
-      <div className="max-w-[1400px] mx-auto">
-        {/* Close Button */}
-        <motion.button
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          onClick={onClose}
-          className="fixed top-24 right-8 md:right-16 z-50 w-12 h-12 rounded-full border-2 border-foreground flex items-center justify-center hover:bg-foreground hover:text-background transition-all duration-300"
-          aria-label="Close resume"
-        >
-          <X className="w-5 h-5" />
-        </motion.button>
-
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          className="mb-16 pb-8 border-b border-border"
-        >
-          <h2 
-            className="mb-6"
-            style={{
-              fontFamily: '"EB Garamond", Georgia, serif',
-              fontSize: '48px',
-              fontWeight: 400,
-              letterSpacing: '0.05em',
-              color: '#e67ce4'
-            }}
+      <header className="mb-12 border-b border-border pb-8">
+        <div className="flex items-center justify-between gap-4">
+          <p className="text-xs font-black tracking-widest uppercase">Résumé</p>
+          <button
+            type="button"
+            onClick={onClose}
+            className="flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border hover:border-foreground focus-visible:outline-2 focus-visible:outline-offset-4"
+            aria-label="Close résumé"
           >
-            ROXANNE MUSTAFA
-          </h2>
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-foreground"
-            style={{
-              fontFamily: '"EB Garamond", Georgia, serif',
-              fontSize: '20px',
-              lineHeight: '1.8'
-            }}
+            <X size={19} />
+          </button>
+        </div>
+        <h1 id="resume-title" className="mt-2 text-4xl leading-tight sm:text-6xl" style={serif}>Roxanne Mustafa</h1>
+        <p className="mt-4 max-w-3xl text-lg leading-relaxed sm:text-xl" style={serif}>{RESUME_SUMMARY}</p>
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a
+            href={RESUME_PDF_URL}
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-current px-4 text-sm font-bold hover:bg-foreground hover:text-background focus-visible:outline-2 focus-visible:outline-offset-4"
           >
-            I am a Staff Product Designer specializing in AI-enabled developer tools, complex UX systems, and enterprise SaaS PLG. My expertise includes assisted workflows, observability, platform UX and cross functional leadership.
-          </motion.p>
-        </motion.div>
+            <ArrowDownToLine aria-hidden="true" size={16} />
+            Download résumé (PDF)
+          </a>
+          <a className="text-sm underline underline-offset-4" href={LINKEDIN_URL}>LinkedIn</a>
+        </div>
+      </header>
 
-        <div className="grid md:grid-cols-3 gap-16">
-          {/* Left Column - Main Content */}
-          <div className="md:col-span-2 space-y-12">
-            {/* Relevant Experience */}
-            <motion.section
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.5 }}
-            >
-              <h2 
-                className="mb-8"
-                style={{
-                  fontFamily: 'var(--font-lato)',
-                  fontSize: '18px',
-                  fontWeight: 900,
-                  letterSpacing: '0.1em',
-                  color: '#e67ce4'
-                }}
-              >
-                RELEVANT EXPERIENCE
-              </h2>
-              
-              <div className="space-y-10">
-                {/* Chronosphere */}
-                <div className="group">
-                  <div className="flex flex-wrap justify-between items-baseline mb-3 gap-2">
-                    <div>
-                      <span className="text-sm text-muted-foreground">Apr 2023-present</span>
-                      <h3 className="inline ml-4" style={{ fontFamily: 'var(--font-lato)', fontWeight: 700, color: '#e67ce4' }}>
-                        Chronosphere
-                      </h3>
-                    </div>
-                    <span className="text-sm italic text-muted-foreground">Staff Product Designer</span>
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <div className="space-y-12">
+          <section aria-labelledby="resume-experience">
+            <h2 id="resume-experience" className={sectionHeading}>Relevant experience</h2>
+            <div className="space-y-8">
+              {experience.map(({ dates, company, title, details }) => (
+                <div key={company}>
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <h3 className="font-bold">{company}</h3>
+                    <p className="text-sm text-muted-foreground">{dates}</p>
                   </div>
-                  <ul className="space-y-2 text-foreground leading-relaxed">
-                    <li className="pl-4 border-l-2 border-transparent hover:border-[#e67ce4] transition-colors duration-300">
-                      Creating strategy for onboarding experience and data-led PLG.
-                    </li>
-                    <li className="pl-4 border-l-2 border-transparent hover:border-[#e67ce4] transition-colors duration-300">
-                      Led Design for Distributed Tracing, Control Plane. Redesigned RCA model flows & created foundations for AI-assisted diagnostics.
-                    </li>
+                  <p className="mt-1 text-sm italic">{title}</p>
+                  <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed sm:text-base">
+                    {details.map((detail) => <li key={detail}>{detail}</li>)}
                   </ul>
                 </div>
+              ))}
+            </div>
+          </section>
 
-                {/* Spotify */}
-                <div className="group">
-                  <div className="flex flex-wrap justify-between items-baseline mb-3 gap-2">
-                    <div>
-                      <span className="text-sm text-muted-foreground">Sep 2021-Jan 2023</span>
-                      <h3 className="inline ml-4" style={{ fontFamily: 'var(--font-lato)', fontWeight: 700, color: '#e67ce4' }}>
-                        Spotify Data & Insights
-                      </h3>
-                    </div>
-                    <span className="text-sm italic text-muted-foreground">Design Manager</span>
-                  </div>
-                  <ul className="space-y-2 text-foreground leading-relaxed">
-                    <li className="pl-4 border-l-2 border-transparent hover:border-[#e67ce4] transition-colors duration-300">
-                      Managed 8 designers across ML Platform, Experimentation, Analytics, and Governance.
-                    </li>
-                    <li className="pl-4 border-l-2 border-transparent hover:border-[#e67ce4] transition-colors duration-300">
-                      Established UX metrics, practice maturity, and ecosystem frameworks.
-                    </li>
-                  </ul>
-                </div>
-
-                {/* VMware Tanzu */}
-                <div className="group">
-                  <div className="flex flex-wrap justify-between items-baseline mb-3 gap-2">
-                    <div>
-                      <span className="text-sm text-muted-foreground">Jan 2020-Aug 2021</span>
-                      <h3 className="inline ml-4" style={{ fontFamily: 'var(--font-lato)', fontWeight: 700, color: '#e67ce4' }}>
-                        VMware Tanzu Application Modernization
-                      </h3>
-                    </div>
-                    <span className="text-sm italic text-muted-foreground">Design Lead, Staff Product Designer</span>
-                  </div>
-                  <ul className="space-y-2 text-foreground leading-relaxed">
-                    <li className="pl-4 border-l-2 border-transparent hover:border-[#e67ce4] transition-colors duration-300">
-                      Led modernization platform UX.
-                    </li>
-                    <li className="pl-4 border-l-2 border-transparent hover:border-[#e67ce4] transition-colors duration-300">
-                      Built multi-layer enterprise journeys enabling future AI-driven automation pathways.
-                    </li>
-                  </ul>
-                </div>
-
-                {/* VMware Pivotal Tracker */}
-                <div className="group">
-                  <div className="flex flex-wrap justify-between items-baseline mb-3 gap-2">
-                    <div>
-                      <span className="text-sm text-muted-foreground">Jul 2019-Jan 2020</span>
-                      <h3 className="inline ml-4" style={{ fontFamily: 'var(--font-lato)', fontWeight: 700, color: '#e67ce4' }}>
-                        VMware Pivotal Tracker
-                      </h3>
-                    </div>
-                    <span className="text-sm italic text-muted-foreground">Design Lead, Staff Product Designer</span>
-                  </div>
-                  <ul className="space-y-2 text-foreground leading-relaxed">
-                    <li className="pl-4 border-l-2 border-transparent hover:border-[#e67ce4] transition-colors duration-300">
-                      Defined and communicate design and product strategy for Program Portfolio.
-                    </li>
-                    <li className="pl-4 border-l-2 border-transparent hover:border-[#e67ce4] transition-colors duration-300">
-                      Led design strategy and process for 3 product designers.
-                    </li>
-                  </ul>
-                </div>
-
-                {/* Pivotal Labs */}
-                <div className="group">
-                  <div className="flex flex-wrap justify-between items-baseline mb-3 gap-2">
-                    <div>
-                      <span className="text-sm text-muted-foreground">Sep 2015-Jul 2019</span>
-                      <h3 className="inline ml-4" style={{ fontFamily: 'var(--font-lato)', fontWeight: 700, color: '#e67ce4' }}>
-                        Pivotal Labs
-                      </h3>
-                    </div>
-                    <span className="text-sm italic text-muted-foreground">Senior Product Designer, Consultant, People Manager</span>
-                  </div>
-                  <ul className="space-y-2 text-foreground leading-relaxed">
-                    <li className="pl-4 border-l-2 border-transparent hover:border-[#e67ce4] transition-colors duration-300">
-                      Consulted and enabled clients in agile and lean methodologies.
-                    </li>
-                    <li className="pl-4 border-l-2 border-transparent hover:border-[#e67ce4] transition-colors duration-300">
-                      Created high and low fidelity prototypes and designs that realize business and user objectives.
-                    </li>
-                    <li className="pl-4 border-l-2 border-transparent hover:border-[#e67ce4] transition-colors duration-300">
-                      Managed Designers, Product Managers and Engineers and communicated growth back to leadership team.
-                    </li>
-                  </ul>
-                </div>
-
-                {/* Nickelish */}
-                <div className="group">
-                  <div className="flex flex-wrap justify-between items-baseline mb-3 gap-2">
-                    <div>
-                      <span className="text-sm text-muted-foreground">May 2014-Aug 2015</span>
-                      <h3 className="inline ml-4" style={{ fontFamily: 'var(--font-lato)', fontWeight: 700, color: '#e67ce4' }}>
-                        Nickelfish IDM/Endava
-                      </h3>
-                    </div>
-                    <span className="text-sm italic text-muted-foreground">Senior User Experience Designer</span>
-                  </div>
-                  <ul className="space-y-2 text-foreground leading-relaxed">
-                    <li className="pl-4 border-l-2 border-transparent hover:border-[#e67ce4] transition-colors duration-300">
-                      Created native app and responsive website/mobile designs for consumer-facing and internal sites.
-                    </li>
-                  </ul>
-                </div>
+          <section aria-labelledby="resume-education">
+            <h2 id="resume-education" className={sectionHeading}>Education &amp; training</h2>
+            <div className="space-y-4 text-sm leading-relaxed sm:text-base">
+              <div>
+                <h3 className="font-bold">General Assembly</h3>
+                <p>Student and instructor assistant · Dec 2013–Dec 2019</p>
+                <p>Data Analytics, Visual Design, and User Experience Design Immersion</p>
               </div>
-            </motion.section>
-
-            {/* Education */}
-            <motion.section
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.6 }}
-            >
-              <h2 
-                className="mb-6"
-                style={{
-                  fontFamily: 'var(--font-lato)',
-                  fontSize: '18px',
-                  fontWeight: 900,
-                  letterSpacing: '0.1em',
-                  color: '#e67ce4'
-                }}
-              >
-                EDUCATION & TRAINING
-              </h2>
-              
-              <div className="space-y-6">
-                <div>
-                  <h3 className="mb-2" style={{ fontFamily: 'var(--font-lato)', fontWeight: 700 }}>
-                    General Assembly <span className="italic text-sm text-muted-foreground">Student, Instructor Assistant</span>
-                  </h3>
-                  <ul className="space-y-1 text-muted-foreground text-sm">
-                    <li className="pl-4">8 /19-12/19 • Data Analytics</li>
-                    <li className="pl-4">12/15-2/16 • Visual Design</li>
-                    <li className="pl-4">12/13-2/14 • User Experience Design Immersion</li>
-                  </ul>
-                </div>
-                
-                <div>
-                  <h3 className="mb-2" style={{ fontFamily: 'var(--font-lato)', fontWeight: 700 }}>
-                    New York University <span className="italic text-sm text-muted-foreground">Undergraduate and Graduate</span>
-                  </h3>
-                  <ul className="space-y-1 text-muted-foreground text-sm">
-                    <li className="pl-4">9 /18-8 /01 • Masters of Music, Music Technology</li>
-                    <li className="pl-4">9/93-6/97 • Bachelor of Arts, Music and Politics</li>
-                  </ul>
-                </div>
+              <div>
+                <h3 className="font-bold">New York University</h3>
+                <p>Student and graduate assistant · Sep 1998–Aug 2001</p>
+                <p>Master of Music, Music Technology; Bachelor of Arts, Music and Politics</p>
               </div>
-            </motion.section>
-          </div>
-
-          {/* Right Column - Sidebar */}
-          <div className="space-y-12">
-            {/* Core Strengths */}
-            <motion.section
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-            >
-              <h2 
-                className="mb-6"
-                style={{
-                  fontFamily: 'var(--font-lato)',
-                  fontSize: '18px',
-                  fontWeight: 900,
-                  letterSpacing: '0.1em',
-                  color: '#e67ce4'
-                }}
-              >
-                CORE STRENGTHS
-              </h2>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li className="hover:text-foreground transition-colors duration-300">AI-assisted design workflows</li>
-                <li className="hover:text-foreground transition-colors duration-300">Distributed tracing, RCA, Data Viz</li>
-                <li className="hover:text-foreground transition-colors duration-300">Developer Experience & Platform UX</li>
-                <li className="hover:text-foreground transition-colors duration-300">Research, synthesis, strategy leadership & mentorship</li>
-              </ul>
-            </motion.section>
-
-            {/* Skills */}
-            <motion.section
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.5 }}
-            >
-              <h2 
-                className="mb-6"
-                style={{
-                  fontFamily: 'var(--font-lato)',
-                  fontSize: '18px',
-                  fontWeight: 900,
-                  letterSpacing: '0.1em',
-                  color: '#e67ce4'
-                }}
-              >
-                SKILLS
-              </h2>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li className="hover:text-foreground transition-colors duration-300">Concept & Usability Testing</li>
-                <li className="hover:text-foreground transition-colors duration-300">Sketching</li>
-                <li className="hover:text-foreground transition-colors duration-300">Rapid Prototyping</li>
-                <li className="hover:text-foreground transition-colors duration-300">Ideation/Brainstorming</li>
-                <li className="hover:text-foreground transition-colors duration-300">Stakeholder Interviews</li>
-                <li className="hover:text-foreground transition-colors duration-300">Contextual Interviews</li>
-                <li className="hover:text-foreground transition-colors duration-300">People Management</li>
-                <li className="hover:text-foreground transition-colors duration-300">Ethnography</li>
-                <li className="hover:text-foreground transition-colors duration-300">Synthesis</li>
-                <li className="hover:text-foreground transition-colors duration-300">Competitive Analysis</li>
-                <li className="hover:text-foreground transition-colors duration-300">User Testing Co-Creation</li>
-                <li className="hover:text-foreground transition-colors duration-300">Content Strategy</li>
-                <li className="hover:text-foreground transition-colors duration-300">Storyboarding</li>
-                <li className="hover:text-foreground transition-colors duration-300">Facilitation</li>
-                <li className="hover:text-foreground transition-colors duration-300">Database Prototyping</li>
-                <li className="hover:text-foreground transition-colors duration-300">Data Analysis</li>
-                <li className="hover:text-foreground transition-colors duration-300">Data Visualization</li>
-                <li className="hover:text-foreground transition-colors duration-300">Observability</li>
-              </ul>
-            </motion.section>
-
-            {/* Tools */}
-            <motion.section
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.6 }}
-            >
-              <h2 
-                className="mb-6"
-                style={{
-                  fontFamily: 'var(--font-lato)',
-                  fontSize: '18px',
-                  fontWeight: 900,
-                  letterSpacing: '0.1em',
-                  color: '#e67ce4'
-                }}
-              >
-                TOOLS
-              </h2>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li className="hover:text-foreground transition-colors duration-300">Anthropic Claude, Open AI ChatGPT</li>
-                <li className="hover:text-foreground transition-colors duration-300">Google Gemini, Notebook LM</li>
-                <li className="hover:text-foreground transition-colors duration-300">Figma, Figma Make, Figjam</li>
-                <li className="hover:text-foreground transition-colors duration-300">Miro, Mural</li>
-                <li className="hover:text-foreground transition-colors duration-300">Adobe Suite</li>
-                <li className="hover:text-foreground transition-colors duration-300">Github</li>
-                <li className="hover:text-foreground transition-colors duration-300">HTML/CSS /SQL</li>
-                <li className="hover:text-foreground transition-colors duration-300">Excel/G Sheets/Tableau</li>
-              </ul>
-            </motion.section>
-          </div>
+            </div>
+          </section>
         </div>
 
-        {/* Download Button */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.7 }}
-          className="mt-16 flex justify-center"
-        >
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => window.open('https://bit.ly/RoxanneMustafaResume', '_blank')}
-            className="px-8 py-3 border-2 border-[#e67ce4] text-[#e67ce4] hover:bg-[#e67ce4] hover:text-background rounded-full transition-all duration-300"
-            style={{
-              fontFamily: 'var(--font-lato)',
-              fontWeight: 900,
-              letterSpacing: '0.1em',
-              fontSize: '14px'
-            }}
-          >
-            DOWNLOAD RESUME
-          </motion.button>
-        </motion.div>
+        <div className="space-y-9">
+          <section aria-labelledby="resume-expertise">
+            <h2 id="resume-expertise" className={sectionHeading}>Core expertise</h2>
+            <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed">
+              {expertise.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          </section>
+
+          <section aria-labelledby="resume-projects">
+            <h2 id="resume-projects" className={sectionHeading}>Selected projects</h2>
+            <ul className="space-y-4 text-sm leading-relaxed">
+              {projects.map(([name, description]) => (
+                <li key={name}>
+                  <h3 className="font-bold">{name}</h3>
+                  <p>{description}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section aria-labelledby="resume-tools">
+            <h2 id="resume-tools" className={sectionHeading}>Tools</h2>
+            <p className="text-sm leading-relaxed">{tools.join(', ')}</p>
+          </section>
+        </div>
       </div>
-    </motion.div>
+    </motion.article>
   );
 }

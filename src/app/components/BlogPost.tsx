@@ -1,7 +1,8 @@
 import { motion } from 'motion/react';
 import { ArrowLeft, X } from 'lucide-react';
 import { marked } from 'marked';
-import type { BlogPostMeta } from './BlogList';
+import { IDEAS_LABEL } from '../../seo/config';
+import type { BlogPostMeta } from '../../data/blogPosts';
 
 // Import all blog markdown files — add a new line here for each post
 const markdownFiles = import.meta.glob('/src/content/blog/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
@@ -52,7 +53,7 @@ export function BlogPost({ post, onClose, onBack }: BlogPostProps) {
           <X className="w-5 h-5" />
         </motion.button>
 
-        {/* Back to Writing */}
+        {/* Back to Ideas */}
         <motion.button
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
@@ -62,7 +63,7 @@ export function BlogPost({ post, onClose, onBack }: BlogPostProps) {
           style={{ fontFamily: 'var(--font-lato)', fontSize: '13px', fontWeight: 700, letterSpacing: '0.05em' }}
         >
           <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform duration-300" />
-          ALL POSTS
+          BACK TO {IDEAS_LABEL.toUpperCase()}
         </motion.button>
 
         {/* Header */}
@@ -186,7 +187,7 @@ export function BlogPost({ post, onClose, onBack }: BlogPostProps) {
             className="group flex items-center gap-3 text-foreground hover:opacity-60 transition-opacity duration-300"
           >
             <ArrowLeft className="w-5 h-5" />
-            <span className="text-lg" style={{ fontFamily: '"EB Garamond", Georgia, serif' }}>Back to writing</span>
+            <span className="text-lg" style={{ fontFamily: '"EB Garamond", Georgia, serif' }}>Back to {IDEAS_LABEL}</span>
           </button>
         </motion.div>
       </div>

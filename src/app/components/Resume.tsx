@@ -5,7 +5,7 @@ import { LINKEDIN_URL, RESUME_PDF_URL, RESUME_SUMMARY } from '../../seo/config';
 const experience = [
   {
     dates: 'Apr 2023–Oct 2026',
-    company: 'Palo Alto Networks XCOR (formerly Chronosphere)',
+    company: 'Palo Alto Networks (formerly Chronosphere) · XCOR',
     title: 'Senior Staff Product Designer',
     details: [
       'Led UX for Trace Control Plane, Synthetics, and Integrations Hub, supporting competitive takeouts, tracing deals, and a $2.8M total contract value account expansion.',

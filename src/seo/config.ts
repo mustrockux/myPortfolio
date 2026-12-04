@@ -42,6 +42,11 @@ export const HOME_INTRO =
 export const ABOUT_LABEL = 'About'
 export const CONTACT_LABEL = 'Contact'
 export const IDEAS_LABEL = 'Ideas'
+export const IDEAS_PATH = '/ideas'
+
+export function ideasPostPath({ id }: { id: string }): string {
+  return `${IDEAS_PATH}/${id}`
+}
 
 export const ABOUT_TITLE = `${ABOUT_LABEL} | Roxanne Mustafa`
 
@@ -190,8 +195,8 @@ export function workSlugForId(id: number): string {
 }
 
 export const INDEXABLE_PATHS = [
-  '/', '/about', '/resume', '/process', '/blog',
-  ...blogPosts.map(({ id }) => `/blog/${id}`),
+  '/', '/about', '/resume', '/process', IDEAS_PATH,
+  ...blogPosts.map(ideasPostPath),
   ...CASE_STUDY_PATHS,
 ] as const
 
@@ -258,9 +263,9 @@ export function getSeoPage(pathname: string): SeoPage {
     }
   }
 
-  if (path === '/blog') {
+  if (path === IDEAS_PATH) {
     return {
-      path: '/blog',
+      path: IDEAS_PATH,
       title: `${IDEAS_LABEL} | Roxanne Mustafa`,
       description: HOME_DESCRIPTION,
       ogType: 'website',
@@ -268,7 +273,7 @@ export function getSeoPage(pathname: string): SeoPage {
     }
   }
 
-  const post = blogPosts.find(({ id }) => path === `/blog/${id}`)
+  const post = blogPosts.find((post) => path === ideasPostPath(post))
   if (post) {
     return {
       path,

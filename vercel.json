@@ -17,6 +17,21 @@
       "permanent": true
     },
     {
+      "source": "/blog",
+      "destination": "/ideas",
+      "permanent": true
+    },
+    {
+      "source": "/blog/designers-stop-thinking-in-screens",
+      "destination": "/ideas/thinking-beyond-screens",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/ideas/:slug",
+      "permanent": true
+    },
+    {
       "source": "/about-me",
       "destination": "/about",
       "permanent": true

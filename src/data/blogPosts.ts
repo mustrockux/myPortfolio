@@ -17,7 +17,7 @@ export const blogPosts: BlogPostMeta[] = [
     tags: ['AI Evals', 'Product Design', 'AI'],
   },
   {
-    id: 'designers-stop-thinking-in-screens',
+    id: 'thinking-beyond-screens',
     title: 'Designers Have to Think Beyond Screens',
     subtitle: 'And other things I had to learn the hard way.',
     date: 'July 2026',

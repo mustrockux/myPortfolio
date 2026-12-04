@@ -613,7 +613,7 @@ export default function App() {
                         opacity: 0.4, 
                         scale: [1, 1.03, 1]
                       }}
-                      exit={{ opacity: 0, scale: 0.8 }}
+                      exit={{ opacity: 0, scale: 0.8, transition: { duration: 0.25, ease: "easeOut" } }}
                       transition={{ 
                         opacity: { duration: 0.6, ease: "easeOut" },
                         scale: { 

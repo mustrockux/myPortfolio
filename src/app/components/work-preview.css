@@ -1,0 +1,19 @@
+.work-preview__signal {
+  opacity: 0;
+  stroke-dasharray: 14 86;
+  stroke-dashoffset: 100;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .work-preview--visible .work-preview__signal {
+    animation-name: work-preview-signal;
+    animation-duration: 3.5s;
+    animation-timing-function: linear;
+  }
+}
+
+@keyframes work-preview-signal {
+  0% { opacity: 0; stroke-dashoffset: 100; }
+  12%, 77% { opacity: 1; }
+  100% { opacity: 0; stroke-dashoffset: 0; }
+}

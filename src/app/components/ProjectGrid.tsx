@@ -6,6 +6,7 @@ import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { ChronosphereThumbnail } from "./ChronosphereThumbnail";
 import { DistributedTracingVisual } from "./DistributedTracingVisual";
 import { TraceControlPlaneVisual } from "./TraceControlPlaneVisual";
+import { WorkPreview } from "./WorkPreview";
 import { DeveloperOnboardingVisual } from "./DeveloperOnboardingVisual";
 import { DifferentialDiagnosisVisual } from "./DifferentialDiagnosisVisual";
 import { AlertDecipheringVisual } from "./AlertDecipheringVisual";
@@ -86,14 +87,18 @@ function ProjectCard({ project, index, onProjectClick }: { project: Project; ind
         </h3>
         
         <div className="flex items-center gap-4 text-muted-foreground mt-1 mb-2">
-          <span className="text-sm tracking-wider uppercase">{project.client}</span>
-          <span className="text-sm">·</span>
-          <span className="text-sm tracking-wider uppercase">{project.year}</span>
+          <span className="text-sm tracking-wider uppercase">{project.client ?? 'Project preview'}</span>
+          {project.year && (
+            <>
+              <span className="text-sm">·</span>
+              <span className="text-sm tracking-wider uppercase">{project.year}</span>
+            </>
+          )}
         </div>
 
         {/* Tags */}
         <div className={`flex flex-wrap gap-1.5 ${
-          project.title.includes("Comments &") || project.title.includes("Trace Control Plane") 
+          project.title.includes("Comments &") || project.title.includes("Trace Control Plane")
             ? "mb-8" 
             : "mb-4"
         }`}>
@@ -127,10 +132,14 @@ function ProjectCard({ project, index, onProjectClick }: { project: Project; ind
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       >
         <motion.div
-          style={{ y, opacity, position: 'relative' }}
+          style={{ y: project.workPreview ? 0 : y, opacity: project.workPreview ? 1 : opacity, position: 'relative' }}
           className="w-full h-full"
         >
-          {project.title.includes("Distributed Tracing") ? (
+          {project.workPreview ? (
+            <div className="w-full h-full rounded-lg overflow-hidden">
+              <WorkPreview kind={project.workPreview} />
+            </div>
+          ) : project.title.includes("Distributed Tracing") ? (
             <div className="w-full h-full flex items-center justify-center bg-transparent rounded-lg overflow-hidden">
               <DistributedTracingVisual />
             </div>
@@ -154,7 +163,7 @@ function ProjectCard({ project, index, onProjectClick }: { project: Project; ind
             <div className="w-full h-full flex items-center justify-center bg-transparent rounded-lg overflow-hidden">
               <CommentsAndCollaborationVisual />
             </div>
-          ) : isChronosphereProject(project.client) ? (
+          ) : isChronosphereProject(project.client ?? '') ? (
             <ChronosphereThumbnail
               src={project.coverImage}
               alt={project.title}
@@ -175,7 +184,7 @@ function ProjectCard({ project, index, onProjectClick }: { project: Project; ind
                 alt={project.title}
                 className="w-full h-full object-cover"
                 style={{
-                  filter: isDarkMode(project.client) 
+                  filter: isDarkMode(project.client ?? '')
                     ? 'brightness(1.1) contrast(1.15) saturate(1.05)' 
                     : `brightness(${getBrightness(project.title)}) contrast(1.1) saturate(1.05)`,
                   imageRendering: 'crisp-edges',

@@ -4,6 +4,7 @@ import type { Project } from "../../data/projects";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { DistributedTracingVisual } from "./DistributedTracingVisual";
 import { TraceControlPlaneVisual } from "./TraceControlPlaneVisual";
+import { WorkPreview } from "./WorkPreview";
 import { DifferentialDiagnosisVisual } from "./DifferentialDiagnosisVisual";
 import { AlertDecipheringVisual } from "./AlertDecipheringVisual";
 import { DeveloperOnboardingVisual } from "./DeveloperOnboardingVisual";
@@ -98,7 +99,7 @@ export function ProjectDetail({ project, onClose, onNext }: ProjectDetailProps) 
 
           {/* Project Meta */}
           <div className="mb-8">
-            <p className="text-muted-foreground mb-6 text-sm tracking-wider uppercase">{project.client} · {project.year}</p>
+            <p className="text-muted-foreground mb-6 text-sm tracking-wider uppercase">{project.client ?? 'Project preview'}{project.year && ` · ${project.year}`}</p>
             
             {/* Tags - Matching home page design */}
             <div className="flex flex-wrap gap-1.5 mb-8">
@@ -135,7 +136,11 @@ export function ProjectDetail({ project, onClose, onNext }: ProjectDetailProps) 
 
           {/* Project Images */}
           <div className="space-y-24">
-            {project.title.includes("Distributed Tracing") ? (
+            {project.workPreview ? (
+              <div className="max-w-5xl overflow-hidden rounded-lg">
+                <WorkPreview kind={project.workPreview} />
+              </div>
+            ) : project.title.includes("Distributed Tracing") ? (
               <motion.div
                 initial={{ opacity: 0, y: 40 }}
                 animate={{ opacity: 1, y: 0 }}

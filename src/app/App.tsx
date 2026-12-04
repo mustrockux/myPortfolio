@@ -875,6 +875,7 @@ export default function App() {
                       <motion.button
                         key={filter}
                         onClick={() => toggleFilter(filter)}
+                        aria-pressed={selectedFilters.includes(filter)}
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                         transition={{ 
@@ -909,14 +910,14 @@ export default function App() {
               key="resume"
               onClose={closeToOrigin}
             />
-          ) : (
-            <ProjectDetail 
-              key={selectedProject?.id}
-              project={selectedProject} 
+          ) : selectedProject ? (
+            <ProjectDetail
+              key={selectedProject.id}
+              project={selectedProject}
               onClose={handleCloseProject}
               onNext={handleNextProject}
             />
-          )}
+          ) : null}
         </AnimatePresence>
 
         {/* About Section */}
@@ -1160,26 +1161,6 @@ export default function App() {
                         </svg>
                       </motion.a>
                     </div>
-                    <nav
-                      aria-label="Footer"
-                      className="mt-10 flex flex-wrap gap-6"
-                      style={{ fontFamily: 'var(--font-lato)' }}
-                    >
-                      <a
-                        href="#about"
-                        className="text-foreground hover:text-[#e67ce4] transition-colors duration-300"
-                        style={{ fontWeight: 700, fontSize: '14px', letterSpacing: '0.1em' }}
-                      >
-                        About
-                      </a>
-                      <a
-                        href="/#work"
-                        className="text-foreground hover:text-[#e67ce4] transition-colors duration-300"
-                        style={{ fontWeight: 700, fontSize: '14px', letterSpacing: '0.1em' }}
-                      >
-                        Work
-                      </a>
-                    </nav>
                   </motion.div>
                 </div>
               </div>

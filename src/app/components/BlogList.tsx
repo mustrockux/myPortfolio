@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { ArrowRight, X } from 'lucide-react';
 
+import { IDEAS_LABEL } from '../../seo/config';
 import type { BlogPostMeta } from '../../data/blogPosts';
 
 interface BlogListProps {
@@ -26,7 +27,7 @@ export function BlogList({ posts, onPostClick, onClose }: BlogListProps) {
           transition={{ duration: 0.6, delay: 0.2 }}
           onClick={onClose}
           className="fixed top-24 right-8 md:right-16 z-50 w-12 h-12 rounded-full border-2 border-foreground flex items-center justify-center hover:bg-foreground hover:text-background transition-all duration-300"
-          aria-label="Close blog"
+          aria-label={`Close ${IDEAS_LABEL}`}
         >
           <X className="w-5 h-5" />
         </motion.button>
@@ -38,7 +39,7 @@ export function BlogList({ posts, onPostClick, onClose }: BlogListProps) {
           transition={{ duration: 0.8, delay: 0.3 }}
           className="mb-16 pb-8 border-b border-border"
         >
-          <h2
+          <h1
             className="mb-4"
             style={{
               fontFamily: '"EB Garamond", Georgia, serif',
@@ -48,8 +49,8 @@ export function BlogList({ posts, onPostClick, onClose }: BlogListProps) {
               color: '#e67ce4'
             }}
           >
-            Blog
-          </h2>
+            {IDEAS_LABEL}
+          </h1>
           <p
             className="text-muted-foreground"
             style={{
@@ -92,7 +93,7 @@ export function BlogList({ posts, onPostClick, onClose }: BlogListProps) {
               </div>
 
               {/* Title */}
-              <h3
+              <h2
                 className="text-foreground group-hover:text-[#e67ce4] transition-colors duration-300"
                 style={{
                   fontFamily: '"EB Garamond", Georgia, serif',
@@ -102,7 +103,7 @@ export function BlogList({ posts, onPostClick, onClose }: BlogListProps) {
                 }}
               >
                 {post.title}
-              </h3>
+              </h2>
 
               {/* Subtitle */}
               <p

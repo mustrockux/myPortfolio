@@ -18,13 +18,14 @@ import { Seo } from '../seo/Seo';
 import {
   ABOUT_LABEL,
   CONTACT_LABEL,
+  IDEAS_LABEL,
   HOME_FOCUS_AREAS,
   HOME_H1,
   LINKEDIN_URL,
   getSeoPage,
   workPath,
 } from '../seo/config';
-import workIcon from '../assets/work-hero-icon.svg';
+import ideasIcon from '../assets/ideas-hero-icon.svg';
 import balanceIcon from 'figma:asset/92bce02428686bcce9c41d88339ae8a5646ebba0.png';
 import penIcon from "figma:asset/6cd455197da7d4377698c1048f1f62600c81c809.png";
 import processIcon from "figma:asset/69f971fcb27c459905b38880b1dd3f5e80470fc3.png";
@@ -216,8 +217,8 @@ export default function App() {
   }, [path, showHomeHero, location.hash]);
 
   const navIcons: Record<string, string> = {
-    'work': workIcon,
-    'blog': penIcon,
+    'work': penIcon,
+    'ideas': ideasIcon,
     'process': processIcon,
     'about': silhouetteIcon,
     'contact': envelopeIcon,
@@ -510,7 +511,7 @@ export default function App() {
                     setTimeout(() => navigate('/blog'), 300);
                   }}
                 >
-                  BLOG
+                  {IDEAS_LABEL.toUpperCase()}
                 </motion.a>
                 <motion.a
                   whileHover={{ x: 8, color: 'hsl(301, 68%, 69%)' }}
@@ -796,12 +797,12 @@ export default function App() {
                   setHoveredNavItem(null);
                   navigate('/blog');
                 }}
-                onMouseEnter={() => setHoveredNavItem('blog')}
+                onMouseEnter={() => setHoveredNavItem('ideas')}
                 onMouseLeave={() => setHoveredNavItem(null)}
-                onFocus={() => setHoveredNavItem('blog')}
+                onFocus={() => setHoveredNavItem('ideas')}
                 onBlur={() => setHoveredNavItem(null)}
               >
-                BLOG
+                {IDEAS_LABEL.toUpperCase()}
                 <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[hsl(301,68%,69%)] group-hover:w-full transition-all duration-100"></span>
               </motion.a>
             </div>

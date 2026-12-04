@@ -41,6 +41,7 @@ export const HOME_INTRO =
 
 export const ABOUT_LABEL = 'About'
 export const CONTACT_LABEL = 'Contact'
+export const IDEAS_LABEL = 'Ideas'
 
 export const ABOUT_TITLE = `${ABOUT_LABEL} | Roxanne Mustafa`
 
@@ -237,7 +238,7 @@ export function getSeoPage(pathname: string): SeoPage {
   if (path === '/blog') {
     return {
       path: '/blog',
-      title: 'Blog | Roxanne Mustafa',
+      title: `${IDEAS_LABEL} | Roxanne Mustafa`,
       description: HOME_DESCRIPTION,
       ogType: 'website',
       jsonLd: [personJsonLd()],

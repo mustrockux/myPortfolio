@@ -72,8 +72,8 @@ export const PERSON_KNOWS_ABOUT = [
 
 export const WORK_PREVIEWS = {
   haystack: {
-    id: 11, slug: 'haystack', title: 'Haystack · AI SRE',
-    description: 'A speculative AI SRE concept exploring how a knowledge graph could give engineers and AI shared context for investigating incidents.',
+    id: 11, slug: 'haystack', title: 'haystack · AI SRE',
+    description: 'A design exploration that builds on a shipped knowledge graph to give engineers and AI shared context during incident investigations. Instead of adding a standalone chatbot, haystack brings AI into the workflow engineers already use to understand what changed and decide what to investigate next.',
   },
   synthetics: {
     id: 12, slug: 'synthetics', title: 'Synthetics',
@@ -81,11 +81,11 @@ export const WORK_PREVIEWS = {
   },
   integrations: {
     id: 13, slug: 'integrations-hub', title: 'Integrations Hub',
-    description: 'A central place to find and configure observability integrations, then verify that telemetry is coming in.',
+    description: 'A central place to find and configure observability integrations and to verify that the telemetry pipeline is healthy.',
   },
   baton: {
     id: 14, slug: 'baton', title: 'Baton',
-    description: 'Making every change observable: a proposed agent workflow that carries context from code changes into observability.',
+    description: 'A proposed internal agent workflow that carries context to make every change observable.',
   },
 } as const
 

@@ -1161,26 +1161,6 @@ export default function App() {
                         </svg>
                       </motion.a>
                     </div>
-                    <nav
-                      aria-label="Footer"
-                      className="mt-10 flex flex-wrap gap-6"
-                      style={{ fontFamily: 'var(--font-lato)' }}
-                    >
-                      <a
-                        href="#about"
-                        className="text-foreground hover:text-[#e67ce4] transition-colors duration-300"
-                        style={{ fontWeight: 700, fontSize: '14px', letterSpacing: '0.1em' }}
-                      >
-                        About
-                      </a>
-                      <a
-                        href="/#work"
-                        className="text-foreground hover:text-[#e67ce4] transition-colors duration-300"
-                        style={{ fontWeight: 700, fontSize: '14px', letterSpacing: '0.1em' }}
-                      >
-                        Work
-                      </a>
-                    </nav>
                   </motion.div>
                 </div>
               </div>

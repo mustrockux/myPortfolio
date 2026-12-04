@@ -153,7 +153,7 @@ export function ProcessPage({ onClose }: ProcessPageProps) {
                 letterSpacing: '0.1em'
               }}
             >
-              MY PROCESS
+              PROCESS
             </h2>
             <h2 
               className="text-[#e67ce4] mb-8"

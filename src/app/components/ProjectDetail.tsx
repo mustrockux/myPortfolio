@@ -54,7 +54,7 @@ export function ProjectDetail({ project, onClose, onNext }: ProjectDetailProps) 
               className="group flex items-center gap-3 text-foreground hover:opacity-60 transition-opacity duration-300"
             >
               <ArrowLeft className="w-5 h-5" />
-              <span className="text-lg">Back to my work</span>
+              <span className="text-lg">Back to work</span>
             </button>
             <button
               onClick={onNext}
@@ -65,7 +65,7 @@ export function ProjectDetail({ project, onClose, onNext }: ProjectDetailProps) 
             </button>
           </motion.div>
 
-          {/* MY WORK H2 Header */}
+          {/* WORK H2 Header */}
           <h2
             className="mb-6 text-foreground"
             style={{
@@ -76,7 +76,7 @@ export function ProjectDetail({ project, onClose, onNext }: ProjectDetailProps) 
               letterSpacing: '0.1em'
             }}
           >
-            MY WORK
+            WORK
           </h2>
 
           {/* Project Title */}
@@ -253,7 +253,7 @@ export function ProjectDetail({ project, onClose, onNext }: ProjectDetailProps) 
               className="group flex items-center gap-3 text-foreground hover:opacity-60 transition-opacity duration-300"
             >
               <ArrowLeft className="w-5 h-5" />
-              <span className="text-lg">Back to my work</span>
+              <span className="text-lg">Back to work</span>
             </button>
             <button
               onClick={onNext}

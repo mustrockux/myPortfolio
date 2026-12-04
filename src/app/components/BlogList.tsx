@@ -48,7 +48,7 @@ export function BlogList({ posts, onPostClick, onClose }: BlogListProps) {
               color: '#e67ce4'
             }}
           >
-            Writing
+            Blog
           </h2>
           <p
             className="text-muted-foreground"

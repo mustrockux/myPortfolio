@@ -52,7 +52,7 @@ export function BlogPost({ post, onClose, onBack }: BlogPostProps) {
           <X className="w-5 h-5" />
         </motion.button>
 
-        {/* Back to Writing */}
+        {/* Back to Blog */}
         <motion.button
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
@@ -186,7 +186,7 @@ export function BlogPost({ post, onClose, onBack }: BlogPostProps) {
             className="group flex items-center gap-3 text-foreground hover:opacity-60 transition-opacity duration-300"
           >
             <ArrowLeft className="w-5 h-5" />
-            <span className="text-lg" style={{ fontFamily: '"EB Garamond", Georgia, serif' }}>Back to writing</span>
+            <span className="text-lg" style={{ fontFamily: '"EB Garamond", Georgia, serif' }}>Back to blog</span>
           </button>
         </motion.div>
       </div>

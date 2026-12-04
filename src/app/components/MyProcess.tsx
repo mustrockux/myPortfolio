@@ -36,7 +36,7 @@ export function MyProcess({ onLearnMore }: { onLearnMore?: () => void }) {
                 letterSpacing: '0.1em'
               }}
             >
-              MY PROCESS
+              PROCESS
             </h2>
           </div>
 
@@ -52,7 +52,7 @@ export function MyProcess({ onLearnMore }: { onLearnMore?: () => void }) {
                 letterSpacing: '0.1em'
               }}
             >
-              MY PROCESS
+              PROCESS
             </h2>
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
@@ -148,7 +148,7 @@ export function MyProcess({ onLearnMore }: { onLearnMore?: () => void }) {
                   transition={{ duration: 0.6, delay: 0.5 }}
                   className="flex flex-row gap-4 sm:gap-8 items-start w-full justify-between sm:justify-start"
                 >
-                  {/* Primary Button - View My Work */}
+                  {/* Primary Button - View Work */}
                   <motion.button
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
@@ -163,7 +163,7 @@ export function MyProcess({ onLearnMore }: { onLearnMore?: () => void }) {
                       letterSpacing: '0.1em'
                     }}
                   >
-                    MY WORK
+                    WORK
                     <ChevronDown 
                       size={16} 
                       className="group-hover:translate-y-1 transition-transform duration-300"

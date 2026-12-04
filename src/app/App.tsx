@@ -22,6 +22,7 @@ import {
   getSeoPage,
   workPath,
 } from '../seo/config';
+import workIcon from '../assets/work-hero-icon.svg';
 import balanceIcon from 'figma:asset/92bce02428686bcce9c41d88339ae8a5646ebba0.png';
 import penIcon from "figma:asset/6cd455197da7d4377698c1048f1f62600c81c809.png";
 import processIcon from "figma:asset/69f971fcb27c459905b38880b1dd3f5e80470fc3.png";
@@ -213,7 +214,8 @@ export default function App() {
   }, [path, showHomeHero, location.hash]);
 
   const navIcons: Record<string, string> = {
-    'work': penIcon,
+    'work': workIcon,
+    'blog': penIcon,
     'process': processIcon,
     'about': silhouetteIcon,
     'contact': envelopeIcon,
@@ -440,7 +442,7 @@ export default function App() {
                     }, 300); // Wait for menu close animation
                   }}
                 >
-                  MY PROCESS
+                  PROCESS
                 </motion.a>
                 <motion.a
                   whileHover={{ x: 8, color: 'hsl(301, 68%, 69%)' }}
@@ -460,7 +462,7 @@ export default function App() {
                     }, 300); // Wait for menu close animation
                   }}
                 >
-                  MY WORK
+                  WORK
                 </motion.a>
                 <motion.a
                   whileHover={{ x: 8, color: 'hsl(301, 68%, 69%)' }}
@@ -506,7 +508,7 @@ export default function App() {
                     setTimeout(() => navigate('/blog'), 300);
                   }}
                 >
-                  MY WRITING
+                  BLOG
                 </motion.a>
                 <motion.a
                   whileHover={{ x: 8, color: 'hsl(301, 68%, 69%)' }}
@@ -519,7 +521,7 @@ export default function App() {
                     setTimeout(() => navigate('/resume'), 300);
                   }}
                 >
-                  MY RESUME
+                  RÉSUMÉ
                 </motion.a>
               </nav>
             </motion.div>
@@ -604,6 +606,8 @@ export default function App() {
                   {hoveredNavItem && (
                     <motion.div
                       key={hoveredNavItem}
+                      data-hero-icon={hoveredNavItem}
+                      aria-hidden="true"
                       initial={{ opacity: 0, scale: 0.8 }}
                       animate={{ 
                         opacity: 0.4, 
@@ -700,8 +704,10 @@ export default function App() {
                 }}
                 onMouseEnter={() => setHoveredNavItem('process')}
                 onMouseLeave={() => setHoveredNavItem(null)}
+                onFocus={() => setHoveredNavItem('process')}
+                onBlur={() => setHoveredNavItem(null)}
               >
-                MY PROCESS
+                PROCESS
                 <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[hsl(301,68%,69%)] group-hover:w-full transition-all duration-100"></span>
               </motion.a>
               <motion.a
@@ -716,8 +722,10 @@ export default function App() {
                 }}
                 onMouseEnter={() => setHoveredNavItem('work')}
                 onMouseLeave={() => setHoveredNavItem(null)}
+                onFocus={() => setHoveredNavItem('work')}
+                onBlur={() => setHoveredNavItem(null)}
               >
-                MY WORK
+                WORK
                 <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[hsl(301,68%,69%)] group-hover:w-full transition-all duration-100"></span>
               </motion.a>
               <motion.a
@@ -732,6 +740,8 @@ export default function App() {
                 }}
                 onMouseEnter={() => setHoveredNavItem('about')}
                 onMouseLeave={() => setHoveredNavItem(null)}
+                onFocus={() => setHoveredNavItem('about')}
+                onBlur={() => setHoveredNavItem(null)}
               >
                 ABOUT ME
                 <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[hsl(301,68%,69%)] group-hover:w-full transition-all duration-100"></span>
@@ -748,6 +758,8 @@ export default function App() {
                 }}
                 onMouseEnter={() => setHoveredNavItem('contact')}
                 onMouseLeave={() => setHoveredNavItem(null)}
+                onFocus={() => setHoveredNavItem('contact')}
+                onBlur={() => setHoveredNavItem(null)}
               >
                 CONTACT ME
                 <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[hsl(301,68%,69%)] group-hover:w-full transition-all duration-100"></span>
@@ -765,8 +777,10 @@ export default function App() {
                 }}
                 onMouseEnter={() => setHoveredNavItem('resume')}
                 onMouseLeave={() => setHoveredNavItem(null)}
+                onFocus={() => setHoveredNavItem('resume')}
+                onBlur={() => setHoveredNavItem(null)}
               >
-                MY RESUME
+                RÉSUMÉ
                 <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[hsl(301,68%,69%)] group-hover:w-full transition-all duration-100"></span>
               </motion.a>
               <motion.a
@@ -780,8 +794,12 @@ export default function App() {
                   setHoveredNavItem(null);
                   navigate('/blog');
                 }}
+                onMouseEnter={() => setHoveredNavItem('blog')}
+                onMouseLeave={() => setHoveredNavItem(null)}
+                onFocus={() => setHoveredNavItem('blog')}
+                onBlur={() => setHoveredNavItem(null)}
               >
-                MY WRITING
+                BLOG
                 <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[hsl(301,68%,69%)] group-hover:w-full transition-all duration-100"></span>
               </motion.a>
             </div>
@@ -826,7 +844,7 @@ export default function App() {
                       fontWeight: 700
                     }}
                   >
-                    MY WORK
+                    WORK
                   </h2>
                 </motion.div>
                 

@@ -234,7 +234,7 @@ export function getSeoPage(pathname: string): SeoPage {
   if (path === '/blog') {
     return {
       path: '/blog',
-      title: 'Writing | Roxanne Mustafa',
+      title: 'Blog | Roxanne Mustafa',
       description: HOME_DESCRIPTION,
       ogType: 'website',
       jsonLd: [personJsonLd()],

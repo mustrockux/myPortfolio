@@ -19,10 +19,12 @@ import {
   ABOUT_LABEL,
   CONTACT_LABEL,
   IDEAS_LABEL,
+  IDEAS_PATH,
   HOME_FOCUS_AREAS,
   HOME_H1,
   LINKEDIN_URL,
   getSeoPage,
+  ideasPostPath,
   workPath,
 } from '../seo/config';
 import ideasIcon from '../assets/ideas-hero-icon.svg';
@@ -49,8 +51,8 @@ export default function App() {
 
   // Derive page state from URL
   const path = location.pathname;
-  const showBlog = path === '/blog';
-  const selectedPost = path.startsWith('/blog/') ? (blogPosts.find(p => p.id === path.replace('/blog/', '')) ?? null) : null;
+  const showIdeas = path === IDEAS_PATH;
+  const selectedPost = blogPosts.find((post) => path === ideasPostPath(post)) ?? null;
   const showResume = path === '/resume';
   const showProcessPage = path === '/process';
   const showWhatShapesMe = path === '/about' || path === '/about-me';
@@ -63,7 +65,7 @@ export default function App() {
     !showResume &&
     !showProcessPage &&
     !showWhatShapesMe &&
-    !showBlog &&
+    !showIdeas &&
     !selectedPost;
 
   useEffect(() => {
@@ -117,13 +119,13 @@ export default function App() {
     navigate(spot.pathname || '/');
   };
 
-  const goToBlogIndex = () => {
+  const goToIdeasIndex = () => {
     const last = returnStack.current[returnStack.current.length - 1];
-    if (last?.pathname === '/blog') {
+    if (last?.pathname === IDEAS_PATH) {
       returnStack.current.pop();
     }
     pendingRestore.current = null;
-    navigate('/blog');
+    navigate(IDEAS_PATH);
   };
 
   const goHomeTop = () => {
@@ -293,7 +295,7 @@ export default function App() {
             <BlogPost
               post={selectedPost}
               onClose={closeToOrigin}
-              onBack={goToBlogIndex}
+              onBack={goToIdeasIndex}
             />
           </div>
         )}
@@ -301,13 +303,13 @@ export default function App() {
 
       {/* Blog List - Full Screen Overlay */}
       <AnimatePresence>
-        {showBlog && !selectedPost && (
+        {showIdeas && !selectedPost && (
           <div className="fixed inset-0 bg-background z-[80] overflow-y-auto">
             <BlogList
               posts={blogPosts}
               onPostClick={(post) => {
                 captureReturnSpot();
-                navigate(`/blog/${post.id}`);
+                navigate(ideasPostPath(post));
               }}
               onClose={closeToOrigin}
             />
@@ -502,13 +504,13 @@ export default function App() {
                 </motion.a>
                 <motion.a
                   whileHover={{ x: 8, color: 'hsl(301, 68%, 69%)' }}
-                  href="/blog"
+                  href={IDEAS_PATH}
                   className="text-lg tracking-[0.1em] py-3 border-b border-border/30"
                   style={{ fontWeight: 900 }}
                   onClick={(e) => {
                     e.preventDefault();
                     setMobileMenuOpen(false);
-                    setTimeout(() => navigate('/blog'), 300);
+                    setTimeout(() => navigate(IDEAS_PATH), 300);
                   }}
                 >
                   {IDEAS_LABEL.toUpperCase()}
@@ -789,13 +791,13 @@ export default function App() {
               <motion.a
                 whileHover={{ color: 'hsl(301, 68%, 69%)' }}
                 transition={{ duration: 0.1 }}
-                href="/blog"
+                href={IDEAS_PATH}
                 className="text-sm tracking-[0.1em] relative group"
                 style={{ fontWeight: 900 }}
                 onClick={(e) => {
                   e.preventDefault();
                   setHoveredNavItem(null);
-                  navigate('/blog');
+                  navigate(IDEAS_PATH);
                 }}
                 onMouseEnter={() => setHoveredNavItem('ideas')}
                 onMouseLeave={() => setHoveredNavItem(null)}

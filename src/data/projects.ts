@@ -2,21 +2,58 @@ import ddxImage from 'figma:asset/59a3acf14a3ec77089ad2f0e718ebacc04bfe3f7.png'
 import pimcoImage from 'figma:asset/39dee249425481024c7c65d018b4c9c60f1ab7e3.png'
 import onboardingImage from 'figma:asset/d10532e2ac62cc0c3ec9f6599a0ed8f441f4b480.png'
 import traceControlImage from 'figma:asset/5d9c8fef4356aa5715e4c3f61ba6f6300045ab81.png'
-import { FEATURED_CASE_STUDY_IDS, workSlugForId } from '../seo/config'
+import { FEATURED_CASE_STUDY_IDS, WORK_PREVIEWS, workSlugForId } from '../seo/config'
 
-export interface Project {
+export type WorkPreviewKind = keyof typeof WORK_PREVIEWS
+
+interface ProjectMetadata {
   id: number
   slug: string
   title: string
-  client: string
-  year: string
+  client?: string
+  year?: string
   description: string
   tags: string[]
-  coverImage: string
   images: string[]
 }
 
-const projectRecords = [
+type ProjectMedia =
+  | { workPreview: WorkPreviewKind; coverImage?: never }
+  | { workPreview?: never; coverImage: string }
+
+export type Project = ProjectMetadata & ProjectMedia
+type ProjectRecord = Omit<ProjectMetadata, 'slug'> & ProjectMedia
+
+const projectRecords: ProjectRecord[] = [
+  {
+    ...WORK_PREVIEWS.haystack,
+    client: 'Speculative concept',
+    year: '2026',
+    tags: ['AI-Workflow', 'Data Visualization', 'Product Strategy', 'Visual Design'],
+    workPreview: 'haystack',
+    images: [],
+  },
+  {
+    ...WORK_PREVIEWS.synthetics,
+    client: 'Palo Alto Networks · XCOR',
+    tags: ['Data Visualization', 'Design Leadership', 'Product Strategy', 'Visual Design', 'X-Function Collaboration'],
+    workPreview: 'synthetics',
+    images: [],
+  },
+  {
+    ...WORK_PREVIEWS.integrations,
+    client: 'Palo Alto Networks · XCOR',
+    tags: ['Design Leadership', 'Product Strategy', 'Service Design', 'Visual Design', 'X-Function Collaboration'],
+    workPreview: 'integrations',
+    images: [],
+  },
+  {
+    ...WORK_PREVIEWS.baton,
+    client: 'Design proposal',
+    tags: ['AI-Workflow', 'Data Visualization', 'Product Strategy', 'Visual Design'],
+    workPreview: 'baton',
+    images: [],
+  },
   {
     id: 1,
     title: 'Developer Onboarding',

@@ -70,8 +70,31 @@ export const PERSON_KNOWS_ABOUT = [
   'User Experience Design',
 ] as const
 
+export const WORK_PREVIEWS = {
+  haystack: {
+    id: 11, slug: 'haystack', title: 'Haystack · AI SRE',
+    description: 'A speculative AI SRE concept exploring how a knowledge graph could give engineers and AI shared context for investigating incidents.',
+  },
+  synthetics: {
+    id: 12, slug: 'synthetics', title: 'Synthetics',
+    description: 'Synthetic checks that help teams find availability and performance issues before users do, and investigate them alongside observability data.',
+  },
+  integrations: {
+    id: 13, slug: 'integrations-hub', title: 'Integrations Hub',
+    description: 'A central place to find and configure observability integrations, then verify that telemetry is coming in.',
+  },
+  baton: {
+    id: 14, slug: 'baton', title: 'Baton',
+    description: 'An AI-assisted workflow prototype that brings related signals together so engineers can understand what changed.',
+  },
+} as const
+
 /** Public case studies in the sitemap. Titles/descriptions match src/data/projects.ts. */
 export const WORK_PAGES = [
+  WORK_PREVIEWS.haystack,
+  WORK_PREVIEWS.synthetics,
+  WORK_PREVIEWS.integrations,
+  WORK_PREVIEWS.baton,
   {
     id: 1,
     slug: 'onboarding',

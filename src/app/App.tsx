@@ -875,6 +875,7 @@ export default function App() {
                       <motion.button
                         key={filter}
                         onClick={() => toggleFilter(filter)}
+                        aria-pressed={selectedFilters.includes(filter)}
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                         transition={{ 
@@ -909,14 +910,14 @@ export default function App() {
               key="resume"
               onClose={closeToOrigin}
             />
-          ) : (
-            <ProjectDetail 
-              key={selectedProject?.id}
-              project={selectedProject} 
+          ) : selectedProject ? (
+            <ProjectDetail
+              key={selectedProject.id}
+              project={selectedProject}
               onClose={handleCloseProject}
               onNext={handleNextProject}
             />
-          )}
+          ) : null}
         </AnimatePresence>
 
         {/* About Section */}

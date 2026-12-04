@@ -1,6 +1,6 @@
 ---
 id: designers-stop-thinking-in-screens
-title: Designers Should Stop Thinking in Screens
+title: Designers Have to Think Beyond Screens
 subtitle: And other things I had to learn the hard way.
 date: July 2026
 readTime: 14 min read

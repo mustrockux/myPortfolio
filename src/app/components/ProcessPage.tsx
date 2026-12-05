@@ -120,17 +120,13 @@ export function ProcessPage({ onClose }: ProcessPageProps) {
     <PortfolioDetailPage
       id="process"
       label={PROCESS_LABEL}
-      title={PROCESS_LABEL}
+      title="Designing with Purpose and Intelligence"
       divider={false}
       onClose={onClose}
     >
-      <section className="mb-12 max-w-3xl" aria-labelledby="process-overview">
-        <h2 id="process-overview" className="sr-only">Overview</h2>
-        <DetailSubheading>Designing with Purpose and Intelligence</DetailSubheading>
-        <p className="portfolio-body-copy mt-3">
-          My process blends traditional design thinking with cutting-edge AI capabilities, creating a collaborative workflow that's both human-centered and technologically empowered.
-        </p>
-      </section>
+      <p className="portfolio-body-copy mb-12 max-w-3xl">
+        My process blends traditional design thinking with cutting-edge AI capabilities, creating a collaborative workflow that's both human-centered and technologically empowered.
+      </p>
 
       {/* Process Phases - Interactive */}
       <section className="mb-12" aria-labelledby="process-phases">

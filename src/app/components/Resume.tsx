@@ -86,7 +86,9 @@ export function Resume({ onClose }: { onClose: () => void }) {
     <PortfolioDetailPage
       id="resume"
       label="Résumé"
+      labelClassName="portfolio-section-heading"
       title="Roxanne Mustafa"
+      displayTitle
       intro={RESUME_SUMMARY}
       onClose={onClose}
       actions={(

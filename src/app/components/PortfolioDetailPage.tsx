@@ -5,6 +5,7 @@ import { X } from 'lucide-react';
 interface PortfolioDetailPageProps {
   id: string;
   label: string;
+  labelClassName?: string;
   title: string;
   displayTitle?: boolean;
   subtitle?: string;
@@ -15,7 +16,7 @@ interface PortfolioDetailPageProps {
   children: ReactNode;
 }
 
-export function PortfolioDetailPage({ id, label, title, displayTitle = false, subtitle, intro, actions, divider = true, onClose, children }: PortfolioDetailPageProps) {
+export function PortfolioDetailPage({ id, label, labelClassName = 'text-xs font-black tracking-widest uppercase', title, displayTitle = false, subtitle, intro, actions, divider = true, onClose, children }: PortfolioDetailPageProps) {
   const titleId = `${id}-title`;
   return (
     <motion.article
@@ -27,7 +28,7 @@ export function PortfolioDetailPage({ id, label, title, displayTitle = false, su
     >
       <header className={divider ? "mb-12 border-b border-border pb-8" : "mb-12"}>
         <div className="flex items-center justify-between gap-4">
-          <p className="text-xs font-black tracking-widest uppercase">{label}</p>
+          <p className={labelClassName}>{label}</p>
           <button
             type="button"
             onClick={onClose}

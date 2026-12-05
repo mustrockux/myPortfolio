@@ -271,6 +271,11 @@
   text-transform: uppercase;
 }
 
+/* Keep the hero name on the section scale, but give it more weight. */
+.portfolio-hero-name {
+  font-weight: 700;
+}
+
 /* Display headlines are visually distinct from the small section labels. */
 @utility portfolio-display-heading {
   font-family: var(--font-body);

@@ -111,13 +111,19 @@
   cursor: pointer;
 }
 
+.work-filter .portfolio-pill {
+  border-color: var(--brand-ink);
+  background-color: transparent;
+  color: var(--brand-ink);
+}
+
 .work-filter[aria-pressed="true"] .portfolio-pill {
   background-color: var(--brand-ink);
   color: var(--background);
 }
 
 .work-filter[aria-pressed="false"]:hover .portfolio-pill {
-  border-color: var(--brand-ink);
+  background-color: color-mix(in srgb, var(--brand-ink) 9%, var(--background));
 }
 
 .work-filter:focus-visible {

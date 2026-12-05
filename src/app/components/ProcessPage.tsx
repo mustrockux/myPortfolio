@@ -124,7 +124,7 @@ export function ProcessPage({ onClose }: ProcessPageProps) {
       divider={false}
       onClose={onClose}
     >
-      <p className="portfolio-body-copy mb-12 max-w-3xl">
+      <p className="portfolio-body-copy mb-12">
         My process blends traditional design thinking with cutting-edge AI capabilities, creating a collaborative workflow that's both human-centered and technologically empowered.
       </p>
 

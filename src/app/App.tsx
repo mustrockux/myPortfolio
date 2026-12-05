@@ -881,7 +881,7 @@ export default function App() {
                         type="button"
                         className="work-filter"
                       >
-                        <span className="work-pill work-pill--filter">{filter}</span>
+                        <span className="portfolio-pill">{filter}</span>
                       </motion.button>
                     ))}
                   </div>

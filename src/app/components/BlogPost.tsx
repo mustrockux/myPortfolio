@@ -77,8 +77,7 @@ export function BlogPost({ post, onClose, onBack }: BlogPostProps) {
             {post.tags.map((tag) => (
               <span
                 key={tag}
-                className="px-2 py-0.5 rounded-full border text-[10px] font-bold tracking-wider uppercase"
-                style={{ borderColor: 'var(--brand-ink)', color: 'var(--brand-ink)', fontFamily: 'var(--font-lato)' }}
+                className="portfolio-pill"
               >
                 {tag}
               </span>

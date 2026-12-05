@@ -86,8 +86,8 @@
   }
 }
 
-/* Same visible dimensions for filter controls and project tags. */
-.work-pill {
+/* Shared pill face for Work filters, project tags, and Ideas tags. */
+.portfolio-pill {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -99,9 +99,6 @@
   font-weight: 700;
   line-height: 1.5;
   letter-spacing: 0.05em;
-}
-
-.work-pill--tag {
   background-color: var(--brand-magenta);
   color: var(--on-brand-magenta);
 }
@@ -114,18 +111,13 @@
   cursor: pointer;
 }
 
-.work-pill--filter {
-  border-color: var(--brand-ink);
-  color: var(--brand-ink);
-}
-
-.work-filter[aria-pressed="true"] .work-pill--filter {
+.work-filter[aria-pressed="true"] .portfolio-pill {
   background-color: var(--brand-ink);
   color: var(--background);
 }
 
-.work-filter[aria-pressed="false"]:hover .work-pill--filter {
-  background-color: color-mix(in srgb, var(--brand-ink) 9%, var(--background));
+.work-filter[aria-pressed="false"]:hover .portfolio-pill {
+  border-color: var(--brand-ink);
 }
 
 .work-filter:focus-visible {

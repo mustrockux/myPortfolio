@@ -106,7 +106,7 @@ export function ProjectDetail({ project, onClose, onNext }: ProjectDetailProps) 
               {project.tags.map((tag, tagIndex) => (
                 <span
                   key={tagIndex}
-                  className="work-pill work-pill--tag"
+                  className="portfolio-pill"
                 >
                   {tag}
                 </span>

@@ -92,7 +92,7 @@ export function WhatShapesMe({ onClose, caseStudies }: WhatShapesMeProps) {
       {/* Close Button */}
       <motion.button
         onClick={onClose}
-        className="fixed top-8 right-8 md:right-16 w-12 h-12 rounded-full border-2 border-foreground flex items-center justify-center z-50 hover:border-brand-accent hover:text-brand-accent transition-all duration-300"
+        className="fixed top-8 right-8 md:right-16 w-12 h-12 rounded-full border-2 border-foreground flex items-center justify-center z-50 hover:border-brand-accent-readable hover:text-brand-accent-readable transition-all duration-300"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
         aria-label="Close"
@@ -170,7 +170,7 @@ export function WhatShapesMe({ onClose, caseStudies }: WhatShapesMeProps) {
                     <li key={project.id}>
                       <Link
                         to={workPath(project)}
-                        className="text-foreground hover:text-brand-accent transition-colors duration-300"
+                        className="text-foreground hover:text-brand-accent-readable transition-colors duration-300"
                         style={{
                           fontFamily: '"EB Garamond", Georgia, serif',
                           fontSize: '20px',
@@ -191,7 +191,7 @@ export function WhatShapesMe({ onClose, caseStudies }: WhatShapesMeProps) {
               {/* Section 1: Music, Production, and Creative Craft */}
               <section className="mb-24 md:mb-32">
                 <h3
-                  className="mb-8 text-foreground tracking-wider uppercase"
+                  className="mb-8 tracking-wider uppercase"
                   style={{
                     fontFamily: 'var(--font-lato)',
                     fontSize: '18px',
@@ -247,7 +247,7 @@ export function WhatShapesMe({ onClose, caseStudies }: WhatShapesMeProps) {
               {/* Section 2: A Shift towards Systems and Design */}
               <section className="mb-24 md:mb-32">
                 <h3
-                  className="mb-8 text-foreground tracking-wider uppercase"
+                  className="mb-8 tracking-wider uppercase"
                   style={{
                     fontFamily: 'var(--font-lato)',
                     fontSize: '18px',
@@ -303,7 +303,7 @@ export function WhatShapesMe({ onClose, caseStudies }: WhatShapesMeProps) {
               {/* Section 3: Perspective Through Travel and Experience */}
               <section className="mb-24 md:mb-32">
                 <h3
-                  className="mb-8 text-foreground tracking-wider uppercase"
+                  className="mb-8 tracking-wider uppercase"
                   style={{
                     fontFamily: 'var(--font-lato)',
                     fontSize: '18px',
@@ -359,7 +359,7 @@ export function WhatShapesMe({ onClose, caseStudies }: WhatShapesMeProps) {
               {/* Section 4: Design as a Way of Thinking */}
               <section className="mb-24 md:mb-32">
                 <h3
-                  className="mb-8 text-foreground tracking-wider uppercase"
+                  className="mb-8 tracking-wider uppercase"
                   style={{
                     fontFamily: 'var(--font-lato)',
                     fontSize: '18px',
@@ -405,7 +405,7 @@ export function WhatShapesMe({ onClose, caseStudies }: WhatShapesMeProps) {
               {/* Section 5: Community, Responsibility, and Place */}
               <section className="mb-24 md:mb-32">
                 <h3
-                  className="mb-8 text-foreground tracking-wider uppercase"
+                  className="mb-8 tracking-wider uppercase"
                   style={{
                     fontFamily: 'var(--font-lato)',
                     fontSize: '18px',
@@ -480,7 +480,7 @@ export function WhatShapesMe({ onClose, caseStudies }: WhatShapesMeProps) {
               {/* Section 6: And Life, Too */}
               <section className="mb-16">
                 <h3
-                  className="mb-8 text-foreground tracking-wider uppercase"
+                  className="mb-8 tracking-wider uppercase"
                   style={{
                     fontFamily: 'var(--font-lato)',
                     fontSize: '18px',

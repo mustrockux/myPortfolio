@@ -125,7 +125,7 @@ export function ProcessPage({ onClose }: ProcessPageProps) {
       {/* Close Button */}
       <motion.button
         onClick={onClose}
-        className="fixed top-8 right-8 md:right-16 w-12 h-12 rounded-full border-2 border-foreground flex items-center justify-center z-[110] hover:border-brand-accent hover:text-brand-accent transition-all duration-300"
+        className="fixed top-8 right-8 md:right-16 w-12 h-12 rounded-full border-2 border-foreground flex items-center justify-center z-[110] hover:border-brand-accent-readable hover:text-brand-accent-readable transition-all duration-300"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
         aria-label="Close"
@@ -190,7 +190,7 @@ export function ProcessPage({ onClose }: ProcessPageProps) {
                     transition={{ delay: index * 0.1 }}
                     whileHover={{ y: -4 }}
                     onClick={() => setActivePhase(isActive ? null : index)}
-                    className="group cursor-pointer border-2 border-border/40 rounded-lg p-8 hover:border-[hsl(301,68%,69%)] transition-all duration-300"
+                    className="group cursor-pointer border-2 border-border/40 rounded-lg p-8 hover:border-brand-accent transition-all duration-300"
                     style={{
                       backgroundColor: isActive ? 'hsl(301, 68%, 69%, 0.05)' : 'transparent',
                       borderColor: isActive ? phase.color : undefined
@@ -267,7 +267,7 @@ export function ProcessPage({ onClose }: ProcessPageProps) {
 
                     {!isActive && (
                       <div 
-                        className="mt-6 text-sm text-foreground/60 group-hover:text-brand-accent transition-colors"
+                        className="mt-6 text-sm text-foreground/60 group-hover:text-brand-accent-readable transition-colors"
                         style={{ fontFamily: 'var(--font-lato)', fontWeight: 700, letterSpacing: '0.1em' }}
                       >
                         CLICK TO LEARN MORE →
@@ -284,15 +284,15 @@ export function ProcessPage({ onClose }: ProcessPageProps) {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="border-2 border-[hsl(301,68%,69%)] rounded-lg p-12 bg-[hsl(301,68%,69%,0.03)] mb-32"
+            className="border-2 border-brand-accent rounded-lg p-12 bg-brand-accent/5 mb-32"
           >
             <div className="flex items-start gap-6">
-              <div className="p-4 bg-[hsl(301,68%,69%)] rounded-full">
+              <div className="p-4 bg-brand-accent rounded-full">
                 <Zap size={32} className="text-white" />
               </div>
               <div>
                 <h3 
-                  className="mb-6 text-[hsl(301,68%,69%)]"
+                  className="mb-6 text-brand-accent"
                   style={{ fontFamily: 'var(--font-lato)', fontSize: '28px', fontWeight: 900 }}
                 >
                   AI-Augmented Design

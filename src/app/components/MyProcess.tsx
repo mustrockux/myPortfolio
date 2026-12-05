@@ -155,7 +155,7 @@ export function MyProcess({ onLearnMore }: { onLearnMore?: () => void }) {
                     onClick={() => {
                       document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
                     }}
-                    className="group px-8 py-4 border-2 border-brand-accent text-brand-accent hover:bg-brand-accent hover:text-on-brand-accent rounded-full transition-all duration-300 flex items-center justify-center gap-3"
+                    className="group px-8 py-4 border-2 border-brand-accent-readable text-brand-accent-readable hover:bg-brand-accent-readable hover:text-on-brand-accent rounded-full transition-all duration-300 flex items-center justify-center gap-3"
                     style={{ 
                       fontFamily: 'var(--font-lato)',
                       fontWeight: 900,
@@ -174,7 +174,7 @@ export function MyProcess({ onLearnMore }: { onLearnMore?: () => void }) {
                   <motion.button
                     whileHover={{ x: 4 }}
                     whileTap={{ scale: 0.98 }}
-                    className="group py-4 text-foreground hover:text-brand-accent transition-all duration-300 flex items-center justify-center gap-2"
+                    className="group py-4 text-foreground hover:text-brand-accent-readable transition-all duration-300 flex items-center justify-center gap-2"
                     style={{ 
                       fontFamily: 'var(--font-lato)',
                       fontWeight: 700,

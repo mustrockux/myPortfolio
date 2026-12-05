@@ -328,7 +328,7 @@ export default function App() {
         <div className="max-w-[1800px] mx-auto px-4 sm:px-8 md:px-16 py-4 sm:py-6 flex justify-between items-center">
           <motion.a 
             href="/"
-            whileHover={{ color: 'var(--brand-accent)' }}
+            whileHover={{ color: 'var(--brand-accent-readable)' }}
             className="cursor-pointer transition-colors duration-100 flex flex-col sm:flex-row items-start sm:items-center gap-1 sm:gap-3"
             onClick={(e) => {
               e.preventDefault();
@@ -375,7 +375,7 @@ export default function App() {
 
             {/* Social Icons - Always visible */}
             <motion.button
-              whileHover={{ borderColor: 'var(--brand-accent)', color: 'var(--brand-accent)' }}
+              whileHover={{ borderColor: 'var(--brand-accent-readable)', color: 'var(--brand-accent-readable)' }}
               onClick={() => setShowContactForm(true)}
               className="w-9 h-9 rounded-full border-2 border-foreground flex items-center justify-center transition-all duration-100"
               aria-label="Email"
@@ -383,7 +383,7 @@ export default function App() {
               <Mail size={16} />
             </motion.button>
             <motion.a 
-              whileHover={{ borderColor: 'var(--brand-accent)', color: 'var(--brand-accent)' }}
+              whileHover={{ borderColor: 'var(--brand-accent-readable)', color: 'var(--brand-accent-readable)' }}
               href={LINKEDIN_URL} 
               target="_blank"
               rel="noopener noreferrer"
@@ -430,7 +430,7 @@ export default function App() {
             >
               <nav className="flex flex-col p-8 gap-8" style={{ fontFamily: 'var(--font-lato)' }}>
                 <motion.a
-                  whileHover={{ x: 8, color: 'var(--brand-accent)' }}
+                  whileHover={{ x: 8, color: 'var(--brand-accent-readable)' }}
                   href="#process"
                   className="text-lg tracking-[0.1em] py-3 border-b border-border/30"
                   style={{ fontWeight: 900 }}
@@ -450,7 +450,7 @@ export default function App() {
                   PROCESS
                 </motion.a>
                 <motion.a
-                  whileHover={{ x: 8, color: 'var(--brand-accent)' }}
+                  whileHover={{ x: 8, color: 'var(--brand-accent-readable)' }}
                   href="#work"
                   className="text-lg tracking-[0.1em] py-3 border-b border-border/30"
                   style={{ fontWeight: 900 }}
@@ -470,7 +470,7 @@ export default function App() {
                   WORK
                 </motion.a>
                 <motion.a
-                  whileHover={{ x: 8, color: 'var(--brand-accent)' }}
+                  whileHover={{ x: 8, color: 'var(--brand-accent-readable)' }}
                   href="#about"
                   className="text-lg tracking-[0.1em] py-3 border-b border-border/30"
                   style={{ fontWeight: 900 }}
@@ -483,7 +483,7 @@ export default function App() {
                   {ABOUT_LABEL.toUpperCase()}
                 </motion.a>
                 <motion.a
-                  whileHover={{ x: 8, color: 'var(--brand-accent)' }}
+                  whileHover={{ x: 8, color: 'var(--brand-accent-readable)' }}
                   href="#contact"
                   className="text-lg tracking-[0.1em] py-3 border-b border-border/30"
                   style={{ fontWeight: 900 }}
@@ -503,7 +503,7 @@ export default function App() {
                   {CONTACT_LABEL.toUpperCase()}
                 </motion.a>
                 <motion.a
-                  whileHover={{ x: 8, color: 'var(--brand-accent)' }}
+                  whileHover={{ x: 8, color: 'var(--brand-accent-readable)' }}
                   href={IDEAS_PATH}
                   className="text-lg tracking-[0.1em] py-3 border-b border-border/30"
                   style={{ fontWeight: 900 }}
@@ -516,7 +516,7 @@ export default function App() {
                   {IDEAS_LABEL.toUpperCase()}
                 </motion.a>
                 <motion.a
-                  whileHover={{ x: 8, color: 'var(--brand-accent)' }}
+                  whileHover={{ x: 8, color: 'var(--brand-accent-readable)' }}
                   href="/resume"
                   className="text-lg tracking-[0.1em] py-3 border-b border-border/30"
                   style={{ fontWeight: 900 }}
@@ -664,7 +664,7 @@ export default function App() {
                     {HOME_H1}
                   </h1>
                   <p
-                    className="relative z-10 mt-6 text-brand-display"
+                    className="relative z-10 mt-6 text-brand-accent"
                     style={{
                       fontFamily: 'var(--font-bodoni)',
                       fontSize: 'clamp(32px, 8vw, 65px)',
@@ -699,7 +699,7 @@ export default function App() {
           >
             <div className="max-w-[1800px] mx-auto flex justify-center sm:gap-8 md:gap-12 gap-6 min-w-max sm:min-w-0">
               <motion.a
-                whileHover={{ color: 'var(--brand-accent)' }}
+                whileHover={{ color: 'var(--brand-accent-readable)' }}
                 transition={{ duration: 0.1 }}
                 href="#process"
                 className="text-sm tracking-[0.1em] relative group"
@@ -714,10 +714,10 @@ export default function App() {
                 onBlur={() => setHoveredNavItem(null)}
               >
                 PROCESS
-                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-brand-accent group-hover:w-full transition-all duration-100"></span>
+                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-brand-accent-readable group-hover:w-full transition-all duration-100"></span>
               </motion.a>
               <motion.a
-                whileHover={{ color: 'var(--brand-accent)' }}
+                whileHover={{ color: 'var(--brand-accent-readable)' }}
                 transition={{ duration: 0.1 }}
                 href="#work"
                 className="text-sm tracking-[0.1em] relative group"
@@ -732,10 +732,10 @@ export default function App() {
                 onBlur={() => setHoveredNavItem(null)}
               >
                 WORK
-                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-brand-accent group-hover:w-full transition-all duration-100"></span>
+                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-brand-accent-readable group-hover:w-full transition-all duration-100"></span>
               </motion.a>
               <motion.a
-                whileHover={{ color: 'var(--brand-accent)' }}
+                whileHover={{ color: 'var(--brand-accent-readable)' }}
                 transition={{ duration: 0.1 }}
                 href="#about"
                 className="text-sm tracking-[0.1em] relative group"
@@ -750,10 +750,10 @@ export default function App() {
                 onBlur={() => setHoveredNavItem(null)}
               >
                 {ABOUT_LABEL.toUpperCase()}
-                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-brand-accent group-hover:w-full transition-all duration-100"></span>
+                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-brand-accent-readable group-hover:w-full transition-all duration-100"></span>
               </motion.a>
               <motion.a
-                whileHover={{ color: 'var(--brand-accent)' }}
+                whileHover={{ color: 'var(--brand-accent-readable)' }}
                 transition={{ duration: 0.1 }}
                 href="#contact"
                 className="text-sm tracking-[0.1em] relative group"
@@ -768,10 +768,10 @@ export default function App() {
                 onBlur={() => setHoveredNavItem(null)}
               >
                 {CONTACT_LABEL.toUpperCase()}
-                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-brand-accent group-hover:w-full transition-all duration-100"></span>
+                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-brand-accent-readable group-hover:w-full transition-all duration-100"></span>
               </motion.a>
               <motion.a
-                whileHover={{ color: 'var(--brand-accent)' }}
+                whileHover={{ color: 'var(--brand-accent-readable)' }}
                 transition={{ duration: 0.1 }}
                 href="/resume"
                 className="text-sm tracking-[0.1em] relative group"
@@ -787,10 +787,10 @@ export default function App() {
                 onBlur={() => setHoveredNavItem(null)}
               >
                 RÉSUMÉ
-                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-brand-accent group-hover:w-full transition-all duration-100"></span>
+                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-brand-accent-readable group-hover:w-full transition-all duration-100"></span>
               </motion.a>
               <motion.a
-                whileHover={{ color: 'var(--brand-accent)' }}
+                whileHover={{ color: 'var(--brand-accent-readable)' }}
                 transition={{ duration: 0.1 }}
                 href={IDEAS_PATH}
                 className="text-sm tracking-[0.1em] relative group"
@@ -806,7 +806,7 @@ export default function App() {
                 onBlur={() => setHoveredNavItem(null)}
               >
                 {IDEAS_LABEL.toUpperCase()}
-                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-brand-accent group-hover:w-full transition-all duration-100"></span>
+                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-brand-accent-readable group-hover:w-full transition-all duration-100"></span>
               </motion.a>
             </div>
           </motion.div>
@@ -1022,7 +1022,7 @@ export default function App() {
                             e.preventDefault();
                             navigate('/about');
                           }}
-                          className="group py-4 text-foreground hover:text-brand-accent transition-all duration-300 flex items-center gap-2"
+                          className="group py-4 text-foreground hover:text-brand-accent-readable transition-all duration-300 flex items-center gap-2"
                           style={{ 
                             fontFamily: 'var(--font-lato)',
                             fontWeight: 700,
@@ -1128,7 +1128,7 @@ export default function App() {
 
                     <div className="flex gap-4 items-center">
                       <motion.button
-                        whileHover={{ borderColor: 'var(--brand-accent)', color: 'var(--brand-accent)' }}
+                        whileHover={{ borderColor: 'var(--brand-accent-readable)', color: 'var(--brand-accent-readable)' }}
                         onClick={() => setShowContactForm(true)}
                         className="w-9 h-9 rounded-full border-2 border-foreground flex items-center justify-center transition-all duration-100"
                         aria-label="Email"
@@ -1136,7 +1136,7 @@ export default function App() {
                         <Mail size={16} />
                       </motion.button>
                       <motion.a 
-                        whileHover={{ borderColor: 'var(--brand-accent)', color: 'var(--brand-accent)' }}
+                        whileHover={{ borderColor: 'var(--brand-accent-readable)', color: 'var(--brand-accent-readable)' }}
                         href={LINKEDIN_URL} 
                         target="_blank"
                         rel="noopener noreferrer"

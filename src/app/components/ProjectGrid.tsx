@@ -81,7 +81,7 @@ function ProjectCard({ project, index, onProjectClick }: { project: Project; ind
       {/* Project Info - Minimal */}
       <div className="mb-1">
         <h3 
-          className="leading-[1.1] group-hover:opacity-60 transition-opacity duration-500"
+          className="leading-[1.1] text-brand-accent"
           style={{ fontSize: '38px' }}
         >
           {project.title}

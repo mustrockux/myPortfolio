@@ -27,8 +27,8 @@
   --magenta-300: #e67ce4;
   --magenta-200: #f454ee;
   --magenta-50: #f6e0f4;
-  --brand-accent: var(--magenta-700);
-  --brand-display: var(--magenta-500);
+  --brand-accent: var(--magenta-500);
+  --brand-accent-readable: var(--magenta-700);
   --brand-decoration: var(--magenta-200);
   --work-filter-hover: var(--magenta-50);
   --on-brand-accent: oklch(0.97 0.015 80);
@@ -77,7 +77,7 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-brand-accent: var(--brand-accent);
-  --color-brand-display: var(--brand-display);
+  --color-brand-accent-readable: var(--brand-accent-readable);
   --color-brand-decoration: var(--brand-decoration);
   --color-on-brand-accent: var(--on-brand-accent);
 }
@@ -91,17 +91,20 @@
     color: var(--foreground);
     margin: 0;
   }
+  h3 {
+    color: var(--brand-accent-readable);
+  }
 }
 
 /* A ring distinguishes hover and focus without swapping to another magenta. */
 .portfolio-primary-action {
-  background-color: var(--brand-accent);
+  background-color: var(--brand-accent-readable);
   color: var(--on-brand-accent);
 }
 
 .portfolio-primary-action:not(:disabled):hover,
 .portfolio-primary-action:focus-visible {
-  outline: 2px solid var(--brand-accent);
+  outline: 2px solid var(--brand-accent-readable);
   outline-offset: 2px;
 }
 
@@ -118,7 +121,7 @@
   font-weight: 700;
   line-height: 1.5;
   letter-spacing: 0.05em;
-  background-color: var(--brand-accent);
+  background-color: var(--brand-accent-readable);
   color: var(--on-brand-accent);
 }
 
@@ -132,14 +135,14 @@
 
 .portfolio-pill--outline,
 .work-filter .portfolio-pill {
-  border-color: var(--brand-accent);
+  border-color: var(--brand-accent-readable);
   background-color: transparent;
-  color: var(--brand-accent);
+  color: var(--brand-accent-readable);
 }
 
 .portfolio-pill--work-tag,
 .work-filter[aria-pressed="true"] .portfolio-pill {
-  background-color: var(--brand-accent);
+  background-color: var(--brand-accent-readable);
   color: var(--on-brand-accent);
 }
 
@@ -148,7 +151,7 @@
 }
 
 .work-filter:focus-visible {
-  outline: 2px solid var(--brand-accent);
+  outline: 2px solid var(--brand-accent-readable);
   outline-offset: 1px;
 }
 
@@ -182,7 +185,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--brand-accent);
+  color: var(--brand-accent-readable);
   margin-top: 1.5rem;
 }
 
@@ -206,7 +209,7 @@
 
 .blog-content ul li::before {
   content: "–";
-  color: var(--brand-accent);
+  color: var(--brand-accent-readable);
   position: absolute;
   left: -1rem;
 }
@@ -238,7 +241,7 @@
 }
 
 .blog-content a {
-  color: var(--brand-accent);
+  color: var(--brand-accent-readable);
   text-decoration: underline;
   text-underline-offset: 4px;
   transition: color 0.2s;

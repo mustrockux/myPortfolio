@@ -137,14 +137,14 @@ export function BlogPost({ post, onClose, onBack }: BlogPostProps) {
             <ol className="space-y-3">
               {refLinks.map((ref, i) => (
                 <li key={i} className="flex gap-3">
-                  <span className="text-brand-accent shrink-0" style={{ fontFamily: 'var(--font-lato)', fontSize: '13px', fontWeight: 700 }}>
+                  <span className="text-brand-accent-readable shrink-0" style={{ fontFamily: 'var(--font-lato)', fontSize: '13px', fontWeight: 700 }}>
                     {i + 1}.
                   </span>
                   <a
                     href={ref.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-brand-accent hover:text-foreground transition-colors duration-200 underline underline-offset-4"
+                    className="text-brand-accent-readable hover:text-foreground transition-colors duration-200 underline underline-offset-4"
                     style={{ fontFamily: '"EB Garamond", Georgia, serif', fontSize: '16px' }}
                   >
                     {ref.label}

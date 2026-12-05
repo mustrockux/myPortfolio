@@ -104,7 +104,7 @@ export function Resume({ onClose }: { onClose: () => void }) {
             <X size={19} />
           </button>
         </div>
-        <h1 id="resume-title" className="mt-2 text-4xl leading-tight sm:text-6xl" style={serif}>Roxanne Mustafa</h1>
+        <h1 id="resume-title" className="mt-2 text-4xl text-brand-accent leading-tight sm:text-6xl" style={serif}>Roxanne Mustafa</h1>
         <p className="mt-4 max-w-3xl text-lg leading-relaxed sm:text-xl" style={serif}>{RESUME_SUMMARY}</p>
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
           <a

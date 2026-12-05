@@ -74,8 +74,7 @@ export function MusicPlayer() {
                   fontSize: '12px',
                   fontWeight: 600,
                   letterSpacing: '0.05em',
-                  textTransform: 'uppercase',
-                  color: '#1a1a1a'
+                  textTransform: 'uppercase'
                 }}
               >
                 My Music Credits
@@ -126,7 +125,7 @@ export function MusicPlayer() {
                   </div>
                   <ExternalLink
                     size={14}
-                    className="text-foreground/20 group-hover:text-brand-accent transition-colors mt-0.5 shrink-0"
+                    className="text-foreground/20 group-hover:text-brand-accent-readable transition-colors mt-0.5 shrink-0"
                   />
                 </motion.a>
               ))}

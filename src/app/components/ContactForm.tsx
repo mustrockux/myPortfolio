@@ -89,7 +89,7 @@ export function ContactForm({ isOpen, onClose }: ContactFormProps) {
               </h2>
               <button
                 onClick={handleClose}
-                className="text-foreground hover:text-brand-accent transition-colors duration-200"
+                className="text-foreground hover:text-brand-accent-readable transition-colors duration-200"
                 aria-label="Close"
               >
                 <X size={24} />
@@ -103,7 +103,7 @@ export function ContactForm({ isOpen, onClose }: ContactFormProps) {
                 animate={{ opacity: 1, y: 0 }}
                 className="px-8 py-16 flex flex-col items-center text-center gap-4"
               >
-                <CheckCircle size={48} className="text-brand-accent" />
+                <CheckCircle size={48} className="text-brand-accent-readable" />
                 <p
                   className="text-foreground"
                   style={{ fontFamily: 'var(--font-lato)', fontSize: '18px', fontWeight: 700, letterSpacing: '0.05em' }}
@@ -191,7 +191,7 @@ export function ContactForm({ isOpen, onClose }: ContactFormProps) {
                       className="block mb-2 text-foreground/80"
                       style={{ fontFamily: 'var(--font-lato)', fontSize: '12px', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase' }}
                     >
-                      Your Email <span className="text-brand-accent">*</span>
+                      Your Email <span className="text-brand-accent-readable">*</span>
                     </label>
                     <input
                       type="email"
@@ -201,7 +201,7 @@ export function ContactForm({ isOpen, onClose }: ContactFormProps) {
                       required
                       disabled={status === "submitting"}
                       placeholder="your.email@example.com"
-                      className="w-full px-4 py-3 bg-background border border-border text-foreground focus:border-brand-accent focus:outline-none transition-colors duration-200 disabled:opacity-50"
+                      className="w-full px-4 py-3 bg-background border border-border text-foreground focus:border-brand-accent-readable focus:outline-none transition-colors duration-200 disabled:opacity-50"
                       style={{ fontFamily: '"EB Garamond", Georgia, serif', fontSize: '16px' }}
                     />
                   </div>
@@ -213,7 +213,7 @@ export function ContactForm({ isOpen, onClose }: ContactFormProps) {
                       className="block mb-2 text-foreground/80"
                       style={{ fontFamily: 'var(--font-lato)', fontSize: '12px', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase' }}
                     >
-                      Message <span className="text-brand-accent">*</span>
+                      Message <span className="text-brand-accent-readable">*</span>
                     </label>
                     <textarea
                       id="message"
@@ -223,7 +223,7 @@ export function ContactForm({ isOpen, onClose }: ContactFormProps) {
                       disabled={status === "submitting"}
                       rows={8}
                       placeholder="Share your thoughts, questions, or project ideas..."
-                      className="w-full px-4 py-3 bg-background border border-border text-foreground focus:border-brand-accent focus:outline-none transition-colors duration-200 resize-vertical disabled:opacity-50"
+                      className="w-full px-4 py-3 bg-background border border-border text-foreground focus:border-brand-accent-readable focus:outline-none transition-colors duration-200 resize-vertical disabled:opacity-50"
                       style={{ fontFamily: '"EB Garamond", Georgia, serif', fontSize: '16px', lineHeight: '1.6' }}
                     />
                   </div>

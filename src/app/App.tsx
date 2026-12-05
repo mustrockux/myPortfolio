@@ -560,15 +560,7 @@ export default function App() {
                   style={{ marginTop: '-40px' }}
                 >
                   <h1
-                    className="relative z-10"
-                    style={{
-                      fontFamily: 'var(--font-lato)',
-                      fontWeight: 700,
-                      fontSize: '18px',
-                      letterSpacing: '0.1em',
-                      textTransform: 'uppercase',
-                      color: '#1a1a1a',
-                    }}
+                    className="portfolio-detail-subheading relative z-10"
                   >
                     {HOME_H1}
                   </h1>

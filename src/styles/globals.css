@@ -270,6 +270,15 @@
   text-transform: uppercase;
 }
 
+/* Typography shared by detail subheads and the identity above the home hero. */
+.portfolio-detail-subheading {
+  font-family: var(--font-lato);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--subheading-ink);
+}
+
 /* Work cards and case-study page titles share a visual role, not a heading level. */
 .portfolio-work-title {
   font-family: var(--font-body);

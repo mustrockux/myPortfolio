@@ -1,6 +1,6 @@
 import { ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { PROCESS_LABEL, PROCESS_PATH } from '../../seo/config';
+import { PROCESS_PATH } from '../../seo/config';
 
 const serif = { fontFamily: '"EB Garamond", Georgia, serif' };
 
@@ -22,8 +22,8 @@ export function MyProcess() {
             <p className="text-xl leading-relaxed text-foreground" style={serif}>
               Every feature I design is measured by its impact, its clarity, and its respect for the people using it. Whether I'm working on observability, developer experience, or AI-assisted workflows, my aim is the same: create tools that make difficult work feel supported, intuitive, and meaningful.
             </p>
-            <Link to={PROCESS_PATH} className="group inline-flex min-h-11 items-center gap-1 rounded-sm text-sm font-bold text-brand-accent-readable hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent-readable" style={{ fontFamily: 'var(--font-lato)' }}>
-              {PROCESS_LABEL}
+            <Link to={PROCESS_PATH} className="portfolio-primary-action">
+              Learn more
               <ChevronRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
             </Link>
           </div>

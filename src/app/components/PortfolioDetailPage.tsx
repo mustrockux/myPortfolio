@@ -1,0 +1,54 @@
+import type { ReactNode } from 'react';
+import { motion } from 'motion/react';
+import { X } from 'lucide-react';
+
+const serif = { fontFamily: '"EB Garamond", Georgia, serif' };
+
+interface PortfolioDetailPageProps {
+  id: string;
+  label: string;
+  title: string;
+  intro?: ReactNode;
+  actions?: ReactNode;
+  onClose: () => void;
+  children: ReactNode;
+}
+
+export function PortfolioDetailPage({ id, label, title, intro, actions, onClose, children }: PortfolioDetailPageProps) {
+  const titleId = `${id}-title`;
+  return (
+    <motion.article
+      aria-labelledby={titleId}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      className="mx-auto min-h-screen max-w-[1200px] px-6 pt-24 pb-20 sm:px-10 lg:px-16"
+      style={{ fontFamily: 'var(--font-lato)' }}
+    >
+      <header className="mb-12 border-b border-border pb-8">
+        <div className="flex items-center justify-between gap-4">
+          <p className="text-xs font-black tracking-widest uppercase">{label}</p>
+          <button
+            type="button"
+            onClick={onClose}
+            className="flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border hover:border-foreground focus-visible:outline-2 focus-visible:outline-offset-4"
+            aria-label={`Close ${label.toLowerCase()}`}
+          >
+            <X size={19} aria-hidden="true" />
+          </button>
+        </div>
+        <h1 id={titleId} className="mt-2 text-4xl leading-tight text-brand-accent sm:text-6xl" style={serif}>{title}</h1>
+        {intro && <p className="mt-4 max-w-3xl text-lg leading-relaxed sm:text-xl" style={serif}>{intro}</p>}
+        {actions && <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">{actions}</div>}
+      </header>
+      {children}
+    </motion.article>
+  );
+}
+
+export function DetailSectionHeading({ id, children }: { id?: string; children: ReactNode }) {
+  return <h2 id={id} className="mb-5 border-b border-border pb-2 text-sm font-black tracking-widest text-foreground uppercase">{children}</h2>;
+}
+
+export function DetailSubheading({ children }: { children: ReactNode }) {
+  return <h3 className="font-bold text-brand-accent-readable">{children}</h3>;
+}

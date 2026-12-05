@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, Fragment } from 'react';
+import { useState, useRef, useEffect, useLayoutEffect, Fragment } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import type { MouseEvent as ReactMouseEvent } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
@@ -67,15 +67,14 @@ export default function App() {
   const showResume = path === '/resume';
   const showProcessPage = path === PROCESS_PATH;
   const showWhatShapesMe = path === ABOUT_PATH || path === '/about-me';
+  const showDetailPage = showResume || showProcessPage || showWhatShapesMe;
   const workSegment = path.startsWith('/work/') ? path.slice('/work/'.length) : '';
   const selectedProject = workSegment
     ? (projects.find((p) => p.slug === workSegment || String(p.id) === workSegment) ?? null)
     : null;
   const showHomeHero =
     !selectedProject &&
-    !showResume &&
-    !showProcessPage &&
-    !showWhatShapesMe &&
+    !showDetailPage &&
     !showIdeas &&
     !selectedPost;
 
@@ -90,6 +89,13 @@ export default function App() {
       navigate(canonical, { replace: true });
     }
   }, [path, workSegment, selectedProject, navigate]);
+
+  // Standalone pages use the document scroll, not an overlay or the landing page's scroll position.
+  useLayoutEffect(() => {
+    if (showDetailPage && pendingRestore.current?.pathname !== path) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  }, [path, showDetailPage]);
 
   // Keep the last viewed case study in sync for every entry path:
   // homepage clicks, /about links, direct URLs, and next-project navigation.
@@ -106,6 +112,7 @@ export default function App() {
   }, [path]);
 
   const captureReturnSpot = () => {
+    pendingRestore.current = null;
     const spot = {
       pathname: location.pathname,
       hash: location.hash,
@@ -127,7 +134,7 @@ export default function App() {
     }
     const spot = returnStack.current.pop() ?? { pathname: '/', hash: '', scrollY: 0 };
     pendingRestore.current = spot;
-    navigate(spot.pathname || '/');
+    navigate({ pathname: spot.pathname || '/', hash: spot.hash });
   };
 
   const goToIdeasIndex = () => {
@@ -207,6 +214,8 @@ export default function App() {
     setHoveredNavItem(null);
     if (href.startsWith('/#') && path === '/' && location.hash === href.slice(1)) {
       scrollToSection(href.slice(2));
+    } else if (href === path && showDetailPage) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
     } else {
       navigate(href);
     }
@@ -215,7 +224,9 @@ export default function App() {
   useEffect(() => {
     const spot = pendingRestore.current;
     if (spot && path === (spot.pathname || '/')) {
-      const apply = () => window.scrollTo({ top: spot.scrollY, behavior: 'instant' });
+      const apply = () => {
+        if (pendingRestore.current === spot) window.scrollTo({ top: spot.scrollY, behavior: 'instant' });
+      };
       apply();
       const timers = [50, 200, 400, 800].map((ms) => window.setTimeout(apply, ms));
       const done = window.setTimeout(() => {
@@ -247,23 +258,23 @@ export default function App() {
   ];
 
   const toggleFilter = (filter: string) => {
-    setSelectedFilters(prev => 
-      prev.includes(filter) 
+    setSelectedFilters(prev =>
+      prev.includes(filter)
         ? prev.filter(f => f !== filter)
         : [...prev, filter]
     );
   };
 
-  const filteredProjects = selectedFilters.length === 0 
-    ? projects 
-    : projects.filter(project => 
+  const filteredProjects = selectedFilters.length === 0
+    ? projects
+    : projects.filter(project =>
         project.tags.some(tag => selectedFilters.includes(tag))
       );
 
   const pageSeo = getSeoPage(path);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className={showDetailPage ? "min-h-screen bg-background [overflow-anchor:none]" : "min-h-screen bg-background"}>
       <Seo
         title={pageSeo.title}
         description={pageSeo.description}
@@ -275,23 +286,6 @@ export default function App() {
       <AnimatePresence>
         {showComingSoon && (
           <ComingSoon onClose={() => setShowComingSoon(false)} />
-        )}
-      </AnimatePresence>
-
-      {/* Process Page - Full Screen Overlay */}
-      <AnimatePresence>
-        {showProcessPage && (
-          <ProcessPage onClose={closeToOrigin} />
-        )}
-      </AnimatePresence>
-
-      {/* About page overlay */}
-      <AnimatePresence>
-        {showWhatShapesMe && (
-          <WhatShapesMe
-            onClose={closeToOrigin}
-            caseStudies={featuredCaseStudies}
-          />
         )}
       </AnimatePresence>
 
@@ -334,7 +328,7 @@ export default function App() {
         style={{ fontFamily: 'var(--font-lato)' }}
       >
         <div className="max-w-[1800px] mx-auto px-4 sm:px-8 md:px-16 py-4 sm:py-6 flex justify-between items-center">
-          <motion.a 
+          <motion.a
             href="/"
             whileHover={{ color: 'var(--brand-accent-readable)' }}
             className="cursor-pointer transition-colors duration-100 flex flex-col sm:flex-row items-start sm:items-center gap-1 sm:gap-3"
@@ -343,16 +337,16 @@ export default function App() {
               goHomeTop();
             }}
           >
-            <span 
+            <span
               className="tracking-[0.1em]"
               style={{ fontWeight: 900, fontSize: '12px' }}
             >
               ROXANNE MUSTAFA
             </span>
-            <span 
+            <span
               className="tracking-[0.1em] hidden sm:inline"
-              style={{ 
-                fontWeight: 900, 
+              style={{
+                fontWeight: 900,
                 fontSize: '12px',
                 textTransform: 'uppercase',
                 color: 'hsl(0, 0%, 73%)'
@@ -371,12 +365,12 @@ export default function App() {
               aria-expanded={mobileMenuOpen}
               aria-controls={mobileMenuOpen ? "portfolio-menu-mobile" : undefined}
             >
-              <motion.span 
+              <motion.span
                 animate={mobileMenuOpen ? { rotate: 45, y: 7 } : { rotate: 0, y: 0 }}
                 transition={{ duration: 0.2 }}
                 className="w-full h-[2px] bg-foreground origin-center"
               />
-              <motion.span 
+              <motion.span
                 animate={mobileMenuOpen ? { rotate: -45, y: -7 } : { rotate: 0, y: 0 }}
                 transition={{ duration: 0.2 }}
                 className="w-full h-[2px] bg-foreground origin-center"
@@ -400,13 +394,13 @@ export default function App() {
             onClick={() => setMobileMenuOpen(false)}
           >
             {/* Backdrop */}
-            <motion.div 
+            <motion.div
               className="absolute inset-0 bg-background/95 backdrop-blur-md"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
             />
-            
+
             {/* Menu Content */}
             <motion.div
               initial={{ x: '100%' }}
@@ -439,7 +433,7 @@ export default function App() {
         {/* Hero Section - Stark and Spacious - Hide immediately when project selected */}
         {showHomeHero && (
           <AnimatePresence>
-            <motion.section 
+            <motion.section
               key="hero"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -514,14 +508,14 @@ export default function App() {
                       data-hero-icon={hoveredNavItem}
                       aria-hidden="true"
                       initial={{ opacity: 0, scale: 0.8 }}
-                      animate={{ 
-                        opacity: 0.4, 
+                      animate={{
+                        opacity: 0.4,
                         scale: [1, 1.03, 1]
                       }}
                       exit={{ opacity: 0, scale: 0.8, transition: { duration: 0.25, ease: "easeOut" } }}
-                      transition={{ 
+                      transition={{
                         opacity: { duration: 0.6, ease: "easeOut" },
-                        scale: { 
+                        scale: {
                           duration: 4.5,
                           repeat: Infinity,
                           ease: "easeInOut"
@@ -529,11 +523,11 @@ export default function App() {
                       }}
                       className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none"
                     >
-                      <img 
-                        src={navIcons[hoveredNavItem]} 
-                        alt="" 
+                      <img
+                        src={navIcons[hoveredNavItem]}
+                        alt=""
                         className="w-full h-full object-contain"
-                        style={{ 
+                        style={{
                           maxWidth: hoveredNavItem === 'contact' || hoveredNavItem === 'resume' ? '600px' : '800px',
                           maxHeight: hoveredNavItem === 'contact' || hoveredNavItem === 'resume' ? '400px' : '500px'
                         }}
@@ -619,94 +613,96 @@ export default function App() {
           </motion.nav>
         )}
 
-        {/* Projects Section */}
-        <AnimatePresence mode="wait">
-          {!selectedProject && !showResume ? (
-            <motion.section 
-              key="projects"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.6 }}
-              id="work" 
-              className="py-10 sm:py-12 md:py-16 px-8 md:px-16"
-            >
-              <div className="max-w-[1800px] mx-auto">
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.8, delay: 0.3 }}
-                  className="mb-16"
-                >
-                  <h2 
-                    className="text-foreground"
-                    style={{ 
-                      fontFamily: 'var(--font-lato)', 
-                      fontSize: '18px',
-                      color: '#1a1a1a',
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.1em',
-                      fontWeight: 700
-                    }}
-                  >
-                    WORK
-                  </h2>
-                </motion.div>
-                
-                {/* Filter Pills */}
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: 0.4 }}
-                  className="mb-16"
-                  style={{ fontFamily: 'var(--font-lato)' }}
-                >
-                  <div 
-                    className="text-foreground/60 mb-3"
-                    style={{
-                      fontWeight: 700,
-                      fontSize: '11px',
-                      letterSpacing: '0.1em',
-                      textTransform: 'uppercase'
-                    }}
-                  >
-                    Filter by
-                  </div>
-                  <div className="flex flex-wrap gap-0.5" role="group" aria-label="Filter Work projects">
-                    {filterCategories.map((filter) => (
-                      <motion.button
-                        key={filter}
-                        onClick={() => toggleFilter(filter)}
-                        aria-pressed={selectedFilters.includes(filter)}
-                        type="button"
-                        className="work-filter"
-                      >
-                        <span className="portfolio-pill">{filter}</span>
-                      </motion.button>
-                    ))}
-                  </div>
-                </motion.div>
+        {/* Standalone pages share the document layout and persistent site header. */}
+        {showResume && <Resume onClose={closeToOrigin} />}
+        {showProcessPage && <ProcessPage onClose={closeToOrigin} />}
+        {showWhatShapesMe && <WhatShapesMe onClose={closeToOrigin} caseStudies={featuredCaseStudies} />}
 
-                <ProjectGrid 
-                  projects={filteredProjects} 
-                  onProjectClick={handleOpenProject}
-                />
-              </div>
-            </motion.section>
-          ) : showResume ? (
-            <Resume 
-              key="resume"
-              onClose={closeToOrigin}
-            />
-          ) : selectedProject ? (
-            <ProjectDetail
-              key={selectedProject.id}
-              project={selectedProject}
-              onClose={handleCloseProject}
-              onNext={handleNextProject}
-            />
-          ) : null}
-        </AnimatePresence>
+        {/* Projects Section */}
+        {!showDetailPage && (
+          <AnimatePresence mode="wait">
+            {showHomeHero ? (
+              <motion.section
+                key="projects"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.6 }}
+                id="work"
+                className="py-10 sm:py-12 md:py-16 px-8 md:px-16"
+              >
+                <div className="max-w-[1800px] mx-auto">
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.8, delay: 0.3 }}
+                    className="mb-16"
+                  >
+                    <h2
+                      className="text-foreground"
+                      style={{
+                        fontFamily: 'var(--font-lato)',
+                        fontSize: '18px',
+                        color: '#1a1a1a',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.1em',
+                        fontWeight: 700
+                      }}
+                    >
+                      WORK
+                    </h2>
+                  </motion.div>
+
+                  {/* Filter Pills */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8, delay: 0.4 }}
+                    className="mb-16"
+                    style={{ fontFamily: 'var(--font-lato)' }}
+                  >
+                    <div
+                      className="text-foreground/60 mb-3"
+                      style={{
+                        fontWeight: 700,
+                        fontSize: '11px',
+                        letterSpacing: '0.1em',
+                        textTransform: 'uppercase'
+                      }}
+                    >
+                      Filter by
+                    </div>
+                    <div className="flex flex-wrap gap-0.5" role="group" aria-label="Filter Work projects">
+                      {filterCategories.map((filter) => (
+                        <motion.button
+                          key={filter}
+                          onClick={() => toggleFilter(filter)}
+                          aria-pressed={selectedFilters.includes(filter)}
+                          type="button"
+                          className="work-filter"
+                        >
+                          <span className="portfolio-pill">{filter}</span>
+                        </motion.button>
+                      ))}
+                    </div>
+                  </motion.div>
+
+                  <ProjectGrid
+                    projects={filteredProjects}
+                    onProjectClick={handleOpenProject}
+                  />
+                </div>
+              </motion.section>
+            ) : selectedProject ? (
+              <ProjectDetail
+                key={selectedProject.id}
+                project={selectedProject}
+                onClose={handleCloseProject}
+                onNext={handleNextProject}
+              />
+            ) : null}
+          </AnimatePresence>
+        )}
 
         {showHomeHero && (
           <>

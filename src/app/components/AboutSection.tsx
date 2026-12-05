@@ -1,7 +1,7 @@
 import { ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import workshopPhoto from 'figma:asset/4e6eb94357a801293b443119ffad6e63bfa909a3.png';
-import { ABOUT_LABEL, ABOUT_PATH, PROCESS_LABEL, PROCESS_PATH } from '../../seo/config';
+import { ABOUT_LABEL, ABOUT_PATH } from '../../seo/config';
 
 const serif = { fontFamily: '"EB Garamond", Georgia, serif' };
 
@@ -28,13 +28,9 @@ export function AboutSection() {
               I'm motivated by a simple belief that technology should expand human capability, not erode it. The most transformative tools in my life are not the most advanced, but the ones that are founded in real need that are reliable, honest, and empowering.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <Link to={PROCESS_PATH} className="portfolio-primary-action">
-                {PROCESS_LABEL}
+              <Link to={ABOUT_PATH} className="portfolio-primary-action">
+                Learn more
                 <ChevronRight size={16} aria-hidden="true" />
-              </Link>
-              <Link to={ABOUT_PATH} className="group inline-flex min-h-11 items-center gap-1 rounded-sm text-sm font-bold text-brand-accent-readable hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent-readable" style={{ fontFamily: 'var(--font-lato)' }}>
-                More about me
-                <ChevronRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
           </div>

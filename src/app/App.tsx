@@ -324,7 +324,7 @@ export default function App() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 0.2 }}
-        className="fixed top-0 left-0 right-0 z-50 bg-background border-b border-border/40"
+        className="fixed top-0 left-0 right-0 z-[110] bg-background border-b border-border/40"
         style={{ fontFamily: 'var(--font-lato)' }}
       >
         <div className="max-w-[1800px] mx-auto px-4 sm:px-8 md:px-16 py-4 sm:py-6 flex justify-between items-center">
@@ -344,7 +344,7 @@ export default function App() {
               ROXANNE MUSTAFA
             </span>
             <span
-              className="tracking-[0.1em] hidden sm:inline"
+              className={showHomeHero ? "tracking-[0.1em] hidden sm:inline" : "tracking-[0.1em] hidden xl:inline"}
               style={{
                 fontWeight: 900,
                 fontSize: '12px',
@@ -355,6 +355,21 @@ export default function App() {
               PRODUCT DESIGNER & CREATIVE LEADER
             </span>
           </motion.a>
+          {!showHomeHero && (
+            <nav aria-label="Portfolio menu" className="hidden items-center gap-4 md:flex lg:gap-7">
+              {MENU_ITEMS.map(({ id, label, href }) => (
+                <a
+                  key={id}
+                  href={href}
+                  aria-current={path === href ? 'page' : undefined}
+                  className="whitespace-nowrap text-xs font-black tracking-[0.1em] uppercase hover:text-brand-accent-readable focus-visible:text-brand-accent-readable"
+                  onClick={(event) => activateMenuLink(event, href)}
+                >
+                  {label}
+                </a>
+              ))}
+            </nav>
+          )}
           <div className="flex gap-3 items-center">
             {/* Hamburger Menu Button - Visible on md and below */}
             <motion.button
@@ -390,7 +405,7 @@ export default function App() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 md:hidden"
+            className="fixed inset-0 z-[105] md:hidden"
             onClick={() => setMobileMenuOpen(false)}
           >
             {/* Backdrop */}

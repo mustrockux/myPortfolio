@@ -120,7 +120,7 @@ export function ProcessPage({ onClose }: ProcessPageProps) {
     <PortfolioDetailPage
       id="process"
       label={PROCESS_LABEL}
-      title="Designing with Purpose and Intelligence"
+      title="Design with Clarity and Purpose"
       divider={false}
       onClose={onClose}
     >

@@ -29,7 +29,7 @@ export function ProjectDetail({ project, onClose, onNext }: ProjectDetailProps) 
       {/* Close Button */}
       <motion.button
         onClick={onClose}
-        className="fixed top-8 right-8 md:right-16 w-12 h-12 rounded-full border-2 border-foreground flex items-center justify-center z-50 hover:border-brand-accent-readable hover:text-brand-accent-readable transition-all duration-300"
+        className="fixed top-24 right-8 md:right-16 w-12 h-12 rounded-full border-2 border-foreground flex items-center justify-center z-50 hover:border-brand-accent-readable hover:text-brand-accent-readable transition-all duration-300"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
         aria-label="Close"
@@ -49,7 +49,7 @@ export function ProjectDetail({ project, onClose, onNext }: ProjectDetailProps) 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="mb-16 pb-8 border-b border-border flex flex-col sm:flex-row justify-between gap-6"
+            className="mb-16 pb-8 pr-16 border-b border-border flex flex-col sm:flex-row justify-between gap-6"
           >
             <button
               onClick={onClose}

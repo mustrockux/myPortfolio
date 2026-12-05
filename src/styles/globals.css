@@ -36,7 +36,7 @@
   --pill-outline: var(--brand-accent);
   --pill-fill: var(--brand-accent);
   --pill-label: var(--brand-accent-readable);
-  --on-pill-fill: oklch(0.14 0.005 286);
+  --on-pill-fill: var(--on-brand-accent);
   --font-lato: 'Lato', sans-serif;
   --font-body: "EB Garamond", Georgia, serif;
   --font-size-body: 20px;
@@ -44,6 +44,7 @@
   --font-size-section-heading: 18px;
   --tracking-section-heading: 0.1em;
   --section-heading-ink: #1a1a1a;
+  --subheading-ink: #09090b;
   --font-bodoni: 'Bodoni Moda', serif;
 }
 
@@ -103,7 +104,7 @@
     margin: 0;
   }
   h3 {
-    color: var(--brand-accent-readable);
+    color: var(--subheading-ink);
   }
 }
 
@@ -263,7 +264,7 @@
 .blog-content h2 {
   font-family: var(--font-lato);
   font-size: var(--font-size-section-heading);
-  font-weight: 700;
+  font-weight: 400;
   color: var(--section-heading-ink);
   letter-spacing: var(--tracking-section-heading);
   text-transform: uppercase;
@@ -280,7 +281,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--brand-accent-readable);
+  color: var(--subheading-ink);
   margin-top: 1.5rem;
 }
 

@@ -51,5 +51,5 @@ export function DetailSectionHeading({ id, divider = true, children }: { id?: st
 }
 
 export function DetailSubheading({ children }: { children: ReactNode }) {
-  return <h3 className="font-bold text-brand-accent-readable">{children}</h3>;
+  return <h3 className="font-bold">{children}</h3>;
 }

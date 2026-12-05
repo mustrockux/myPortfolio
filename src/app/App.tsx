@@ -1,11 +1,13 @@
 import { useState, useRef, useEffect, Fragment } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Mail, ChevronRight } from 'lucide-react';
+import type { MouseEvent as ReactMouseEvent } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { ProjectGrid } from './components/ProjectGrid';
 import { ProjectDetail } from './components/ProjectDetail';
 import { Resume } from './components/Resume';
 import { ComingSoon } from './components/ComingSoon';
+import { SocialLinks } from './components/SocialLinks';
+import { AboutSection } from './components/AboutSection';
 import { MyProcess } from './components/MyProcess';
 import { ProcessPage } from './components/ProcessPage';
 import { WhatShapesMe } from './components/WhatShapesMe';
@@ -17,12 +19,12 @@ import { featuredCaseStudies, projects, type Project } from '../data/projects';
 import { Seo } from '../seo/Seo';
 import {
   ABOUT_LABEL,
-  CONTACT_LABEL,
+  ABOUT_PATH,
+  PROCESS_PATH,
   IDEAS_LABEL,
   IDEAS_PATH,
   HOME_FOCUS_AREAS,
   HOME_H1,
-  LINKEDIN_URL,
   getSeoPage,
   ideasPostPath,
   workPath,
@@ -32,8 +34,17 @@ import balanceIcon from 'figma:asset/92bce02428686bcce9c41d88339ae8a5646ebba0.pn
 import penIcon from "figma:asset/6cd455197da7d4377698c1048f1f62600c81c809.png";
 import processIcon from "figma:asset/69f971fcb27c459905b38880b1dd3f5e80470fc3.png";
 import silhouetteIcon from "figma:asset/536f24100731a9befdf4d6309a65b02ad3e752a4.png";
-import envelopeIcon from "figma:asset/64a28fdf8d2a5a7526064de053ab45beae465e54.png";
 import resumeIcon from "figma:asset/9db0df807aed7acc3ac181bebee92c4292e50e26.png";
+
+const MENU_ITEMS = [
+  { id: 'work', label: 'Work', href: '/#work', icon: penIcon },
+  { id: 'process', label: 'Process', href: '/#process', icon: processIcon },
+  { id: 'about', label: ABOUT_LABEL, href: '/#about', icon: silhouetteIcon },
+  { id: 'resume', label: 'Résumé', href: '/resume', icon: resumeIcon },
+  { id: 'ideas', label: IDEAS_LABEL, href: IDEAS_PATH, icon: ideasIcon },
+] as const;
+
+const navIcons: Record<string, string> = Object.fromEntries(MENU_ITEMS.map(({ id, icon }) => [id, icon]));
 
 export default function App() {
   const navigate = useNavigate();
@@ -54,8 +65,8 @@ export default function App() {
   const showIdeas = path === IDEAS_PATH;
   const selectedPost = blogPosts.find((post) => path === ideasPostPath(post)) ?? null;
   const showResume = path === '/resume';
-  const showProcessPage = path === '/process';
-  const showWhatShapesMe = path === '/about' || path === '/about-me';
+  const showProcessPage = path === PROCESS_PATH;
+  const showWhatShapesMe = path === ABOUT_PATH || path === '/about-me';
   const workSegment = path.startsWith('/work/') ? path.slice('/work/'.length) : '';
   const selectedProject = workSegment
     ? (projects.find((p) => p.slug === workSegment || String(p.id) === workSegment) ?? null)
@@ -70,7 +81,7 @@ export default function App() {
 
   useEffect(() => {
     if (path === '/about-me') {
-      navigate('/about', { replace: true });
+      navigate(ABOUT_PATH, { replace: true });
       return;
     }
     if (!workSegment || !selectedProject) return;
@@ -182,18 +193,23 @@ export default function App() {
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (!element) return;
-    const yOffset = -88;
-    const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
+    const desktopNav = document.getElementById('portfolio-menu');
+    const header = document.getElementById('portfolio-header');
+    const navOffset = (desktopNav?.offsetHeight ?? 0) + Math.max(88, header?.offsetHeight ?? 0);
+    const y = element.getBoundingClientRect().top + window.scrollY - navOffset;
     window.scrollTo({ top: y, behavior: 'smooth' });
   };
 
-  const goToHomeSection = (id: string) => {
+  const activateMenuLink = (event: ReactMouseEvent<HTMLAnchorElement>, href: string) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    setMobileMenuOpen(false);
     setHoveredNavItem(null);
-    if (path === '/') {
-      scrollToSection(id);
-      return;
+    if (href.startsWith('/#') && path === '/' && location.hash === href.slice(1)) {
+      scrollToSection(href.slice(2));
+    } else {
+      navigate(href);
     }
-    navigate(`/#${id}`);
   };
 
   useEffect(() => {
@@ -217,15 +233,6 @@ export default function App() {
     const timer = window.setTimeout(() => scrollToSection(id), 80);
     return () => window.clearTimeout(timer);
   }, [path, showHomeHero, location.hash]);
-
-  const navIcons: Record<string, string> = {
-    'work': penIcon,
-    'ideas': ideasIcon,
-    'process': processIcon,
-    'about': silhouetteIcon,
-    'contact': envelopeIcon,
-    'resume': resumeIcon,
-  };
 
   const filterCategories = [
     "AI-Workflow",
@@ -318,7 +325,8 @@ export default function App() {
       </AnimatePresence>
 
       {/* Navigation - Minimal and Clean - Fixed to top */}
-      <motion.nav 
+      <motion.header
+        id="portfolio-header"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 0.2 }}
@@ -360,6 +368,8 @@ export default function App() {
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="md:hidden w-9 h-9 rounded-full border-2 border-foreground flex flex-col items-center justify-center gap-[6px] transition-all duration-100 p-2"
               aria-label="Menu"
+              aria-expanded={mobileMenuOpen}
+              aria-controls={mobileMenuOpen ? "portfolio-menu-mobile" : undefined}
             >
               <motion.span 
                 animate={mobileMenuOpen ? { rotate: 45, y: 7 } : { rotate: 0, y: 0 }}
@@ -373,32 +383,10 @@ export default function App() {
               />
             </motion.button>
 
-            {/* Social Icons - Always visible */}
-            <motion.button
-              whileHover={{ borderColor: 'var(--brand-accent-readable)', color: 'var(--brand-accent-readable)' }}
-              onClick={() => setShowContactForm(true)}
-              className="w-9 h-9 rounded-full border-2 border-foreground flex items-center justify-center transition-all duration-100"
-              aria-label="Email"
-            >
-              <Mail size={16} />
-            </motion.button>
-            <motion.a 
-              whileHover={{ borderColor: 'var(--brand-accent-readable)', color: 'var(--brand-accent-readable)' }}
-              href={LINKEDIN_URL} 
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-9 h-9 rounded-full border-2 border-foreground flex items-center justify-center transition-all duration-100"
-              aria-label="LinkedIn"
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                <rect x="2" y="9" width="4" height="12"></rect>
-                <circle cx="4" cy="4" r="2"></circle>
-              </svg>
-            </motion.a>
+            <SocialLinks onEmail={() => setShowContactForm(true)} />
           </div>
         </div>
-      </motion.nav>
+      </motion.header>
 
       {/* Mobile Menu Overlay */}
       <AnimatePresence>
@@ -428,106 +416,18 @@ export default function App() {
               className="absolute right-0 top-[88px] bottom-0 w-[85%] max-w-[400px] bg-background border-l border-border/40 shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <nav className="flex flex-col p-8 gap-8" style={{ fontFamily: 'var(--font-lato)' }}>
-                <motion.a
-                  whileHover={{ x: 8, color: 'var(--brand-accent-readable)' }}
-                  href="#process"
-                  className="text-lg tracking-[0.1em] py-3 border-b border-border/30"
-                  style={{ fontWeight: 900 }}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setMobileMenuOpen(false);
-                    setTimeout(() => {
-                      const element = document.getElementById('process');
-                      if (element) {
-                        const yOffset = -88; // Account for fixed nav height
-                        const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-                        window.scrollTo({ top: y, behavior: 'smooth' });
-                      }
-                    }, 300); // Wait for menu close animation
-                  }}
-                >
-                  PROCESS
-                </motion.a>
-                <motion.a
-                  whileHover={{ x: 8, color: 'var(--brand-accent-readable)' }}
-                  href="#work"
-                  className="text-lg tracking-[0.1em] py-3 border-b border-border/30"
-                  style={{ fontWeight: 900 }}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setMobileMenuOpen(false);
-                    setTimeout(() => {
-                      const element = document.getElementById('work');
-                      if (element) {
-                        const yOffset = -88; // Account for fixed nav height
-                        const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-                        window.scrollTo({ top: y, behavior: 'smooth' });
-                      }
-                    }, 300); // Wait for menu close animation
-                  }}
-                >
-                  WORK
-                </motion.a>
-                <motion.a
-                  whileHover={{ x: 8, color: 'var(--brand-accent-readable)' }}
-                  href="#about"
-                  className="text-lg tracking-[0.1em] py-3 border-b border-border/30"
-                  style={{ fontWeight: 900 }}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setMobileMenuOpen(false);
-                    setTimeout(() => goToHomeSection('about'), 300);
-                  }}
-                >
-                  {ABOUT_LABEL.toUpperCase()}
-                </motion.a>
-                <motion.a
-                  whileHover={{ x: 8, color: 'var(--brand-accent-readable)' }}
-                  href="#contact"
-                  className="text-lg tracking-[0.1em] py-3 border-b border-border/30"
-                  style={{ fontWeight: 900 }}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setMobileMenuOpen(false);
-                    setTimeout(() => {
-                      const element = document.getElementById('contact');
-                      if (element) {
-                        const yOffset = -88; // Account for fixed nav height
-                        const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-                        window.scrollTo({ top: y, behavior: 'smooth' });
-                      }
-                    }, 300); // Wait for menu close animation
-                  }}
-                >
-                  {CONTACT_LABEL.toUpperCase()}
-                </motion.a>
-                <motion.a
-                  whileHover={{ x: 8, color: 'var(--brand-accent-readable)' }}
-                  href={IDEAS_PATH}
-                  className="text-lg tracking-[0.1em] py-3 border-b border-border/30"
-                  style={{ fontWeight: 900 }}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setMobileMenuOpen(false);
-                    setTimeout(() => navigate(IDEAS_PATH), 300);
-                  }}
-                >
-                  {IDEAS_LABEL.toUpperCase()}
-                </motion.a>
-                <motion.a
-                  whileHover={{ x: 8, color: 'var(--brand-accent-readable)' }}
-                  href="/resume"
-                  className="text-lg tracking-[0.1em] py-3 border-b border-border/30"
-                  style={{ fontWeight: 900 }}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setMobileMenuOpen(false);
-                    setTimeout(() => navigate('/resume'), 300);
-                  }}
-                >
-                  RÉSUMÉ
-                </motion.a>
+              <nav id="portfolio-menu-mobile" aria-label="Portfolio menu" className="flex h-full flex-col gap-6 overflow-y-auto p-8" style={{ fontFamily: 'var(--font-lato)' }}>
+                {MENU_ITEMS.map(({ id, label, href }) => (
+                  <motion.a
+                    key={id}
+                    whileHover={{ x: 8, color: 'var(--brand-accent-readable)' }}
+                    href={href}
+                    className="border-b border-border/30 py-3 text-lg font-black tracking-[0.1em] uppercase"
+                    onClick={(event) => activateMenuLink(event, href)}
+                  >
+                    {label}
+                  </motion.a>
+                ))}
               </nav>
             </motion.div>
           </motion.div>
@@ -664,7 +564,7 @@ export default function App() {
                     {HOME_H1}
                   </h1>
                   <p
-                    className="relative z-10 mt-6 text-brand-accent"
+                    className="relative z-10 mt-6 text-brand-decoration"
                     style={{
                       fontFamily: 'var(--font-bodoni)',
                       fontSize: 'clamp(32px, 8vw, 65px)',
@@ -677,9 +577,7 @@ export default function App() {
                       textTransform: 'none',
                     }}
                   >
-                    Design<span className="text-brand-decoration">.</span>{' '}
-                    Balance<span className="text-brand-decoration">.</span>{' '}
-                    Create<span className="text-brand-decoration">.</span>
+                    Design. Balance. Create.
                   </p>
                 </motion.div>
 
@@ -688,136 +586,37 @@ export default function App() {
           </AnimatePresence>
         )}
 
-        {/* Secondary Navigation - starts at bottom of hero, sticks to top on scroll */}
+        {/* Section navigation shares its order and destinations with the mobile menu. */}
         {showHomeHero && (
-          <motion.div
+          <motion.nav
+            id="portfolio-menu"
+            aria-label="Portfolio menu"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.4 }}
-            className="py-4 sm:py-6 px-4 sm:px-8 md:px-16 bg-background/95 backdrop-blur-sm border-t border-border/40 shadow-sm z-40 overflow-x-auto hidden md:block sticky top-[88px]"
+            className="sticky top-[88px] z-40 hidden overflow-x-auto border-t border-border/40 bg-background/95 px-4 py-4 shadow-sm backdrop-blur-sm sm:px-8 sm:py-6 md:block md:px-16"
             style={{ fontFamily: 'var(--font-lato)' }}
           >
-            <div className="max-w-[1800px] mx-auto flex justify-center sm:gap-8 md:gap-12 gap-6 min-w-max sm:min-w-0">
-              <motion.a
-                whileHover={{ color: 'var(--brand-accent-readable)' }}
-                transition={{ duration: 0.1 }}
-                href="#process"
-                className="text-sm tracking-[0.1em] relative group"
-                style={{ fontWeight: 900 }}
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.getElementById('process')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                onMouseEnter={() => setHoveredNavItem('process')}
-                onMouseLeave={() => setHoveredNavItem(null)}
-                onFocus={() => setHoveredNavItem('process')}
-                onBlur={() => setHoveredNavItem(null)}
-              >
-                PROCESS
-                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-brand-accent-readable group-hover:w-full transition-all duration-100"></span>
-              </motion.a>
-              <motion.a
-                whileHover={{ color: 'var(--brand-accent-readable)' }}
-                transition={{ duration: 0.1 }}
-                href="#work"
-                className="text-sm tracking-[0.1em] relative group"
-                style={{ fontWeight: 900 }}
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                onMouseEnter={() => setHoveredNavItem('work')}
-                onMouseLeave={() => setHoveredNavItem(null)}
-                onFocus={() => setHoveredNavItem('work')}
-                onBlur={() => setHoveredNavItem(null)}
-              >
-                WORK
-                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-brand-accent-readable group-hover:w-full transition-all duration-100"></span>
-              </motion.a>
-              <motion.a
-                whileHover={{ color: 'var(--brand-accent-readable)' }}
-                transition={{ duration: 0.1 }}
-                href="#about"
-                className="text-sm tracking-[0.1em] relative group"
-                style={{ fontWeight: 900 }}
-                onClick={(e) => {
-                  e.preventDefault();
-                  goToHomeSection('about');
-                }}
-                onMouseEnter={() => setHoveredNavItem('about')}
-                onMouseLeave={() => setHoveredNavItem(null)}
-                onFocus={() => setHoveredNavItem('about')}
-                onBlur={() => setHoveredNavItem(null)}
-              >
-                {ABOUT_LABEL.toUpperCase()}
-                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-brand-accent-readable group-hover:w-full transition-all duration-100"></span>
-              </motion.a>
-              <motion.a
-                whileHover={{ color: 'var(--brand-accent-readable)' }}
-                transition={{ duration: 0.1 }}
-                href="#contact"
-                className="text-sm tracking-[0.1em] relative group"
-                style={{ fontWeight: 900 }}
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                onMouseEnter={() => setHoveredNavItem('contact')}
-                onMouseLeave={() => setHoveredNavItem(null)}
-                onFocus={() => setHoveredNavItem('contact')}
-                onBlur={() => setHoveredNavItem(null)}
-              >
-                {CONTACT_LABEL.toUpperCase()}
-                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-brand-accent-readable group-hover:w-full transition-all duration-100"></span>
-              </motion.a>
-              <motion.a
-                whileHover={{ color: 'var(--brand-accent-readable)' }}
-                transition={{ duration: 0.1 }}
-                href="/resume"
-                className="text-sm tracking-[0.1em] relative group"
-                style={{ fontWeight: 900 }}
-                onClick={(e) => {
-                  e.preventDefault();
-                  setHoveredNavItem(null);
-                  navigate('/resume');
-                }}
-                onMouseEnter={() => setHoveredNavItem('resume')}
-                onMouseLeave={() => setHoveredNavItem(null)}
-                onFocus={() => setHoveredNavItem('resume')}
-                onBlur={() => setHoveredNavItem(null)}
-              >
-                RÉSUMÉ
-                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-brand-accent-readable group-hover:w-full transition-all duration-100"></span>
-              </motion.a>
-              <motion.a
-                whileHover={{ color: 'var(--brand-accent-readable)' }}
-                transition={{ duration: 0.1 }}
-                href={IDEAS_PATH}
-                className="text-sm tracking-[0.1em] relative group"
-                style={{ fontWeight: 900 }}
-                onClick={(e) => {
-                  e.preventDefault();
-                  setHoveredNavItem(null);
-                  navigate(IDEAS_PATH);
-                }}
-                onMouseEnter={() => setHoveredNavItem('ideas')}
-                onMouseLeave={() => setHoveredNavItem(null)}
-                onFocus={() => setHoveredNavItem('ideas')}
-                onBlur={() => setHoveredNavItem(null)}
-              >
-                {IDEAS_LABEL.toUpperCase()}
-                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-brand-accent-readable group-hover:w-full transition-all duration-100"></span>
-              </motion.a>
+            <div className="mx-auto flex max-w-[1800px] justify-center gap-6 sm:gap-8 md:gap-12">
+              {MENU_ITEMS.map(({ id, label, href }) => (
+                <motion.a
+                  key={id}
+                  whileHover={{ color: 'var(--brand-accent-readable)' }}
+                  transition={{ duration: 0.1 }}
+                  href={href}
+                  className="group relative text-sm font-black tracking-[0.1em] uppercase"
+                  onClick={(event) => activateMenuLink(event, href)}
+                  onMouseEnter={() => setHoveredNavItem(id)}
+                  onMouseLeave={() => setHoveredNavItem(null)}
+                  onFocus={() => setHoveredNavItem(id)}
+                  onBlur={() => setHoveredNavItem(null)}
+                >
+                  {label}
+                  <span aria-hidden="true" className="absolute bottom-0 left-0 h-px w-0 bg-brand-accent-readable transition-all duration-100 group-hover:w-full" />
+                </motion.a>
+              ))}
             </div>
-          </motion.div>
-        )}
-
-        {/* My Process Section */}
-        {showHomeHero && (
-          <MyProcess onLearnMore={() => {
-            captureReturnSpot();
-            navigate('/process');
-          }} />
+          </motion.nav>
         )}
 
         {/* Projects Section */}
@@ -909,252 +708,19 @@ export default function App() {
           ) : null}
         </AnimatePresence>
 
-        {/* About Section */}
-        <AnimatePresence mode="wait">
-          {showHomeHero && (
-            <motion.section
-              key="about"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.6 }}
-              id="about"
-              className="py-10 sm:py-12 md:py-16 px-4 sm:px-8 md:px-16 bg-background"
-            >
-              <div className="max-w-[1800px] mx-auto">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 sm:gap-16 lg:gap-24 items-start">
-                  
-                  {/* Header - Shows first on mobile */}
-                  <div className="lg:col-span-12 order-1 lg:hidden">
-                    <h2 
-                      className="mb-8 text-foreground"
-                      style={{ 
-                        fontFamily: 'var(--font-lato)', 
-                        fontSize: '18px',
-                        color: '#1a1a1a',
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.1em',
-                        fontWeight: 700
-                      }}
-                    >
-                      {ABOUT_LABEL.toUpperCase()}
-                    </h2>
-                  </div>
-
-                  {/* Left column - Header + Quote */}
-                  <div className="lg:col-span-4 order-2 lg:order-1">
-                    <h2 
-                      className="mb-16 text-foreground hidden lg:block"
-                      style={{ 
-                        fontFamily: 'var(--font-lato)', 
-                        fontSize: '18px',
-                        color: '#1a1a1a',
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.1em',
-                        fontWeight: 700
-                      }}
-                    >
-                      {ABOUT_LABEL.toUpperCase()}
-                    </h2>
-                    <motion.h2
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.8 }}
-                      className="text-brand-accent"
-                      style={{ 
-                        fontFamily: '"EB Garamond", Georgia, serif',
-                        fontSize: '48px',
-                        lineHeight: '1.4',
-                        fontWeight: 400
-                      }}
-                    >
-                      Design is the art of creating balance
-                    </motion.h2>
-                  </div>
-
-                  {/* Right column - Content */}
-                  <div className="lg:col-span-8 order-3 lg:order-2">
-                    <motion.div
-                      initial={{ opacity: 0, y: 40 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, margin: "-100px" }}
-                      transition={{ duration: 0.8, ease: "easeOut" }}
-                      className="lg:pt-[88px]"
-                    >
-                      <div className="space-y-8">
-                        <p 
-                          className="text-foreground"
-                          style={{ 
-                            fontFamily: '"EB Garamond", Georgia, serif',
-                            fontSize: '20px',
-                            lineHeight: '1.8'
-                          }}
-                        >
-                          Between users and platforms. Vision and constraint. Humans and machines. I design experiences that help people stay grounded and in control, no matter how complex the technology.
-                        </p>
-
-                        <p 
-                          className="text-foreground"
-                          style={{ 
-                            fontFamily: '"EB Garamond", Georgia, serif',
-                            fontSize: '20px',
-                            lineHeight: '1.8'
-                          }}
-                        >
-                          I'm motivated by a simple belief that technology should expand human capability, not erode it. The most transformative tools in my life are not the most advanced, but the ones that are founded in real need that are reliable, honest, and empowering.
-                        </p>
-                      </div>
-
-                      <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, margin: "-50px" }}
-                        transition={{ duration: 0.6, delay: 0.5 }}
-                        className="pt-8 flex flex-wrap gap-4 justify-start"
-                      >
-                        {/* Secondary Link - Learn More */}
-                        <motion.a
-                          href="/about"
-                          whileHover={{ x: 4 }}
-                          whileTap={{ scale: 0.98 }}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            navigate('/about');
-                          }}
-                          className="group py-4 text-foreground hover:text-brand-accent-readable transition-all duration-300 flex items-center gap-2"
-                          style={{ 
-                            fontFamily: 'var(--font-lato)',
-                            fontWeight: 700,
-                            fontSize: '14px',
-                            letterSpacing: '0.1em'
-                          }}
-                        >
-                          LEARN MORE
-                          <ChevronRight 
-                            size={16} 
-                            className="group-hover:translate-x-1 transition-transform duration-300"
-                          />
-                        </motion.a>
-                      </motion.div>
-                    </motion.div>
-                  </div>
-                </div>
-              </div>
-            </motion.section>
-          )}
-        </AnimatePresence>
-
-        {/* Footer - Minimal */}
         {showHomeHero && (
-          <motion.footer
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="py-12 sm:py-16 md:py-20 px-8 md:px-16 border-t border-border"
-            id="contact"
-          >
-            <div className="max-w-[1800px] mx-auto">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 items-start">
-                
-                {/* Header - Shows first on mobile */}
-                <div className="lg:col-span-12 order-1 lg:hidden mb-8">
-                  <h2 
-                    className="text-foreground"
-                    style={{ 
-                      fontFamily: 'var(--font-lato)', 
-                      fontSize: '18px',
-                      color: '#1a1a1a',
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.1em',
-                      fontWeight: 700
-                    }}
-                  >
-                    {CONTACT_LABEL.toUpperCase()}
-                  </h2>
-                </div>
-
-                {/* Left column - Header + Quote */}
-                <div className="lg:col-span-4 order-2 lg:order-1">
-                  <h2 
-                    className="mb-16 text-foreground hidden lg:block"
-                    style={{ 
-                      fontFamily: 'var(--font-lato)', 
-                      fontSize: '18px',
-                      color: '#1a1a1a',
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.1em',
-                      fontWeight: 700
-                    }}
-                  >
-                    {CONTACT_LABEL.toUpperCase()}
-                  </h2>
-                  <motion.h2
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.8 }}
-                    className="text-brand-accent"
-                    style={{ 
-                      fontFamily: '"EB Garamond", Georgia, serif',
-                      fontSize: '48px',
-                      lineHeight: '1.4',
-                      fontWeight: 400
-                    }}
-                  >
-                    Let's work together
-                  </motion.h2>
-                </div>
-
-                {/* Right column - Content */}
-                <div className="lg:col-span-8 order-3 lg:order-2">
-                  <motion.div
-                    initial={{ opacity: 0, y: 40 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-100px" }}
-                    transition={{ duration: 0.8, ease: "easeOut" }}
-                    className="lg:pt-[88px]"
-                  >
-                    <p 
-                      className="text-foreground mb-8"
-                      style={{ 
-                        fontFamily: '"EB Garamond", Georgia, serif',
-                        fontSize: '20px',
-                        lineHeight: '1.8'
-                      }}
-                    >
-                      I'm always interested in hearing about new projects and opportunities.
-                    </p>
-
-                    <div className="flex gap-4 items-center">
-                      <motion.button
-                        whileHover={{ borderColor: 'var(--brand-accent-readable)', color: 'var(--brand-accent-readable)' }}
-                        onClick={() => setShowContactForm(true)}
-                        className="w-9 h-9 rounded-full border-2 border-foreground flex items-center justify-center transition-all duration-100"
-                        aria-label="Email"
-                      >
-                        <Mail size={16} />
-                      </motion.button>
-                      <motion.a 
-                        whileHover={{ borderColor: 'var(--brand-accent-readable)', color: 'var(--brand-accent-readable)' }}
-                        href={LINKEDIN_URL} 
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-9 h-9 rounded-full border-2 border-foreground flex items-center justify-center transition-all duration-100"
-                        aria-label="LinkedIn"
-                      >
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none">
-                          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                          <rect x="2" y="9" width="4" height="12"></rect>
-                          <circle cx="4" cy="4" r="2"></circle>
-                        </svg>
-                      </motion.a>
-                    </div>
-                  </motion.div>
-                </div>
+          <>
+            <MyProcess />
+            <AboutSection />
+            <footer id="contact" className="border-t border-border px-4 py-8 sm:px-8 md:px-16">
+              <div className="mx-auto flex max-w-[1800px] items-center justify-between gap-4">
+                <p className="text-sm font-bold tracking-[0.08em] uppercase" style={{ fontFamily: 'var(--font-lato)' }}>
+                  Roxanne Mustafa
+                </p>
+                <SocialLinks onEmail={() => setShowContactForm(true)} />
               </div>
-            </div>
-          </motion.footer>
+            </footer>
+          </>
         )}
       </div>
 

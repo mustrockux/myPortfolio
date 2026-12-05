@@ -75,18 +75,23 @@ export function ContactForm({ isOpen, onClose }: ContactFormProps) {
             style={{ borderRadius: '2px' }}
           >
             {/* Header */}
-            <div className="px-8 py-6 border-b border-border flex justify-between items-center">
-              <h2
-                className="text-foreground"
-                style={{
-                  fontFamily: 'var(--font-lato)',
-                  fontSize: '18px',
-                  fontWeight: 900,
-                  letterSpacing: '0.1em'
-                }}
-              >
-                {CONTACT_LABEL.toUpperCase()}
-              </h2>
+            <div className="px-8 py-6 border-b border-border flex justify-between items-start gap-4">
+              <div>
+                <h2
+                  className="text-foreground"
+                  style={{
+                    fontFamily: 'var(--font-lato)',
+                    fontSize: '18px',
+                    fontWeight: 900,
+                    letterSpacing: '0.1em'
+                  }}
+                >
+                  {CONTACT_LABEL.toUpperCase()}
+                </h2>
+                <p className="mt-2 text-3xl leading-tight text-brand-accent" style={{ fontFamily: '"EB Garamond", Georgia, serif' }}>
+                  Let's work together
+                </p>
+              </div>
               <button
                 onClick={handleClose}
                 className="text-foreground hover:text-brand-accent-readable transition-colors duration-200"

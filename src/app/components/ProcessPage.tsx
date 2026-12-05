@@ -1,3 +1,4 @@
+import { PROCESS_LABEL } from '../../seo/config';
 import { motion } from 'motion/react';
 import { useState } from 'react';
 import { X, Lightbulb, Pencil, Zap, Search, Settings, Wrench, Users } from 'lucide-react';
@@ -143,23 +144,17 @@ export function ProcessPage({ onClose }: ProcessPageProps) {
             transition={{ duration: 0.8 }}
             className="mb-16"
           >
-            <h2 
-              className="mb-6 text-foreground"
-              style={{ 
-                fontFamily: 'var(--font-lato)', 
-                fontSize: '18px',
-                color: '#1a1a1a',
-                textTransform: 'uppercase',
-                letterSpacing: '0.1em'
-              }}
+            <h1
+              className="mb-6 text-lg font-bold uppercase tracking-[0.1em]"
+              style={{ fontFamily: 'var(--font-lato)' }}
             >
-              PROCESS
-            </h2>
-            <h2 
-              className="text-brand-accent mb-8"
+              {PROCESS_LABEL}
+            </h1>
+            <h2
+              className="mb-8 text-brand-accent"
               style={{ fontFamily: '"EB Garamond", Georgia, serif', fontSize: '48px' }}
             >
-              Designing with Purpose & Intelligence
+              Designing with Purpose &amp; Intelligence
             </h2>
             <p 
               className="text-foreground"

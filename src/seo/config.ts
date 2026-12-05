@@ -4,7 +4,7 @@ export const SITE_ORIGIN = 'https://www.roxannemustafa.com'
 
 export const PERSON_ID = `${SITE_ORIGIN}/#person`
 
-export const LINKEDIN_URL = 'https://www.linkedin.com/in/roxannemustafa'
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/roxannemustafa/'
 
 export const RESUME_PDF_URL =
   'https://drive.google.com/uc?export=download&id=1Ve2cCJFuauj3nz8dnvICKyQ0S-FEDVEG'
@@ -40,6 +40,10 @@ export const HOME_INTRO =
   'I design complex technical products for engineers and enterprise teams. My work spans AI, developer tools, observability, machine learning, and infrastructure, turning technically dense systems into products people can understand and act on.'
 
 export const ABOUT_LABEL = 'About'
+export const ABOUT_PAGE_LABEL = 'About me'
+export const ABOUT_PATH = '/about'
+export const PROCESS_LABEL = 'My Process'
+export const PROCESS_PATH = '/process'
 export const CONTACT_LABEL = 'Contact'
 export const IDEAS_LABEL = 'Ideas'
 export const IDEAS_PATH = '/ideas'
@@ -48,7 +52,7 @@ export function ideasPostPath({ id }: { id: string }): string {
   return `${IDEAS_PATH}/${id}`
 }
 
-export const ABOUT_TITLE = `${ABOUT_LABEL} | Roxanne Mustafa`
+export const ABOUT_TITLE = `${ABOUT_PAGE_LABEL} | Roxanne Mustafa`
 
 export const ABOUT_DESCRIPTION = IDENTITY_DESCRIPTION
 
@@ -195,7 +199,7 @@ export function workSlugForId(id: number): string {
 }
 
 export const INDEXABLE_PATHS = [
-  '/', '/about', '/resume', '/process', IDEAS_PATH,
+  '/', ABOUT_PATH, '/resume', PROCESS_PATH, IDEAS_PATH,
   ...blogPosts.map(ideasPostPath),
   ...CASE_STUDY_PATHS,
 ] as const
@@ -219,9 +223,9 @@ export function normalizePathname(pathname: string): string {
 export function getSeoPage(pathname: string): SeoPage {
   const path = normalizePathname(pathname)
 
-  if (path === '/about' || path === '/about-me') {
+  if (path === ABOUT_PATH || path === '/about-me') {
     return {
-      path: '/about',
+      path: ABOUT_PATH,
       title: ABOUT_TITLE,
       description: ABOUT_DESCRIPTION,
       ogType: 'profile',
@@ -253,10 +257,10 @@ export function getSeoPage(pathname: string): SeoPage {
     }
   }
 
-  if (path === '/process') {
+  if (path === PROCESS_PATH) {
     return {
-      path: '/process',
-      title: 'Process | Roxanne Mustafa',
+      path: PROCESS_PATH,
+      title: `${PROCESS_LABEL} | Roxanne Mustafa`,
       description: HOME_DESCRIPTION,
       ogType: 'website',
       jsonLd: [personJsonLd()],
@@ -364,7 +368,7 @@ export function profilePageJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
-    url: canonicalUrl('/about'),
+    url: canonicalUrl(ABOUT_PATH),
     name: ABOUT_TITLE,
     mainEntity: {
       '@id': PERSON_ID,

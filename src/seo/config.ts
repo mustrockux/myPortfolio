@@ -82,7 +82,7 @@ export const WORK_PREVIEWS = {
   },
   synthetics: {
     id: 12, slug: 'synthetics', title: 'Synthetics',
-    description: 'Synthetic checks that help teams find availability and performance issues before users do, and investigate them alongside observability data.',
+    description: 'I led design for a 0→1 synthetic monitoring product that helps teams catch availability and performance issues before users notice and investigate them alongside their existing observability data.',
   },
   integrations: {
     id: 13, slug: 'integrations-hub', title: 'Integrations Hub',

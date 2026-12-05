@@ -80,7 +80,7 @@ export function BlogPost({ post, onClose, onBack }: BlogPostProps) {
             ))}
           </div>
 
-          <h1 className="portfolio-section-heading mb-4">
+          <h1 className="portfolio-display-heading mb-4 sm:text-6xl">
             {post.title}
           </h1>
 

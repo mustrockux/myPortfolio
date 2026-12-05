@@ -81,7 +81,7 @@ const tools = [
 ];
 
 
-export function Resume({ onClose }: { onClose: () => void }) {
+export function Resume() {
   return (
     <PortfolioDetailPage
       id="resume"
@@ -90,7 +90,6 @@ export function Resume({ onClose }: { onClose: () => void }) {
       title="Roxanne Mustafa"
       displayTitle
       intro={RESUME_SUMMARY}
-      onClose={onClose}
       actions={(
         <>
           <PortfolioActionAnchor href={RESUME_PDF_URL}>

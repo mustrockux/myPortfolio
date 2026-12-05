@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { ArrowLeft, X } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { marked } from 'marked';
 import { IDEAS_LABEL } from '../../seo/config';
 import type { BlogPostMeta } from '../../data/blogPosts';
@@ -10,11 +10,10 @@ const markdownFiles = import.meta.glob('/src/content/blog/*.md', { query: '?raw'
 
 interface BlogPostProps {
   post: BlogPostMeta;
-  onClose: () => void;
   onBack: () => void;
 }
 
-export function BlogPost({ post, onClose, onBack }: BlogPostProps) {
+export function BlogPost({ post, onBack }: BlogPostProps) {
   const raw = markdownFiles[`/src/content/blog/${post.id}.md`] ?? '';
 
   // Strip frontmatter and References section (rendered separately in metadata / below)
@@ -39,21 +38,9 @@ export function BlogPost({ post, onClose, onBack }: BlogPostProps) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.4 }}
-      className="min-h-screen pt-32 pb-24 px-8 md:px-16"
+      className="portfolio-page-start min-h-screen pb-24 px-8 md:px-16"
     >
       <div className="max-w-[780px] mx-auto">
-        {/* Close Button */}
-        <motion.button
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          onClick={onClose}
-          className="fixed top-24 right-8 md:right-16 z-50 w-12 h-12 rounded-full border-2 border-foreground flex items-center justify-center hover:bg-foreground hover:text-background transition-all duration-300"
-          aria-label="Close"
-        >
-          <X className="w-5 h-5" />
-        </motion.button>
-
         {/* Back to Ideas */}
         <motion.button
           initial={{ opacity: 0, x: -20 }}

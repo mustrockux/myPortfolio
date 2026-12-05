@@ -3,6 +3,7 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  --portfolio-page-top: 8rem;
   --background: oklch(0.97 0.015 80);
   --foreground: oklch(0.14 0.005 286);
   --card: oklch(0.97 0.015 80);
@@ -250,6 +251,17 @@
 .work-filter:focus-visible {
   outline: 2px solid var(--brand-accent-readable);
   outline-offset: 1px;
+}
+
+/* Use the Ideas index as the vertical reference for every detail-page entry. */
+.portfolio-page-start {
+  padding-top: var(--portfolio-page-top);
+}
+
+.portfolio-header-link[aria-current] {
+  color: var(--brand-accent-readable);
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
 }
 
 /* Prose and section-heading roles. Display titles and UI labels have separate styles. */

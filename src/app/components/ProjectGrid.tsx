@@ -7,6 +7,7 @@ import { ChronosphereThumbnail } from "./ChronosphereThumbnail";
 import { DistributedTracingVisual } from "./DistributedTracingVisual";
 import { TraceControlPlaneVisual } from "./TraceControlPlaneVisual";
 import { WorkPreview } from "./WorkPreview";
+import { WorkTag } from "./WorkTag";
 import { DeveloperOnboardingVisual } from "./DeveloperOnboardingVisual";
 import { DifferentialDiagnosisVisual } from "./DifferentialDiagnosisVisual";
 import { AlertDecipheringVisual } from "./AlertDecipheringVisual";
@@ -79,22 +80,13 @@ function ProjectCard({ project, index, onProjectClick }: { project: Project; ind
       >
       {/* Project Info - Minimal */}
       <div className="mb-1">
-        <h3 
-          className="leading-[1.1] group-hover:opacity-60 transition-opacity duration-500"
-          style={{ fontSize: '38px' }}
-        >
+        <h3 className="portfolio-work-title">
           {project.title}
         </h3>
         
-        <div className="flex items-center gap-4 text-muted-foreground mt-1 mb-2">
-          <span className="text-sm tracking-wider uppercase">{project.client ?? 'Project preview'}</span>
-          {project.year && (
-            <>
-              <span className="text-sm">·</span>
-              <span className="text-sm tracking-wider uppercase">{project.year}</span>
-            </>
-          )}
-        </div>
+        <p className="portfolio-h4 mt-1 mb-2">
+          {project.client ?? 'Project preview'}{project.year && ` · ${project.year}`}
+        </p>
 
         {/* Tags */}
         <div className={`flex flex-wrap gap-1.5 ${
@@ -103,12 +95,7 @@ function ProjectCard({ project, index, onProjectClick }: { project: Project; ind
             : "mb-4"
         }`}>
           {project.tags.map((tag, tagIndex) => (
-            <span
-              key={tagIndex}
-              className="portfolio-pill portfolio-pill--thumbnail"
-            >
-              {tag}
-            </span>
+            <WorkTag key={tagIndex} label={tag} />
           ))}
         </div>
 

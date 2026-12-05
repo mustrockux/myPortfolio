@@ -1,0 +1,39 @@
+import { ChevronRight } from 'lucide-react';
+import { PortfolioPrimaryLink } from './PortfolioActions';
+import workshopPhoto from 'figma:asset/4e6eb94357a801293b443119ffad6e63bfa909a3.png';
+import { ABOUT_LABEL, ABOUT_PATH } from '../../seo/config';
+
+export function AboutSection() {
+  return (
+    <section id="about" aria-labelledby="home-about-title" className="px-4 py-12 sm:px-8 md:px-16 md:py-16">
+      <div className="mx-auto max-w-[1800px]">
+        <p className="portfolio-section-heading mb-8">
+          {ABOUT_LABEL}
+        </p>
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-20">
+          <img
+            src={workshopPhoto}
+            alt="Roxanne Mustafa discussing design at a workshop"
+            loading="lazy"
+            decoding="async"
+            className="aspect-[4/5] w-full max-w-md rounded-sm object-cover object-center lg:col-span-4"
+          />
+          <div className="lg:col-span-8">
+            <h2 id="home-about-title" className="portfolio-display-heading max-w-2xl md:text-5xl">
+              Design is the art of creating balance
+            </h2>
+            <p className="portfolio-body-copy mt-6 max-w-2xl text-foreground">
+              I'm motivated by a simple belief that technology should expand human capability, not erode it. The most transformative tools in my life are not the most advanced, but the ones that are founded in real need that are reliable, honest, and empowering.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <PortfolioPrimaryLink to={ABOUT_PATH}>
+                About Me
+                <ChevronRight size={16} aria-hidden="true" className="portfolio-action-chevron" />
+              </PortfolioPrimaryLink>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

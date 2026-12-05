@@ -1,5 +1,6 @@
-import { ArrowDownToLine, X } from 'lucide-react';
-import { motion } from 'motion/react';
+import { PortfolioActionAnchor } from './PortfolioActions';
+import { DetailSectionHeading, DetailSubheading, PortfolioDetailPage } from './PortfolioDetailPage';
+import { ArrowDownToLine, ChevronRight } from 'lucide-react';
 import { LINKEDIN_URL, RESUME_PDF_URL, RESUME_SUMMARY } from '../../seo/config';
 
 const experience = [
@@ -79,58 +80,43 @@ const tools = [
   'SQL', 'Excel', 'Google Sheets', 'Tableau',
 ];
 
-const sectionHeading = 'mb-5 border-b border-border pb-2 text-sm font-black tracking-widest uppercase';
-const serif = { fontFamily: '"EB Garamond", Georgia, serif' };
 
 export function Resume({ onClose }: { onClose: () => void }) {
   return (
-    <motion.article
-      aria-labelledby="resume-title"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      className="mx-auto min-h-screen max-w-[1200px] px-6 pt-24 pb-20 sm:px-10 lg:px-16"
-      style={{ fontFamily: 'var(--font-lato)' }}
-    >
-      <header className="mb-12 border-b border-border pb-8">
-        <div className="flex items-center justify-between gap-4">
-          <p className="text-xs font-black tracking-widest uppercase">Résumé</p>
-          <button
-            type="button"
-            onClick={onClose}
-            className="flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border hover:border-foreground focus-visible:outline-2 focus-visible:outline-offset-4"
-            aria-label="Close résumé"
-          >
-            <X size={19} />
-          </button>
-        </div>
-        <h1 id="resume-title" className="mt-2 text-4xl leading-tight sm:text-6xl" style={serif}>Roxanne Mustafa</h1>
-        <p className="mt-4 max-w-3xl text-lg leading-relaxed sm:text-xl" style={serif}>{RESUME_SUMMARY}</p>
-        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <a
-            href={RESUME_PDF_URL}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-brand-magenta px-5 text-sm font-bold text-on-brand-magenta transition-colors duration-200 hover:bg-[#d66bd3] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-ink"
-          >
+    <PortfolioDetailPage
+      id="resume"
+      label="Résumé"
+      labelClassName="portfolio-section-heading"
+      title="Roxanne Mustafa"
+      displayTitle
+      intro={RESUME_SUMMARY}
+      onClose={onClose}
+      actions={(
+        <>
+          <PortfolioActionAnchor href={RESUME_PDF_URL}>
             Download résumé (PDF)
-            <ArrowDownToLine aria-hidden="true" size={16} className="shrink-0" />
-          </a>
-          <a className="text-sm underline underline-offset-4" href={LINKEDIN_URL}>LinkedIn</a>
-        </div>
-      </header>
-
+            <ArrowDownToLine aria-hidden="true" size={16} className="portfolio-action-chevron portfolio-action-chevron--down" />
+          </PortfolioActionAnchor>
+          <PortfolioActionAnchor href={LINKEDIN_URL} variant="secondary">
+            LinkedIn
+            <ChevronRight size={16} aria-hidden="true" className="portfolio-action-chevron" />
+          </PortfolioActionAnchor>
+        </>
+      )}
+    >
       <div className="grid gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <div className="space-y-12">
           <section aria-labelledby="resume-experience">
-            <h2 id="resume-experience" className={sectionHeading}>Relevant experience</h2>
+            <DetailSectionHeading id="resume-experience">Relevant experience</DetailSectionHeading>
             <div className="space-y-8">
               {experience.map(({ dates, company, title, details }) => (
                 <div key={company}>
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    <h3 className="font-bold">{company}</h3>
+                    <DetailSubheading>{company}</DetailSubheading>
                     <p className="text-sm text-muted-foreground">{dates}</p>
                   </div>
                   <p className="mt-1 text-sm italic">{title}</p>
-                  <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed sm:text-base">
+                  <ul className="portfolio-body-copy mt-3 list-disc space-y-2 pl-5">
                     {details.map((detail) => <li key={detail}>{detail}</li>)}
                   </ul>
                 </div>
@@ -139,17 +125,17 @@ export function Resume({ onClose }: { onClose: () => void }) {
           </section>
 
           <section aria-labelledby="resume-education">
-            <h2 id="resume-education" className={sectionHeading}>Education &amp; training</h2>
-            <div className="space-y-4 text-sm leading-relaxed sm:text-base">
+            <DetailSectionHeading id="resume-education">Education &amp; training</DetailSectionHeading>
+            <div className="space-y-4">
               <div>
-                <h3 className="font-bold">General Assembly</h3>
+                <DetailSubheading>General Assembly</DetailSubheading>
                 <p>Student and instructor assistant · Dec 2013–Dec 2019</p>
-                <p>Data Analytics, Visual Design, and User Experience Design Immersion</p>
+                <p className="portfolio-body-copy">Data Analytics, Visual Design, and User Experience Design Immersion</p>
               </div>
               <div>
-                <h3 className="font-bold">New York University</h3>
+                <DetailSubheading>New York University</DetailSubheading>
                 <p>Student and graduate assistant · Sep 1998–Aug 2001</p>
-                <p>Master of Music, Music Technology; Bachelor of Arts, Music and Politics</p>
+                <p className="portfolio-body-copy">Master of Music, Music Technology; Bachelor of Arts, Music and Politics</p>
               </div>
             </div>
           </section>
@@ -157,30 +143,30 @@ export function Resume({ onClose }: { onClose: () => void }) {
 
         <div className="space-y-9">
           <section aria-labelledby="resume-expertise">
-            <h2 id="resume-expertise" className={sectionHeading}>Core expertise</h2>
-            <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed">
+            <DetailSectionHeading id="resume-expertise">Core expertise</DetailSectionHeading>
+            <ul className="portfolio-body-copy list-disc space-y-2 pl-5">
               {expertise.map((item) => <li key={item}>{item}</li>)}
             </ul>
           </section>
 
           <section aria-labelledby="resume-projects">
-            <h2 id="resume-projects" className={sectionHeading}>Selected projects</h2>
-            <ul className="space-y-4 text-sm leading-relaxed">
+            <DetailSectionHeading id="resume-projects">Selected projects</DetailSectionHeading>
+            <ul className="space-y-4">
               {projects.map(([name, description]) => (
                 <li key={name}>
-                  <h3 className="font-bold">{name}</h3>
-                  <p>{description}</p>
+                  <DetailSubheading>{name}</DetailSubheading>
+                  <p className="portfolio-body-copy">{description}</p>
                 </li>
               ))}
             </ul>
           </section>
 
           <section aria-labelledby="resume-tools">
-            <h2 id="resume-tools" className={sectionHeading}>Tools</h2>
-            <p className="text-sm leading-relaxed">{tools.join(', ')}</p>
+            <DetailSectionHeading id="resume-tools">Tools</DetailSectionHeading>
+            <p className="portfolio-body-copy">{tools.join(', ')}</p>
           </section>
         </div>
       </div>
-    </motion.article>
+    </PortfolioDetailPage>
   );
 }

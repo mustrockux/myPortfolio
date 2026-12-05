@@ -3,6 +3,7 @@ import { ArrowRight, X } from 'lucide-react';
 
 import { IDEAS_LABEL } from '../../seo/config';
 import type { BlogPostMeta } from '../../data/blogPosts';
+import { IdeasTag } from './IdeasTag';
 
 interface BlogListProps {
   posts: BlogPostMeta[];
@@ -39,26 +40,10 @@ export function BlogList({ posts, onPostClick, onClose }: BlogListProps) {
           transition={{ duration: 0.8, delay: 0.3 }}
           className="mb-16 pb-8 border-b border-border"
         >
-          <h1
-            className="mb-4"
-            style={{
-              fontFamily: '"EB Garamond", Georgia, serif',
-              fontSize: '48px',
-              fontWeight: 400,
-              letterSpacing: '0.05em',
-              color: '#e67ce4'
-            }}
-          >
+          <h1 className="portfolio-section-heading mb-4">
             {IDEAS_LABEL}
           </h1>
-          <p
-            className="text-muted-foreground"
-            style={{
-              fontFamily: '"EB Garamond", Georgia, serif',
-              fontSize: '18px',
-              lineHeight: '1.7'
-            }}
-          >
+          <p className="portfolio-display-heading max-w-3xl md:text-5xl">
             Thinking out loud about design, systems, and the space between the two.
           </p>
         </motion.div>
@@ -72,42 +57,24 @@ export function BlogList({ posts, onPostClick, onClose }: BlogListProps) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 + index * 0.1 }}
               onClick={() => onPostClick(post)}
-              className="text-left group border border-border p-8 hover:border-brand-ink transition-all duration-300 flex flex-col gap-4"
+              className="text-left group border border-border p-8 hover:border-brand-accent-readable transition-all duration-300 flex flex-col gap-4"
               style={{ borderRadius: '2px' }}
             >
               {/* Tags */}
               <div className="flex flex-wrap gap-1.5">
                 {post.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="portfolio-pill"
-                  >
-                    {tag}
-                  </span>
+                  <IdeasTag key={tag} label={tag} />
                 ))}
               </div>
 
               {/* Title */}
-              <h2
-                className="text-foreground group-hover:text-brand-ink transition-colors duration-300"
-                style={{
-                  fontFamily: '"EB Garamond", Georgia, serif',
-                  fontSize: '24px',
-                  fontWeight: 400,
-                  lineHeight: '1.4'
-                }}
-              >
+              <h2 className="portfolio-section-heading">
                 {post.title}
               </h2>
 
               {/* Subtitle */}
               <p
-                className="text-muted-foreground flex-1"
-                style={{
-                  fontFamily: '"EB Garamond", Georgia, serif',
-                  fontSize: '16px',
-                  lineHeight: '1.6'
-                }}
+                className="portfolio-body-copy text-muted-foreground flex-1"
               >
                 {post.subtitle}
               </p>
@@ -122,7 +89,7 @@ export function BlogList({ posts, onPostClick, onClose }: BlogListProps) {
                 </span>
                 <ArrowRight
                   size={16}
-                  className="text-muted-foreground group-hover:text-brand-ink group-hover:translate-x-1 transition-all duration-300"
+                  className="text-muted-foreground group-hover:text-brand-accent-readable group-hover:translate-x-1 transition-all duration-300"
                 />
               </div>
             </motion.button>

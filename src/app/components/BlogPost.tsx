@@ -3,6 +3,7 @@ import { ArrowLeft, X } from 'lucide-react';
 import { marked } from 'marked';
 import { IDEAS_LABEL } from '../../seo/config';
 import type { BlogPostMeta } from '../../data/blogPosts';
+import { IdeasTag } from './IdeasTag';
 
 // Import all blog markdown files — add a new line here for each post
 const markdownFiles = import.meta.glob('/src/content/blog/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
@@ -75,31 +76,16 @@ export function BlogPost({ post, onClose, onBack }: BlogPostProps) {
         >
           <div className="flex flex-wrap gap-2 mb-6">
             {post.tags.map((tag) => (
-              <span
-                key={tag}
-                className="portfolio-pill"
-              >
-                {tag}
-              </span>
+              <IdeasTag key={tag} label={tag} />
             ))}
           </div>
 
-          <h1
-            className="mb-4"
-            style={{
-              fontFamily: '"EB Garamond", Georgia, serif',
-              fontSize: 'clamp(32px, 5vw, 52px)',
-              fontWeight: 400,
-              lineHeight: '1.25',
-              color: '#e67ce4'
-            }}
-          >
+          <h1 className="portfolio-section-heading mb-4">
             {post.title}
           </h1>
 
           <p
-            className="text-muted-foreground mb-6"
-            style={{ fontFamily: '"EB Garamond", Georgia, serif', fontSize: '20px', lineHeight: '1.6' }}
+            className="portfolio-body-copy text-muted-foreground mb-6"
           >
             {post.subtitle}
           </p>
@@ -132,24 +118,20 @@ export function BlogPost({ post, onClose, onBack }: BlogPostProps) {
             transition={{ duration: 0.8, delay: 0.8 }}
             className="mt-16 pt-8 border-t border-border"
           >
-            <h2
-              className="mb-6 text-foreground"
-              style={{ fontFamily: 'var(--font-lato)', fontSize: '12px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase' }}
-            >
+            <h2 className="portfolio-section-heading mb-6">
               References
             </h2>
             <ol className="space-y-3">
               {refLinks.map((ref, i) => (
                 <li key={i} className="flex gap-3">
-                  <span className="text-brand-ink shrink-0" style={{ fontFamily: 'var(--font-lato)', fontSize: '13px', fontWeight: 700 }}>
+                  <span className="text-brand-accent-readable shrink-0" style={{ fontFamily: 'var(--font-lato)', fontSize: '13px', fontWeight: 700 }}>
                     {i + 1}.
                   </span>
                   <a
                     href={ref.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-brand-ink hover:text-foreground transition-colors duration-200 underline underline-offset-4"
-                    style={{ fontFamily: '"EB Garamond", Georgia, serif', fontSize: '16px' }}
+                    className="portfolio-body-copy text-brand-accent-readable hover:text-foreground transition-colors duration-200 underline underline-offset-4"
                   >
                     {ref.label}
                   </a>
@@ -167,8 +149,7 @@ export function BlogPost({ post, onClose, onBack }: BlogPostProps) {
           className="mt-12 pt-8 border-t border-border"
         >
           <p
-            className="text-muted-foreground italic"
-            style={{ fontFamily: '"EB Garamond", Georgia, serif', fontSize: '16px', lineHeight: '1.7' }}
+            className="portfolio-body-copy text-muted-foreground italic"
           >
             Roxanne Mustafa is a Staff Product Designer specializing in developer tools, complex UX systems, and enterprise SaaS. She has led design for observability, platform UX, and AI-assisted workflows at Spotify, Chronosphere, and VMware.
           </p>

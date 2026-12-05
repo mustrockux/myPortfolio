@@ -21,16 +21,34 @@
   --border: oklch(0.88 0.008 286);
   --input: oklch(0.88 0.008 286);
   --ring: oklch(0.14 0.005 286);
-  /* Keep the signature magenta separate from the high-contrast text accent. */
-  --brand-magenta: #e67ce4;
-  --brand-ink: #962775;
-  --on-brand-magenta: #1a1a1a;
+  /* The ramp shares the vivid swatch's OKLCH hue. Vivid stays exact and sits outside the numbered scale. */
+  --magenta-vivid: #f454ee;
+  --magenta-hue: 329.4;
+  --magenta-50: oklch(94.5% 0.037 var(--magenta-hue));
+  --magenta-300: oklch(79% 0.165 var(--magenta-hue));
+  --magenta-500: oklch(61.5% 0.238 var(--magenta-hue));
+  --magenta-700: oklch(51.5% 0.201 var(--magenta-hue));
+  --brand-accent: var(--magenta-500);
+  --brand-accent-readable: var(--magenta-700);
+  --brand-decoration: var(--magenta-vivid);
+  --work-filter-hover: var(--magenta-50);
+  --on-brand-accent: oklch(0.97 0.015 80);
+  --pill-outline: var(--brand-accent);
+  --pill-fill: var(--brand-accent);
+  --pill-label: var(--brand-accent-readable);
+  --on-pill-fill: var(--on-brand-accent);
   --font-lato: 'Lato', sans-serif;
+  --font-body: "EB Garamond", Georgia, serif;
+  --font-size-body: 20px;
+  --line-height-body: 1.8;
+  --font-size-section-heading: 18px;
+  --tracking-section-heading: 0.1em;
+  --section-heading-ink: #1a1a1a;
+  --subheading-ink: #09090b;
   --font-bodoni: 'Bodoni Moda', serif;
 }
 
 .dark {
-  --brand-ink: var(--brand-magenta);
   --background: oklch(0.14 0.005 286);
   --foreground: oklch(0.97 0.015 80);
   --card: oklch(0.14 0.005 286);
@@ -70,9 +88,10 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-brand-ink: var(--brand-ink);
-  --color-brand-magenta: var(--brand-magenta);
-  --color-on-brand-magenta: var(--on-brand-magenta);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-accent-readable: var(--brand-accent-readable);
+  --color-brand-decoration: var(--brand-decoration);
+  --color-on-brand-accent: var(--on-brand-accent);
 }
 
 @layer base {
@@ -83,6 +102,96 @@
     background-color: var(--background);
     color: var(--foreground);
     margin: 0;
+  }
+  h3 {
+    color: var(--subheading-ink);
+  }
+}
+
+/* Work-style outline/fill and Learn More-style text motion. */
+.portfolio-primary-action,
+.portfolio-secondary-action {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand-accent-readable);
+  font-family: var(--font-lato);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition-property: background-color, color, transform;
+  transition-duration: 300ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.portfolio-primary-action {
+  gap: 12px;
+  border: 2px solid var(--brand-accent-readable);
+  border-radius: 9999px;
+  padding: 10px 16px;
+  background-color: transparent;
+  font-weight: 900;
+}
+
+.portfolio-secondary-action {
+  gap: 8px;
+  padding: 16px 0;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  font-weight: 700;
+}
+
+.portfolio-action-chevron {
+  --action-icon-x: 4px;
+  --action-icon-y: 0px;
+  flex-shrink: 0;
+  transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.portfolio-action-chevron--down {
+  --action-icon-x: 0px;
+  --action-icon-y: 4px;
+}
+
+@media (hover: hover) {
+  .portfolio-primary-action:not(:disabled):hover {
+    background-color: var(--brand-accent-readable);
+    color: var(--on-brand-accent);
+  }
+
+  .portfolio-secondary-action:not(:disabled):hover {
+    color: var(--brand-accent-readable);
+  }
+
+  .portfolio-primary-action:not(:disabled):hover .portfolio-action-chevron,
+  .portfolio-secondary-action:not(:disabled):hover .portfolio-action-chevron {
+    transform: translate(var(--action-icon-x), var(--action-icon-y));
+  }
+}
+
+.portfolio-primary-action:focus-visible,
+.portfolio-secondary-action:focus-visible {
+  outline: 2px solid var(--brand-accent-readable);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-primary-action,
+  .portfolio-secondary-action,
+  .portfolio-action-chevron {
+    transition: none;
+  }
+
+  .portfolio-primary-action,
+  .portfolio-secondary-action,
+  .portfolio-primary-action:not(:disabled):hover .portfolio-action-chevron,
+  .portfolio-secondary-action:hover .portfolio-action-chevron {
+    transform: none !important; /* Also stop Motion's inline transform if the preference changes mid-session. */
   }
 }
 
@@ -99,8 +208,8 @@
   font-weight: 700;
   line-height: 1.5;
   letter-spacing: 0.05em;
-  background-color: var(--brand-magenta);
-  color: var(--on-brand-magenta);
+  background-color: var(--pill-fill);
+  color: var(--on-pill-fill);
 }
 
 /* The transparent padding is part of the button, not the visible pill. */
@@ -111,47 +220,101 @@
   cursor: pointer;
 }
 
+.portfolio-pill--outline,
 .work-filter .portfolio-pill {
-  border-color: var(--brand-ink);
+  border-color: var(--pill-outline);
   background-color: transparent;
-  color: var(--brand-ink);
+  color: var(--pill-label);
 }
 
-.portfolio-pill--thumbnail,
+.portfolio-pill--work-tag,
 .work-filter[aria-pressed="true"] .portfolio-pill {
-  background-color: var(--brand-ink);
-  color: var(--background);
+  background-color: var(--pill-fill);
 }
 
-.work-filter[aria-pressed="false"]:hover .portfolio-pill {
-  background-color: color-mix(in srgb, var(--brand-ink) 9%, var(--background));
+.portfolio-pill--work-tag {
+  color: var(--on-brand-accent);
+}
+
+.work-filter[aria-pressed="true"] .portfolio-pill {
+  color: var(--on-pill-fill);
+}
+
+@media (hover: hover) {
+  .work-filter[aria-pressed="false"]:hover .portfolio-pill {
+    background-color: var(--work-filter-hover);
+    border-color: var(--pill-label);
+  }
 }
 
 .work-filter:focus-visible {
-  outline: 2px solid var(--brand-ink);
+  outline: 2px solid var(--brand-accent-readable);
   outline-offset: 1px;
 }
 
-/* Blog markdown body styles */
-.blog-content p,
-.blog-content li {
-  font-family: "EB Garamond", Georgia, serif;
-  font-size: 18px;
-  line-height: 1.8;
-  color: var(--foreground);
+/* Prose and section-heading roles. Display titles and UI labels have separate styles. */
+.portfolio-body-copy,
+.blog-content :is(p, li, blockquote) {
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
 }
 
-.blog-content > p:first-child em {
-  font-size: 22px;
-  line-height: 1.8;
+.portfolio-section-heading,
+.blog-content h2 {
+  font-family: var(--font-lato);
+  font-size: var(--font-size-section-heading);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--section-heading-ink);
+  letter-spacing: var(--tracking-section-heading);
+  text-transform: uppercase;
+}
+
+/* Keep the hero name on the section scale, but give it more weight. */
+.portfolio-hero-name {
+  font-weight: 700;
+}
+
+/* Display headlines are visually distinct from the small section labels. */
+@utility portfolio-display-heading {
+  font-family: var(--font-body);
+  font-size: 2.25rem;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--brand-accent);
+}
+
+/* Type for detail subheads. */
+.portfolio-detail-subheading {
+  font-family: var(--font-lato);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--subheading-ink);
+}
+
+/* Project card H3 titles keep their own visual role. */
+.portfolio-work-title {
+  font-family: var(--font-body);
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--subheading-ink);
+}
+
+/* The H4 type role also styles project metadata without making it a heading. */
+.portfolio-h4 {
+  font-family: var(--font-lato);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
 }
 
 .blog-content h2 {
-  font-family: "EB Garamond", Georgia, serif;
-  font-size: 28px;
-  font-weight: 500;
-  line-height: 1.3;
-  color: var(--foreground);
   margin-top: 2.5rem;
   margin-bottom: 0.5rem;
 }
@@ -162,7 +325,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--brand-ink);
+  color: var(--subheading-ink);
   margin-top: 1.5rem;
 }
 
@@ -186,7 +349,7 @@
 
 .blog-content ul li::before {
   content: "–";
-  color: #e67ce4;
+  color: var(--brand-accent-readable);
   position: absolute;
   left: -1rem;
 }
@@ -218,7 +381,7 @@
 }
 
 .blog-content a {
-  color: var(--brand-ink);
+  color: var(--brand-accent-readable);
   text-decoration: underline;
   text-underline-offset: 4px;
   transition: color 0.2s;

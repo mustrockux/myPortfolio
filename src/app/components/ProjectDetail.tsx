@@ -5,6 +5,7 @@ import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { DistributedTracingVisual } from "./DistributedTracingVisual";
 import { TraceControlPlaneVisual } from "./TraceControlPlaneVisual";
 import { WorkPreview } from "./WorkPreview";
+import { WorkTag } from "./WorkTag";
 import { DifferentialDiagnosisVisual } from "./DifferentialDiagnosisVisual";
 import { AlertDecipheringVisual } from "./AlertDecipheringVisual";
 import { DeveloperOnboardingVisual } from "./DeveloperOnboardingVisual";
@@ -28,7 +29,7 @@ export function ProjectDetail({ project, onClose, onNext }: ProjectDetailProps) 
       {/* Close Button */}
       <motion.button
         onClick={onClose}
-        className="fixed top-8 right-8 md:right-16 w-12 h-12 rounded-full border-2 border-foreground flex items-center justify-center z-50 hover:border-brand-ink hover:text-brand-ink transition-all duration-300"
+        className="fixed top-24 right-8 md:right-16 w-12 h-12 rounded-full border-2 border-foreground flex items-center justify-center z-50 hover:border-brand-accent-readable hover:text-brand-accent-readable transition-all duration-300"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
         aria-label="Close"
@@ -48,7 +49,7 @@ export function ProjectDetail({ project, onClose, onNext }: ProjectDetailProps) 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="mb-16 pb-8 border-b border-border flex flex-col sm:flex-row justify-between gap-6"
+            className="mb-16 pb-8 pr-16 border-b border-border flex flex-col sm:flex-row justify-between gap-6"
           >
             <button
               onClick={onClose}
@@ -67,16 +68,7 @@ export function ProjectDetail({ project, onClose, onNext }: ProjectDetailProps) 
           </motion.div>
 
           {/* WORK H2 Header */}
-          <h2
-            className="mb-6 text-foreground"
-            style={{
-              fontFamily: 'var(--font-lato)',
-              fontSize: '18px',
-              color: '#1a1a1a',
-              textTransform: 'uppercase',
-              letterSpacing: '0.1em'
-            }}
-          >
+          <h2 className="portfolio-section-heading mb-6">
             WORK
           </h2>
 
@@ -86,40 +78,24 @@ export function ProjectDetail({ project, onClose, onNext }: ProjectDetailProps) 
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="text-[#e67ce4] mb-3"
-            style={{ 
-              fontFamily: '"EB Garamond", Georgia, serif',
-              fontSize: '48px',
-              lineHeight: '1.4',
-              fontWeight: 400
-            }}
+            className="portfolio-display-heading mb-3 sm:text-6xl"
           >
             {project.title}
           </motion.h1>
 
           {/* Project Meta */}
           <div className="mb-8">
-            <p className="text-muted-foreground mb-6 text-sm tracking-wider uppercase">{project.client ?? 'Project preview'}{project.year && ` · ${project.year}`}</p>
+            <p className="portfolio-h4 mb-6">{project.client ?? 'Project preview'}{project.year && ` · ${project.year}`}</p>
             
-            {/* Tags - Matching home page design */}
+            {/* Tags */}
             <div className="flex flex-wrap gap-1.5 mb-8">
               {project.tags.map((tag, tagIndex) => (
-                <span
-                  key={tagIndex}
-                  className="portfolio-pill"
-                >
-                  {tag}
-                </span>
+                <WorkTag key={tagIndex} label={tag} />
               ))}
             </div>
 
             <p 
-              className="text-foreground"
-              style={{
-                fontFamily: '"EB Garamond", Georgia, serif',
-                fontSize: '20px',
-                lineHeight: '1.8'
-              }}
+              className="portfolio-body-copy text-foreground"
             >
               {project.description}
             </p>
@@ -226,12 +202,7 @@ export function ProjectDetail({ project, onClose, onNext }: ProjectDetailProps) 
             className="mt-32 mb-32 max-w-3xl mx-auto text-center"
           >
             <p 
-              className="text-muted-foreground tracking-wider uppercase"
-              style={{
-                fontFamily: 'var(--font-lato)',
-                fontSize: '14px',
-                letterSpacing: '0.1em',
-              }}
+              className="portfolio-body-copy text-muted-foreground"
             >
               Full case study in progress — reach out if you'd like to discuss this project in depth.
             </p>

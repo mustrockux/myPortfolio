@@ -121,16 +121,9 @@ export function ProcessPage({ onClose }: ProcessPageProps) {
       id="process"
       label={PROCESS_LABEL}
       title={PROCESS_LABEL}
+      intro={<>Designing with Purpose &amp; Intelligence. My process blends traditional design thinking with cutting-edge AI capabilities, creating a collaborative workflow that's both human-centered and technologically empowered.</>}
       onClose={onClose}
     >
-      <section className="mb-12" aria-labelledby="process-approach">
-        <DetailSectionHeading id="process-approach">Approach</DetailSectionHeading>
-        <DetailSubheading>Designing with Purpose and Intelligence</DetailSubheading>
-        <p className="mt-3 max-w-3xl text-lg leading-relaxed sm:text-xl" style={{ fontFamily: '"EB Garamond", Georgia, serif' }}>
-          My process blends traditional design thinking with cutting-edge AI capabilities, creating a collaborative workflow that's both human-centered and technologically empowered.
-        </p>
-      </section>
-
       {/* Process Phases - Interactive */}
       <section className="mb-12" aria-labelledby="process-phases">
         <DetailSectionHeading id="process-phases">Process phases</DetailSectionHeading>

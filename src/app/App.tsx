@@ -638,17 +638,7 @@ export default function App() {
                     transition={{ duration: 0.8, delay: 0.3 }}
                     className="mb-16"
                   >
-                    <h2
-                      className="text-foreground"
-                      style={{
-                        fontFamily: 'var(--font-lato)',
-                        fontSize: '18px',
-                        color: '#1a1a1a',
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.1em',
-                        fontWeight: 700
-                      }}
-                    >
+                    <h2 className="portfolio-section-heading">
                       WORK
                     </h2>
                   </motion.div>

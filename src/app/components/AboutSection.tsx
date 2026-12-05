@@ -24,7 +24,7 @@ export function AboutSection() {
             <h2 id="home-about-title" className="max-w-2xl text-4xl leading-tight text-brand-accent md:text-5xl" style={serif}>
               Design is the art of creating balance
             </h2>
-            <p className="mt-6 max-w-2xl text-xl leading-relaxed text-foreground" style={serif}>
+            <p className="portfolio-body-copy mt-6 max-w-2xl text-foreground">
               I'm motivated by a simple belief that technology should expand human capability, not erode it. The most transformative tools in my life are not the most advanced, but the ones that are founded in real need that are reliable, honest, and empowering.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">

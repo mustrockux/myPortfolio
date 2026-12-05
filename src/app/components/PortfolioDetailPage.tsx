@@ -10,11 +10,12 @@ interface PortfolioDetailPageProps {
   title: string;
   intro?: ReactNode;
   actions?: ReactNode;
+  divider?: boolean;
   onClose: () => void;
   children: ReactNode;
 }
 
-export function PortfolioDetailPage({ id, label, title, intro, actions, onClose, children }: PortfolioDetailPageProps) {
+export function PortfolioDetailPage({ id, label, title, intro, actions, divider = true, onClose, children }: PortfolioDetailPageProps) {
   const titleId = `${id}-title`;
   return (
     <motion.article
@@ -24,7 +25,7 @@ export function PortfolioDetailPage({ id, label, title, intro, actions, onClose,
       className="mx-auto min-h-screen max-w-[1200px] px-6 pt-24 pb-20 sm:px-10 lg:px-16"
       style={{ fontFamily: 'var(--font-lato)' }}
     >
-      <header className="mb-12 border-b border-border pb-8">
+      <header className={divider ? "mb-12 border-b border-border pb-8" : "mb-12"}>
         <div className="flex items-center justify-between gap-4">
           <p className="text-xs font-black tracking-widest uppercase">{label}</p>
           <button
@@ -37,7 +38,7 @@ export function PortfolioDetailPage({ id, label, title, intro, actions, onClose,
           </button>
         </div>
         <h1 id={titleId} className="mt-2 text-4xl leading-tight text-brand-accent sm:text-6xl" style={serif}>{title}</h1>
-        {intro && <p className="mt-4 max-w-3xl text-lg leading-relaxed sm:text-xl" style={serif}>{intro}</p>}
+        {intro && <p className="portfolio-body-copy mt-4 max-w-3xl">{intro}</p>}
         {actions && <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">{actions}</div>}
       </header>
       {children}
@@ -45,8 +46,8 @@ export function PortfolioDetailPage({ id, label, title, intro, actions, onClose,
   );
 }
 
-export function DetailSectionHeading({ id, children }: { id?: string; children: ReactNode }) {
-  return <h2 id={id} className="mb-5 border-b border-border pb-2 text-sm font-black tracking-widest text-foreground uppercase">{children}</h2>;
+export function DetailSectionHeading({ id, divider = true, children }: { id?: string; divider?: boolean; children: ReactNode }) {
+  return <h2 id={id} className={divider ? "portfolio-section-heading mb-5 border-b border-border pb-2" : "portfolio-section-heading mb-5"}>{children}</h2>;
 }
 
 export function DetailSubheading({ children }: { children: ReactNode }) {

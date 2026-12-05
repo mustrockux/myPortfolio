@@ -53,12 +53,7 @@ export function BlogList({ posts, onPostClick, onClose }: BlogListProps) {
             {IDEAS_LABEL}
           </h1>
           <p
-            className="text-muted-foreground"
-            style={{
-              fontFamily: '"EB Garamond", Georgia, serif',
-              fontSize: '18px',
-              lineHeight: '1.7'
-            }}
+            className="portfolio-body-copy text-muted-foreground"
           >
             Thinking out loud about design, systems, and the space between the two.
           </p>
@@ -98,12 +93,7 @@ export function BlogList({ posts, onPostClick, onClose }: BlogListProps) {
 
               {/* Subtitle */}
               <p
-                className="text-muted-foreground flex-1"
-                style={{
-                  fontFamily: '"EB Garamond", Georgia, serif',
-                  fontSize: '16px',
-                  lineHeight: '1.6'
-                }}
+                className="portfolio-body-copy text-muted-foreground flex-1"
               >
                 {post.subtitle}
               </p>

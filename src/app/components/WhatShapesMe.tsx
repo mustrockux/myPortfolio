@@ -80,12 +80,7 @@ export function WhatShapesMe({ onClose, caseStudies }: WhatShapesMeProps) {
             {ABOUT_BIO.map((paragraph) => (
               <p
                 key={paragraph}
-                className="text-foreground"
-                style={{
-                  fontFamily: '"EB Garamond", Georgia, serif',
-                  fontSize: '20px',
-                  lineHeight: '1.8'
-                }}
+                className="portfolio-body-copy text-foreground"
               >
                 {paragraph}
               </p>
@@ -98,12 +93,7 @@ export function WhatShapesMe({ onClose, caseStudies }: WhatShapesMeProps) {
               <li key={project.id}>
                 <Link
                   to={workPath(project)}
-                  className="text-foreground hover:text-brand-accent-readable transition-colors duration-300"
-                  style={{
-                    fontFamily: '"EB Garamond", Georgia, serif',
-                    fontSize: '20px',
-                    lineHeight: '1.6'
-                  }}
+                  className="portfolio-body-copy text-foreground hover:text-brand-accent-readable transition-colors duration-300"
                 >
                   {project.title}
                   <span className="text-muted-foreground">
@@ -142,22 +132,12 @@ export function WhatShapesMe({ onClose, caseStudies }: WhatShapesMeProps) {
 
             <div className="space-y-8">
               <p
-                className="text-foreground"
-                style={{
-                  fontFamily: '"EB Garamond", Georgia, serif',
-                  fontSize: '20px',
-                  lineHeight: '1.8'
-                }}
+                className="portfolio-body-copy text-foreground"
               >
                 I began my professional life as an audio engineer, working with clients across major labels, agencies, TV and cable networks. I recorded and mixed major and independent artists across different styles and genres. I was also a musician performing as a guitarist throughout New York City and producing emerging artists and rock bands.
               </p>
               <p
-                className="text-foreground"
-                style={{
-                  fontFamily: '"EB Garamond", Georgia, serif',
-                  fontSize: '20px',
-                  lineHeight: '1.8'
-                }}
+                className="portfolio-body-copy text-foreground"
               >
                 This work taught me how to collaborate across creative and technical disciplines, how to operate within tight constraints, and what it means to deliver under pressure. These skills would later become foundational to my design practice.
               </p>
@@ -188,22 +168,12 @@ export function WhatShapesMe({ onClose, caseStudies }: WhatShapesMeProps) {
 
             <div className="space-y-8">
               <p
-                className="text-foreground"
-                style={{
-                  fontFamily: '"EB Garamond", Georgia, serif',
-                  fontSize: '20px',
-                  lineHeight: '1.8'
-                }}
+                className="portfolio-body-copy text-foreground"
               >
                 Over time, I became increasingly interested in the systems behind the work: tools, workflows, and decisions that shape outcomes. That curiosity led me to transition into web and product design. What felt like a major pivot quickly revealed itself as a continuation of production and creative work. Deep listening, iteration, and balancing precision with intuition carried naturally from music and engineering into digital design and cross functional collaboration.
               </p>
               <p
-                className="text-foreground"
-                style={{
-                  fontFamily: '"EB Garamond", Georgia, serif',
-                  fontSize: '20px',
-                  lineHeight: '1.8'
-                }}
+                className="portfolio-body-copy text-foreground"
               >
                 Since then, I've taught user experience, consulted for Fortune 100 companies, and worked across startups and agencies of varying sizes. At Chronosphere, I worked with designers, engineers, product managers, and sales teams to make complex observability tools easier to use. That work meant weighing what engineers needed against what the technology and the business could support.
               </p>
@@ -234,22 +204,12 @@ export function WhatShapesMe({ onClose, caseStudies }: WhatShapesMeProps) {
 
             <div className="space-y-8">
               <p
-                className="text-foreground"
-                style={{
-                  fontFamily: '"EB Garamond", Georgia, serif',
-                  fontSize: '20px',
-                  lineHeight: '1.8'
-                }}
+                className="portfolio-body-copy text-foreground"
               >
                 Travel has been a consistent influence on how I understand people and context. I've visited 32 countries and continue to seek out new environments, cultures, and perspectives. Immersion, curiosity, and adaptability shape how I approach design recognizing that most problems don't have a single correct answer.
               </p>
               <p
-                className="text-foreground"
-                style={{
-                  fontFamily: '"EB Garamond", Georgia, serif',
-                  fontSize: '20px',
-                  lineHeight: '1.8'
-                }}
+                className="portfolio-body-copy text-foreground"
               >
                 Recently, I helped my partner take his passion for travel, photography, and nature and redesign his life to a new career path. We built a new nature photography start up. Together, we hope to continue designing workshops in places like Utah, Tanzania, Alaska, Churchill and Ecuador. These experiences blend craft, nature, and human connection as well as a love for photography, animals, and the outdoors.
               </p>
@@ -280,12 +240,7 @@ export function WhatShapesMe({ onClose, caseStudies }: WhatShapesMeProps) {
 
             <div className="space-y-8">
               <p
-                className="text-foreground"
-                style={{
-                  fontFamily: '"EB Garamond", Georgia, serif',
-                  fontSize: '20px',
-                  lineHeight: '1.8'
-                }}
+                className="portfolio-body-copy text-foreground"
               >
                 I'm also a mother of two creative and strong-willed teenage boys. For them, I try to model design not just as a profession, but as a way of thinking to solve problems, navigate complexity, and build a future world with intention.
               </p>
@@ -316,22 +271,12 @@ export function WhatShapesMe({ onClose, caseStudies }: WhatShapesMeProps) {
 
             <div className="space-y-8">
               <p
-                className="text-foreground"
-                style={{
-                  fontFamily: '"EB Garamond", Georgia, serif',
-                  fontSize: '20px',
-                  lineHeight: '1.8'
-                }}
+                className="portfolio-body-copy text-foreground"
               >
                 I'm deeply engaged in community organizing and social justice. Being born and raised in New York City, and now raising my own family here, has just reinforced the belief that systems, digital or otherwise, are never neutral. Design plays a role in shaping access, equity, and opportunity, and this work continually grounds how I think about responsibility and impact.
               </p>
               <p
-                className="text-foreground"
-                style={{
-                  fontFamily: '"EB Garamond", Georgia, serif',
-                  fontSize: '20px',
-                  lineHeight: '1.8'
-                }}
+                className="portfolio-body-copy text-foreground"
               >
                 I've been privileged to be on the board of non profits I believe in that center tech, equity and justice, and to speak at conferences and contribute to initiatives that center historically excluded communities in tech, including Write Speak Code.
               </p>
@@ -381,12 +326,7 @@ export function WhatShapesMe({ onClose, caseStudies }: WhatShapesMeProps) {
 
             <div className="space-y-8">
               <p
-                className="text-foreground"
-                style={{
-                  fontFamily: '"EB Garamond", Georgia, serif',
-                  fontSize: '20px',
-                  lineHeight: '1.8'
-                }}
+                className="portfolio-body-copy text-foreground"
               >
                 Finally, there's Luna, our freight-train-of-fun husky-mix, who brings daily chaos, humor, and perspective, and reminds me that balance is rarely static.
               </p>
@@ -397,13 +337,7 @@ export function WhatShapesMe({ onClose, caseStudies }: WhatShapesMeProps) {
 
         {/* Closing */}
         <p
-          className="text-foreground pt-8"
-          style={{
-            fontFamily: '"EB Garamond", Georgia, serif',
-            fontSize: '20px',
-            lineHeight: '1.8',
-            fontStyle: 'italic'
-          }}
+          className="portfolio-body-copy text-foreground pt-8" style={{ fontStyle: 'italic' }}
         >
           Thanks for taking the time to learn more about me.
         </p>

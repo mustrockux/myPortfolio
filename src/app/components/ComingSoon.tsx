@@ -52,12 +52,7 @@ export function ComingSoon({ onClose }: ComingSoonProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-foreground"
-            style={{ 
-              fontFamily: '"EB Garamond", Georgia, serif',
-              fontSize: '20px',
-              lineHeight: '1.8'
-            }}
+            className="portfolio-body-copy text-foreground"
           >
             This case study is currently in progress and will be available soon.
           </motion.p>

@@ -114,7 +114,7 @@ export function Resume({ onClose }: { onClose: () => void }) {
                     <p className="text-sm text-muted-foreground">{dates}</p>
                   </div>
                   <p className="mt-1 text-sm italic">{title}</p>
-                  <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed sm:text-base">
+                  <ul className="portfolio-body-copy mt-3 list-disc space-y-2 pl-5">
                     {details.map((detail) => <li key={detail}>{detail}</li>)}
                   </ul>
                 </div>
@@ -124,16 +124,16 @@ export function Resume({ onClose }: { onClose: () => void }) {
 
           <section aria-labelledby="resume-education">
             <DetailSectionHeading id="resume-education">Education &amp; training</DetailSectionHeading>
-            <div className="space-y-4 text-sm leading-relaxed sm:text-base">
+            <div className="space-y-4">
               <div>
                 <DetailSubheading>General Assembly</DetailSubheading>
                 <p>Student and instructor assistant · Dec 2013–Dec 2019</p>
-                <p>Data Analytics, Visual Design, and User Experience Design Immersion</p>
+                <p className="portfolio-body-copy">Data Analytics, Visual Design, and User Experience Design Immersion</p>
               </div>
               <div>
                 <DetailSubheading>New York University</DetailSubheading>
                 <p>Student and graduate assistant · Sep 1998–Aug 2001</p>
-                <p>Master of Music, Music Technology; Bachelor of Arts, Music and Politics</p>
+                <p className="portfolio-body-copy">Master of Music, Music Technology; Bachelor of Arts, Music and Politics</p>
               </div>
             </div>
           </section>
@@ -142,18 +142,18 @@ export function Resume({ onClose }: { onClose: () => void }) {
         <div className="space-y-9">
           <section aria-labelledby="resume-expertise">
             <DetailSectionHeading id="resume-expertise">Core expertise</DetailSectionHeading>
-            <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed">
+            <ul className="portfolio-body-copy list-disc space-y-2 pl-5">
               {expertise.map((item) => <li key={item}>{item}</li>)}
             </ul>
           </section>
 
           <section aria-labelledby="resume-projects">
             <DetailSectionHeading id="resume-projects">Selected projects</DetailSectionHeading>
-            <ul className="space-y-4 text-sm leading-relaxed">
+            <ul className="space-y-4">
               {projects.map(([name, description]) => (
                 <li key={name}>
                   <DetailSubheading>{name}</DetailSubheading>
-                  <p>{description}</p>
+                  <p className="portfolio-body-copy">{description}</p>
                 </li>
               ))}
             </ul>
@@ -161,7 +161,7 @@ export function Resume({ onClose }: { onClose: () => void }) {
 
           <section aria-labelledby="resume-tools">
             <DetailSectionHeading id="resume-tools">Tools</DetailSectionHeading>
-            <p className="text-sm leading-relaxed">{tools.join(', ')}</p>
+            <p className="portfolio-body-copy">{tools.join(', ')}</p>
           </section>
         </div>
       </div>

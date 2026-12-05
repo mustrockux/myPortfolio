@@ -79,13 +79,7 @@ export function ContactForm({ isOpen, onClose }: ContactFormProps) {
             <div className="px-8 py-6 border-b border-border flex justify-between items-start gap-4">
               <div>
                 <h2
-                  className="text-foreground"
-                  style={{
-                    fontFamily: 'var(--font-lato)',
-                    fontSize: '18px',
-                    fontWeight: 900,
-                    letterSpacing: '0.1em'
-                  }}
+                  className="portfolio-section-heading"
                 >
                   {CONTACT_LABEL.toUpperCase()}
                 </h2>
@@ -116,7 +110,7 @@ export function ContactForm({ isOpen, onClose }: ContactFormProps) {
                 >
                   Message sent!
                 </p>
-                <p className="text-muted-foreground" style={{ fontFamily: '"EB Garamond", Georgia, serif', fontSize: '16px' }}>
+                <p className="portfolio-body-copy text-muted-foreground">
                   Thanks for reaching out — I'll get back to you soon.
                 </p>
                 <PortfolioActionButton
@@ -235,8 +229,7 @@ export function ContactForm({ isOpen, onClose }: ContactFormProps) {
                   {/* Error message */}
                   {status === "error" && (
                     <p
-                      className="text-destructive"
-                      style={{ fontFamily: 'var(--font-lato)', fontSize: '13px' }}
+                      className="portfolio-body-copy break-words text-destructive"
                     >
                       Something went wrong — please try again or email me directly at roxannemustafa@gmail.com.
                     </p>

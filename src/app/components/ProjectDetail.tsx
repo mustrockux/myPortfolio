@@ -68,16 +68,7 @@ export function ProjectDetail({ project, onClose, onNext }: ProjectDetailProps) 
           </motion.div>
 
           {/* WORK H2 Header */}
-          <h2
-            className="mb-6 text-foreground"
-            style={{
-              fontFamily: 'var(--font-lato)',
-              fontSize: '18px',
-              color: '#1a1a1a',
-              textTransform: 'uppercase',
-              letterSpacing: '0.1em'
-            }}
-          >
+          <h2 className="portfolio-section-heading mb-6">
             WORK
           </h2>
 
@@ -110,12 +101,7 @@ export function ProjectDetail({ project, onClose, onNext }: ProjectDetailProps) 
             </div>
 
             <p 
-              className="text-foreground"
-              style={{
-                fontFamily: '"EB Garamond", Georgia, serif',
-                fontSize: '20px',
-                lineHeight: '1.8'
-              }}
+              className="portfolio-body-copy text-foreground"
             >
               {project.description}
             </p>
@@ -222,12 +208,7 @@ export function ProjectDetail({ project, onClose, onNext }: ProjectDetailProps) 
             className="mt-32 mb-32 max-w-3xl mx-auto text-center"
           >
             <p 
-              className="text-muted-foreground tracking-wider uppercase"
-              style={{
-                fontFamily: 'var(--font-lato)',
-                fontSize: '14px',
-                letterSpacing: '0.1em',
-              }}
+              className="portfolio-body-copy text-muted-foreground"
             >
               Full case study in progress — reach out if you'd like to discuss this project in depth.
             </p>

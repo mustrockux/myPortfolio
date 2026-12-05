@@ -121,12 +121,20 @@ export function ProcessPage({ onClose }: ProcessPageProps) {
       id="process"
       label={PROCESS_LABEL}
       title={PROCESS_LABEL}
-      intro={<>Designing with Purpose &amp; Intelligence. My process blends traditional design thinking with cutting-edge AI capabilities, creating a collaborative workflow that's both human-centered and technologically empowered.</>}
+      divider={false}
       onClose={onClose}
     >
+      <section className="mb-12 max-w-3xl" aria-labelledby="process-overview">
+        <h2 id="process-overview" className="sr-only">Overview</h2>
+        <DetailSubheading>Designing with Purpose and Intelligence</DetailSubheading>
+        <p className="portfolio-body-copy mt-3">
+          My process blends traditional design thinking with cutting-edge AI capabilities, creating a collaborative workflow that's both human-centered and technologically empowered.
+        </p>
+      </section>
+
       {/* Process Phases - Interactive */}
       <section className="mb-12" aria-labelledby="process-phases">
-        <DetailSectionHeading id="process-phases">Process phases</DetailSectionHeading>
+        <DetailSectionHeading divider={false} id="process-phases">Process phases</DetailSectionHeading>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {processPhases.map((phase, index) => {
             const Icon = phase.icon;
@@ -160,8 +168,7 @@ export function ProcessPage({ onClose }: ProcessPageProps) {
                   <div className="flex-1">
                     <DetailSubheading>{phase.title}</DetailSubheading>
                     <p
-                      className="text-foreground/60"
-                      style={{ fontFamily: 'var(--font-bodoni)', fontSize: '16px' }}
+                      className="portfolio-body-copy text-foreground/60"
                     >
                       {phase.subtitle}
                     </p>
@@ -177,8 +184,7 @@ export function ProcessPage({ onClose }: ProcessPageProps) {
                   className="overflow-hidden"
                 >
                   <p
-                    className="mb-6 text-foreground/90"
-                    style={{ fontFamily: 'var(--font-bodoni)', fontSize: '16px', lineHeight: '1.8' }}
+                    className="portfolio-body-copy mb-6 text-foreground/90"
                   >
                     {phase.description}
                   </p>
@@ -196,8 +202,7 @@ export function ProcessPage({ onClose }: ProcessPageProps) {
                           style={{ backgroundColor: phase.color }}
                         />
                         <span
-                          className="text-sm"
-                          style={{ fontFamily: 'var(--font-lato)', fontWeight: 600 }}
+                          className="portfolio-body-copy"
                         >
                           {practice}
                         </span>
@@ -233,10 +238,9 @@ export function ProcessPage({ onClose }: ProcessPageProps) {
             <Zap size={32} className="text-white" />
           </div>
           <div>
-            <DetailSectionHeading id="process-ai">AI-Augmented Design</DetailSectionHeading>
+            <DetailSectionHeading divider={false} id="process-ai">AI-Augmented Design</DetailSectionHeading>
             <p
-              className="text-lg leading-relaxed"
-              style={{ fontFamily: 'var(--font-bodoni)' }}
+              className="portfolio-body-copy"
             >
               Throughout my process, I leverage AI as a collaborative partner. From research to release, I integrate AI tools to augment—not replace—creative problem-solving, ensuring every decision is backed by both data and human insight. This enhances my ability to work faster, explore deeper, and make more informed decisions. The result is a process that's both deeply human-centered and technologically sophisticated, creating products that truly understand and serve their users.
             </p>
@@ -246,7 +250,7 @@ export function ProcessPage({ onClose }: ProcessPageProps) {
 
       {/* Tool Belt - Interactive */}
       <section aria-labelledby="process-tools">
-        <DetailSectionHeading id="process-tools">Tool belt</DetailSectionHeading>
+        <DetailSectionHeading divider={false} id="process-tools">Tool belt</DetailSectionHeading>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {toolCategories.map((category, index) => {
             const Icon = category.icon;

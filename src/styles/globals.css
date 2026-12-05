@@ -117,6 +117,7 @@
   color: var(--brand-ink);
 }
 
+.portfolio-pill--thumbnail,
 .work-filter[aria-pressed="true"] .portfolio-pill {
   background-color: var(--brand-ink);
   color: var(--background);

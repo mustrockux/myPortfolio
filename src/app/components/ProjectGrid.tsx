@@ -105,7 +105,7 @@ function ProjectCard({ project, index, onProjectClick }: { project: Project; ind
           {project.tags.map((tag, tagIndex) => (
             <span
               key={tagIndex}
-              className="portfolio-pill"
+              className="portfolio-pill portfolio-pill--thumbnail"
             >
               {tag}
             </span>

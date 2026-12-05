@@ -328,7 +328,7 @@ export default function App() {
         <div className="max-w-[1800px] mx-auto px-4 sm:px-8 md:px-16 py-4 sm:py-6 flex justify-between items-center">
           <motion.a 
             href="/"
-            whileHover={{ opacity: 0.5, color: 'hsl(301, 68%, 69%)' }}
+            whileHover={{ color: 'var(--brand-ink)' }}
             className="cursor-pointer transition-colors duration-100 flex flex-col sm:flex-row items-start sm:items-center gap-1 sm:gap-3"
             onClick={(e) => {
               e.preventDefault();
@@ -375,7 +375,7 @@ export default function App() {
 
             {/* Social Icons - Always visible */}
             <motion.button
-              whileHover={{ opacity: 0.5, borderColor: 'hsl(301, 68%, 69%)', color: 'hsl(301, 68%, 69%)' }}
+              whileHover={{ borderColor: 'var(--brand-ink)', color: 'var(--brand-ink)' }}
               onClick={() => setShowContactForm(true)}
               className="w-9 h-9 rounded-full border-2 border-foreground flex items-center justify-center transition-all duration-100"
               aria-label="Email"
@@ -383,7 +383,7 @@ export default function App() {
               <Mail size={16} />
             </motion.button>
             <motion.a 
-              whileHover={{ opacity: 0.5, borderColor: 'hsl(301, 68%, 69%)', color: 'hsl(301, 68%, 69%)' }}
+              whileHover={{ borderColor: 'var(--brand-ink)', color: 'var(--brand-ink)' }}
               href={LINKEDIN_URL} 
               target="_blank"
               rel="noopener noreferrer"
@@ -430,7 +430,7 @@ export default function App() {
             >
               <nav className="flex flex-col p-8 gap-8" style={{ fontFamily: 'var(--font-lato)' }}>
                 <motion.a
-                  whileHover={{ x: 8, color: 'hsl(301, 68%, 69%)' }}
+                  whileHover={{ x: 8, color: 'var(--brand-ink)' }}
                   href="#process"
                   className="text-lg tracking-[0.1em] py-3 border-b border-border/30"
                   style={{ fontWeight: 900 }}
@@ -450,7 +450,7 @@ export default function App() {
                   PROCESS
                 </motion.a>
                 <motion.a
-                  whileHover={{ x: 8, color: 'hsl(301, 68%, 69%)' }}
+                  whileHover={{ x: 8, color: 'var(--brand-ink)' }}
                   href="#work"
                   className="text-lg tracking-[0.1em] py-3 border-b border-border/30"
                   style={{ fontWeight: 900 }}
@@ -470,7 +470,7 @@ export default function App() {
                   WORK
                 </motion.a>
                 <motion.a
-                  whileHover={{ x: 8, color: 'hsl(301, 68%, 69%)' }}
+                  whileHover={{ x: 8, color: 'var(--brand-ink)' }}
                   href="#about"
                   className="text-lg tracking-[0.1em] py-3 border-b border-border/30"
                   style={{ fontWeight: 900 }}
@@ -483,7 +483,7 @@ export default function App() {
                   {ABOUT_LABEL.toUpperCase()}
                 </motion.a>
                 <motion.a
-                  whileHover={{ x: 8, color: 'hsl(301, 68%, 69%)' }}
+                  whileHover={{ x: 8, color: 'var(--brand-ink)' }}
                   href="#contact"
                   className="text-lg tracking-[0.1em] py-3 border-b border-border/30"
                   style={{ fontWeight: 900 }}
@@ -503,7 +503,7 @@ export default function App() {
                   {CONTACT_LABEL.toUpperCase()}
                 </motion.a>
                 <motion.a
-                  whileHover={{ x: 8, color: 'hsl(301, 68%, 69%)' }}
+                  whileHover={{ x: 8, color: 'var(--brand-ink)' }}
                   href={IDEAS_PATH}
                   className="text-lg tracking-[0.1em] py-3 border-b border-border/30"
                   style={{ fontWeight: 900 }}
@@ -516,7 +516,7 @@ export default function App() {
                   {IDEAS_LABEL.toUpperCase()}
                 </motion.a>
                 <motion.a
-                  whileHover={{ x: 8, color: 'hsl(301, 68%, 69%)' }}
+                  whileHover={{ x: 8, color: 'var(--brand-ink)' }}
                   href="/resume"
                   className="text-lg tracking-[0.1em] py-3 border-b border-border/30"
                   style={{ fontWeight: 900 }}
@@ -698,7 +698,7 @@ export default function App() {
           >
             <div className="max-w-[1800px] mx-auto flex justify-center sm:gap-8 md:gap-12 gap-6 min-w-max sm:min-w-0">
               <motion.a
-                whileHover={{ color: 'hsl(301, 68%, 69%)' }}
+                whileHover={{ color: 'var(--brand-ink)' }}
                 transition={{ duration: 0.1 }}
                 href="#process"
                 className="text-sm tracking-[0.1em] relative group"
@@ -713,10 +713,10 @@ export default function App() {
                 onBlur={() => setHoveredNavItem(null)}
               >
                 PROCESS
-                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[hsl(301,68%,69%)] group-hover:w-full transition-all duration-100"></span>
+                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-brand-ink group-hover:w-full transition-all duration-100"></span>
               </motion.a>
               <motion.a
-                whileHover={{ color: 'hsl(301, 68%, 69%)' }}
+                whileHover={{ color: 'var(--brand-ink)' }}
                 transition={{ duration: 0.1 }}
                 href="#work"
                 className="text-sm tracking-[0.1em] relative group"
@@ -731,10 +731,10 @@ export default function App() {
                 onBlur={() => setHoveredNavItem(null)}
               >
                 WORK
-                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[hsl(301,68%,69%)] group-hover:w-full transition-all duration-100"></span>
+                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-brand-ink group-hover:w-full transition-all duration-100"></span>
               </motion.a>
               <motion.a
-                whileHover={{ color: 'hsl(301, 68%, 69%)' }}
+                whileHover={{ color: 'var(--brand-ink)' }}
                 transition={{ duration: 0.1 }}
                 href="#about"
                 className="text-sm tracking-[0.1em] relative group"
@@ -749,10 +749,10 @@ export default function App() {
                 onBlur={() => setHoveredNavItem(null)}
               >
                 {ABOUT_LABEL.toUpperCase()}
-                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[hsl(301,68%,69%)] group-hover:w-full transition-all duration-100"></span>
+                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-brand-ink group-hover:w-full transition-all duration-100"></span>
               </motion.a>
               <motion.a
-                whileHover={{ color: 'hsl(301, 68%, 69%)' }}
+                whileHover={{ color: 'var(--brand-ink)' }}
                 transition={{ duration: 0.1 }}
                 href="#contact"
                 className="text-sm tracking-[0.1em] relative group"
@@ -767,10 +767,10 @@ export default function App() {
                 onBlur={() => setHoveredNavItem(null)}
               >
                 {CONTACT_LABEL.toUpperCase()}
-                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[hsl(301,68%,69%)] group-hover:w-full transition-all duration-100"></span>
+                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-brand-ink group-hover:w-full transition-all duration-100"></span>
               </motion.a>
               <motion.a
-                whileHover={{ color: 'hsl(301, 68%, 69%)' }}
+                whileHover={{ color: 'var(--brand-ink)' }}
                 transition={{ duration: 0.1 }}
                 href="/resume"
                 className="text-sm tracking-[0.1em] relative group"
@@ -786,10 +786,10 @@ export default function App() {
                 onBlur={() => setHoveredNavItem(null)}
               >
                 RÉSUMÉ
-                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[hsl(301,68%,69%)] group-hover:w-full transition-all duration-100"></span>
+                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-brand-ink group-hover:w-full transition-all duration-100"></span>
               </motion.a>
               <motion.a
-                whileHover={{ color: 'hsl(301, 68%, 69%)' }}
+                whileHover={{ color: 'var(--brand-ink)' }}
                 transition={{ duration: 0.1 }}
                 href={IDEAS_PATH}
                 className="text-sm tracking-[0.1em] relative group"
@@ -805,7 +805,7 @@ export default function App() {
                 onBlur={() => setHoveredNavItem(null)}
               >
                 {IDEAS_LABEL.toUpperCase()}
-                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[hsl(301,68%,69%)] group-hover:w-full transition-all duration-100"></span>
+                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-brand-ink group-hover:w-full transition-all duration-100"></span>
               </motion.a>
             </div>
           </motion.div>
@@ -872,30 +872,16 @@ export default function App() {
                   >
                     Filter by
                   </div>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-0.5" role="group" aria-label="Filter Work projects">
                     {filterCategories.map((filter) => (
                       <motion.button
                         key={filter}
                         onClick={() => toggleFilter(filter)}
                         aria-pressed={selectedFilters.includes(filter)}
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        transition={{ 
-                          type: "spring",
-                          stiffness: 400,
-                          damping: 17
-                        }}
-                        className="px-4 py-1.5 rounded-full border cursor-pointer"
-                        style={{
-                          borderColor: '#e67ce4',
-                          backgroundColor: selectedFilters.includes(filter) ? '#e67ce4' : 'transparent',
-                          color: selectedFilters.includes(filter) ? '#FFFFFF' : '#e67ce4',
-                          fontWeight: 700,
-                          fontSize: '11.5px',
-                          letterSpacing: '0.05em',
-                        }}
+                        type="button"
+                        className="work-filter"
                       >
-                        {filter}
+                        <span className="work-pill work-pill--filter">{filter}</span>
                       </motion.button>
                     ))}
                   </div>
@@ -1035,7 +1021,7 @@ export default function App() {
                             e.preventDefault();
                             navigate('/about');
                           }}
-                          className="group py-4 text-foreground hover:text-[#e67ce4] transition-all duration-300 flex items-center gap-2"
+                          className="group py-4 text-foreground hover:text-brand-ink transition-all duration-300 flex items-center gap-2"
                           style={{ 
                             fontFamily: 'var(--font-lato)',
                             fontWeight: 700,
@@ -1141,7 +1127,7 @@ export default function App() {
 
                     <div className="flex gap-4 items-center">
                       <motion.button
-                        whileHover={{ opacity: 0.5, borderColor: 'hsl(301, 68%, 69%)', color: 'hsl(301, 68%, 69%)' }}
+                        whileHover={{ borderColor: 'var(--brand-ink)', color: 'var(--brand-ink)' }}
                         onClick={() => setShowContactForm(true)}
                         className="w-9 h-9 rounded-full border-2 border-foreground flex items-center justify-center transition-all duration-100"
                         aria-label="Email"
@@ -1149,7 +1135,7 @@ export default function App() {
                         <Mail size={16} />
                       </motion.button>
                       <motion.a 
-                        whileHover={{ opacity: 0.5, borderColor: 'hsl(301, 68%, 69%)', color: 'hsl(301, 68%, 69%)' }}
+                        whileHover={{ borderColor: 'var(--brand-ink)', color: 'var(--brand-ink)' }}
                         href={LINKEDIN_URL} 
                         target="_blank"
                         rel="noopener noreferrer"

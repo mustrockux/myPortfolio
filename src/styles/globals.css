@@ -21,11 +21,16 @@
   --border: oklch(0.88 0.008 286);
   --input: oklch(0.88 0.008 286);
   --ring: oklch(0.14 0.005 286);
+  /* Keep the signature magenta separate from the high-contrast text accent. */
+  --brand-magenta: #e67ce4;
+  --brand-ink: #962775;
+  --on-brand-magenta: #1a1a1a;
   --font-lato: 'Lato', sans-serif;
   --font-bodoni: 'Bodoni Moda', serif;
 }
 
 .dark {
+  --brand-ink: var(--brand-magenta);
   --background: oklch(0.14 0.005 286);
   --foreground: oklch(0.97 0.015 80);
   --card: oklch(0.14 0.005 286);
@@ -65,6 +70,9 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-magenta: var(--brand-magenta);
+  --color-on-brand-magenta: var(--on-brand-magenta);
 }
 
 @layer base {
@@ -76,6 +84,53 @@
     color: var(--foreground);
     margin: 0;
   }
+}
+
+/* Same visible dimensions for filter controls and project tags. */
+.work-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  padding: 2px 8px;
+  font-family: var(--font-lato);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+}
+
+.work-pill--tag {
+  background-color: var(--brand-magenta);
+  color: var(--on-brand-magenta);
+}
+
+/* The transparent padding is part of the button, not the visible pill. */
+.work-filter {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+.work-pill--filter {
+  border-color: var(--brand-ink);
+  color: var(--brand-ink);
+}
+
+.work-filter[aria-pressed="true"] .work-pill--filter {
+  background-color: var(--brand-ink);
+  color: var(--background);
+}
+
+.work-filter[aria-pressed="false"]:hover .work-pill--filter {
+  background-color: color-mix(in srgb, var(--brand-ink) 9%, var(--background));
+}
+
+.work-filter:focus-visible {
+  outline: 2px solid var(--brand-ink);
+  outline-offset: 1px;
 }
 
 /* Blog markdown body styles */
@@ -108,7 +163,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #e67ce4;
+  color: var(--brand-ink);
   margin-top: 1.5rem;
 }
 
@@ -164,7 +219,7 @@
 }
 
 .blog-content a {
-  color: var(--muted-foreground);
+  color: var(--brand-ink);
   text-decoration: underline;
   text-underline-offset: 4px;
   transition: color 0.2s;

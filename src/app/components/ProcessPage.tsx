@@ -125,7 +125,7 @@ export function ProcessPage({ onClose }: ProcessPageProps) {
       {/* Close Button */}
       <motion.button
         onClick={onClose}
-        className="fixed top-8 right-8 md:right-16 w-12 h-12 rounded-full border-2 border-foreground flex items-center justify-center z-[110] hover:border-[#e67ce4] hover:text-[#e67ce4] transition-all duration-300"
+        className="fixed top-8 right-8 md:right-16 w-12 h-12 rounded-full border-2 border-foreground flex items-center justify-center z-[110] hover:border-brand-ink hover:text-brand-ink transition-all duration-300"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
         aria-label="Close"
@@ -267,7 +267,7 @@ export function ProcessPage({ onClose }: ProcessPageProps) {
 
                     {!isActive && (
                       <div 
-                        className="mt-6 text-sm text-foreground/60 group-hover:text-[hsl(301,68%,69%)] transition-colors"
+                        className="mt-6 text-sm text-foreground/60 group-hover:text-brand-ink transition-colors"
                         style={{ fontFamily: 'var(--font-lato)', fontWeight: 700, letterSpacing: '0.1em' }}
                       >
                         CLICK TO LEARN MORE →

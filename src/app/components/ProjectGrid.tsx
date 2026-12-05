@@ -105,16 +105,7 @@ function ProjectCard({ project, index, onProjectClick }: { project: Project; ind
           {project.tags.map((tag, tagIndex) => (
             <span
               key={tagIndex}
-              className="px-2 py-0.5 rounded-full border"
-              style={{
-                borderColor: '#e67ce4',
-                backgroundColor: '#e67ce4',
-                color: '#FFFFFF',
-                fontFamily: 'var(--font-lato)',
-                fontWeight: 700,
-                fontSize: '10px',
-                letterSpacing: '0.05em',
-              }}
+              className="work-pill work-pill--tag"
             >
               {tag}
             </span>

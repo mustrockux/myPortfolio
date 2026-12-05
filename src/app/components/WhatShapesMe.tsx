@@ -73,10 +73,12 @@ export function WhatShapesMe({ onClose, caseStudies }: WhatShapesMeProps) {
   const y7 = useTransform(scrollProgress7, [0, 1], [20, -20]);
 
   return (
-    <PortfolioDetailPage id="about" label={ABOUT_PAGE_LABEL} title={ABOUT_PAGE_LABEL} intro="Redesigning a Life" onClose={onClose}>
+    <PortfolioDetailPage id="about" label={ABOUT_PAGE_LABEL} title={ABOUT_PAGE_LABEL} onClose={onClose}>
       <div className="max-w-3xl">
-        <section className="mb-12">
-          <div className="mb-12 space-y-6">
+        <section className="mb-12" aria-labelledby="about-background">
+          <DetailSectionHeading id="about-background">Background</DetailSectionHeading>
+          <div className="mb-4"><DetailSubheading>redesigning a life</DetailSubheading></div>
+          <div className="space-y-6">
             {ABOUT_BIO.map((paragraph) => (
               <p
                 key={paragraph}
@@ -92,7 +94,10 @@ export function WhatShapesMe({ onClose, caseStudies }: WhatShapesMeProps) {
             ))}
           </div>
 
-          <DetailSectionHeading>Selected work</DetailSectionHeading>
+        </section>
+
+        <section className="mb-12" aria-labelledby="about-selected-work">
+          <DetailSectionHeading id="about-selected-work">Selected work</DetailSectionHeading>
           <ul className="space-y-4">
             {caseStudies.map((project) => (
               <li key={project.id}>

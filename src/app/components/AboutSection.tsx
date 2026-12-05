@@ -1,5 +1,5 @@
 import { ChevronRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { PortfolioPrimaryLink } from './PortfolioActions';
 import workshopPhoto from 'figma:asset/4e6eb94357a801293b443119ffad6e63bfa909a3.png';
 import { ABOUT_LABEL, ABOUT_PATH } from '../../seo/config';
 
@@ -28,10 +28,10 @@ export function AboutSection() {
               I'm motivated by a simple belief that technology should expand human capability, not erode it. The most transformative tools in my life are not the most advanced, but the ones that are founded in real need that are reliable, honest, and empowering.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <Link to={ABOUT_PATH} className="portfolio-primary-action">
-                Learn more
+              <PortfolioPrimaryLink to={ABOUT_PATH}>
+                About Me
                 <ChevronRight size={16} aria-hidden="true" className="portfolio-action-chevron" />
-              </Link>
+              </PortfolioPrimaryLink>
             </div>
           </div>
         </div>

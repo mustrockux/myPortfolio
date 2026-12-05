@@ -1,3 +1,4 @@
+import { PortfolioActionAnchor } from './PortfolioActions';
 import { DetailSectionHeading, DetailSubheading, PortfolioDetailPage } from './PortfolioDetailPage';
 import { ArrowDownToLine, ChevronRight } from 'lucide-react';
 import { LINKEDIN_URL, RESUME_PDF_URL, RESUME_SUMMARY } from '../../seo/config';
@@ -90,14 +91,14 @@ export function Resume({ onClose }: { onClose: () => void }) {
       onClose={onClose}
       actions={(
         <>
-          <a href={RESUME_PDF_URL} className="portfolio-primary-action">
+          <PortfolioActionAnchor href={RESUME_PDF_URL}>
             Download résumé (PDF)
-            <ArrowDownToLine aria-hidden="true" size={16} className="shrink-0" />
-          </a>
-          <a href={LINKEDIN_URL} className="portfolio-secondary-action">
+            <ArrowDownToLine aria-hidden="true" size={16} className="portfolio-action-chevron portfolio-action-chevron--down" />
+          </PortfolioActionAnchor>
+          <PortfolioActionAnchor href={LINKEDIN_URL} variant="secondary">
             LinkedIn
             <ChevronRight size={16} aria-hidden="true" className="portfolio-action-chevron" />
-          </a>
+          </PortfolioActionAnchor>
         </>
       )}
     >

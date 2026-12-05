@@ -1,3 +1,4 @@
+import { PortfolioActionButton } from './PortfolioActions';
 import { motion, AnimatePresence } from "motion/react";
 import { X, Send, Loader2, CheckCircle } from "lucide-react";
 import { useState } from "react";
@@ -118,12 +119,13 @@ export function ContactForm({ isOpen, onClose }: ContactFormProps) {
                 <p className="text-muted-foreground" style={{ fontFamily: '"EB Garamond", Georgia, serif', fontSize: '16px' }}>
                   Thanks for reaching out — I'll get back to you soon.
                 </p>
-                <motion.button
+                <PortfolioActionButton
+                  type="button"
                   onClick={handleClose}
-                  className="mt-4 portfolio-primary-action"
+                  className="mt-4"
                 >
                   CLOSE
-                </motion.button>
+                </PortfolioActionButton>
               </motion.div>
             ) : (
               /* Form */
@@ -242,21 +244,14 @@ export function ContactForm({ isOpen, onClose }: ContactFormProps) {
                 </div>
 
                 {/* Actions */}
-                <div className="flex gap-4 justify-end mt-8 pt-6 border-t border-border">
-                  <motion.button
-                    type="button"
-                    onClick={handleClose}
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="px-6 py-3 text-foreground hover:text-foreground/60 transition-colors duration-200"
-                    style={{ fontFamily: 'var(--font-lato)', fontSize: '14px', fontWeight: 700, letterSpacing: '0.05em' }}
-                  >
-                    CANCEL
-                  </motion.button>
-                  <motion.button
+                <div className="mt-8 flex flex-wrap items-center justify-end gap-x-5 gap-y-2 border-t border-border pt-6">
+                  <PortfolioActionButton variant="secondary" type="button" onClick={handleClose}>
+                    Cancel
+                  </PortfolioActionButton>
+                  <PortfolioActionButton
                     type="submit"
                     disabled={status === "submitting"}
-                    className="portfolio-primary-action disabled:opacity-70 disabled:cursor-not-allowed"
+                    className="disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     {status === "submitting" ? (
                       <>
@@ -269,7 +264,7 @@ export function ContactForm({ isOpen, onClose }: ContactFormProps) {
                         SEND EMAIL
                       </>
                     )}
-                  </motion.button>
+                  </PortfolioActionButton>
                 </div>
               </form>
             )}

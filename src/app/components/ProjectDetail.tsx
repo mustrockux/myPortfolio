@@ -29,7 +29,7 @@ export function ProjectDetail({ project, onClose, onNext }: ProjectDetailProps) 
       {/* Close Button */}
       <motion.button
         onClick={onClose}
-        className="fixed top-8 right-8 md:right-16 w-12 h-12 rounded-full border-2 border-foreground flex items-center justify-center z-50 hover:border-brand-ink hover:text-brand-ink transition-all duration-300"
+        className="fixed top-8 right-8 md:right-16 w-12 h-12 rounded-full border-2 border-foreground flex items-center justify-center z-50 hover:border-brand-accent hover:text-brand-accent transition-all duration-300"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
         aria-label="Close"
@@ -87,7 +87,7 @@ export function ProjectDetail({ project, onClose, onNext }: ProjectDetailProps) 
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="text-[#e67ce4] mb-3"
+            className="text-brand-accent mb-3"
             style={{ 
               fontFamily: '"EB Garamond", Georgia, serif',
               fontSize: '48px',

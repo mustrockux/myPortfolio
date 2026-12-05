@@ -47,7 +47,7 @@ export function BlogList({ posts, onPostClick, onClose }: BlogListProps) {
               fontSize: '48px',
               fontWeight: 400,
               letterSpacing: '0.05em',
-              color: '#e67ce4'
+              color: 'var(--brand-accent)'
             }}
           >
             {IDEAS_LABEL}
@@ -73,7 +73,7 @@ export function BlogList({ posts, onPostClick, onClose }: BlogListProps) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 + index * 0.1 }}
               onClick={() => onPostClick(post)}
-              className="text-left group border border-border p-8 hover:border-brand-ink transition-all duration-300 flex flex-col gap-4"
+              className="text-left group border border-border p-8 hover:border-brand-accent transition-all duration-300 flex flex-col gap-4"
               style={{ borderRadius: '2px' }}
             >
               {/* Tags */}
@@ -85,7 +85,7 @@ export function BlogList({ posts, onPostClick, onClose }: BlogListProps) {
 
               {/* Title */}
               <h2
-                className="text-foreground group-hover:text-brand-ink transition-colors duration-300"
+                className="text-foreground group-hover:text-brand-accent transition-colors duration-300"
                 style={{
                   fontFamily: '"EB Garamond", Georgia, serif',
                   fontSize: '24px',
@@ -118,7 +118,7 @@ export function BlogList({ posts, onPostClick, onClose }: BlogListProps) {
                 </span>
                 <ArrowRight
                   size={16}
-                  className="text-muted-foreground group-hover:text-brand-ink group-hover:translate-x-1 transition-all duration-300"
+                  className="text-muted-foreground group-hover:text-brand-accent group-hover:translate-x-1 transition-all duration-300"
                 />
               </div>
             </motion.button>

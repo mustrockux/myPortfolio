@@ -126,7 +126,7 @@ export function MusicPlayer() {
                   </div>
                   <ExternalLink
                     size={14}
-                    className="text-foreground/20 group-hover:text-[#e67ce4] transition-colors mt-0.5 shrink-0"
+                    className="text-foreground/20 group-hover:text-brand-accent transition-colors mt-0.5 shrink-0"
                   />
                 </motion.a>
               ))}

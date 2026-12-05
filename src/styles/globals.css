@@ -21,16 +21,19 @@
   --border: oklch(0.88 0.008 286);
   --input: oklch(0.88 0.008 286);
   --ring: oklch(0.14 0.005 286);
-  /* Keep the signature magenta separate from the high-contrast text accent. */
-  --brand-magenta: #e67ce4;
-  --brand-ink: #962775;
-  --on-brand-magenta: #1a1a1a;
+  /* Palette primitives; interface elements use the semantic accent below. */
+  --magenta-700: #a62fa0;
+  --magenta-500: #be44ba;
+  --magenta-300: #e67ce4;
+  --magenta-200: #f454ee;
+  --magenta-50: #f6e0f4;
+  --brand-accent: var(--magenta-700);
+  --on-brand-accent: oklch(0.97 0.015 80);
   --font-lato: 'Lato', sans-serif;
   --font-bodoni: 'Bodoni Moda', serif;
 }
 
 .dark {
-  --brand-ink: var(--brand-magenta);
   --background: oklch(0.14 0.005 286);
   --foreground: oklch(0.97 0.015 80);
   --card: oklch(0.14 0.005 286);
@@ -70,9 +73,8 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-brand-ink: var(--brand-ink);
-  --color-brand-magenta: var(--brand-magenta);
-  --color-on-brand-magenta: var(--on-brand-magenta);
+  --color-brand-accent: var(--brand-accent);
+  --color-on-brand-accent: var(--on-brand-accent);
 }
 
 @layer base {
@@ -84,6 +86,18 @@
     color: var(--foreground);
     margin: 0;
   }
+}
+
+/* A ring distinguishes hover and focus without swapping to another magenta. */
+.portfolio-primary-action {
+  background-color: var(--brand-accent);
+  color: var(--on-brand-accent);
+}
+
+.portfolio-primary-action:not(:disabled):hover,
+.portfolio-primary-action:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 2px;
 }
 
 /* Shared pill face for Work filters, project tags, and Ideas tags. */
@@ -99,8 +113,8 @@
   font-weight: 700;
   line-height: 1.5;
   letter-spacing: 0.05em;
-  background-color: var(--brand-magenta);
-  color: var(--on-brand-magenta);
+  background-color: var(--brand-accent);
+  color: var(--on-brand-accent);
 }
 
 /* The transparent padding is part of the button, not the visible pill. */
@@ -113,23 +127,23 @@
 
 .portfolio-pill--outline,
 .work-filter .portfolio-pill {
-  border-color: var(--brand-ink);
+  border-color: var(--brand-accent);
   background-color: transparent;
-  color: var(--brand-ink);
+  color: var(--brand-accent);
 }
 
 .portfolio-pill--work-tag,
 .work-filter[aria-pressed="true"] .portfolio-pill {
-  background-color: var(--brand-ink);
-  color: var(--background);
+  background-color: var(--brand-accent);
+  color: var(--on-brand-accent);
 }
 
 .work-filter[aria-pressed="false"]:hover .portfolio-pill {
-  background-color: color-mix(in srgb, var(--brand-ink) 9%, var(--background));
+  background-color: var(--secondary);
 }
 
 .work-filter:focus-visible {
-  outline: 2px solid var(--brand-ink);
+  outline: 2px solid var(--brand-accent);
   outline-offset: 1px;
 }
 
@@ -163,7 +177,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--brand-ink);
+  color: var(--brand-accent);
   margin-top: 1.5rem;
 }
 
@@ -187,7 +201,7 @@
 
 .blog-content ul li::before {
   content: "–";
-  color: #e67ce4;
+  color: var(--brand-accent);
   position: absolute;
   left: -1rem;
 }
@@ -219,7 +233,7 @@
 }
 
 .blog-content a {
-  color: var(--brand-ink);
+  color: var(--brand-accent);
   text-decoration: underline;
   text-underline-offset: 4px;
   transition: color 0.2s;

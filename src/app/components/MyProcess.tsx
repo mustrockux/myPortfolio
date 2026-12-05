@@ -59,7 +59,7 @@ export function MyProcess({ onLearnMore }: { onLearnMore?: () => void }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="text-[#e67ce4] mb-12"
+              className="text-brand-accent mb-12"
               style={{ 
                 fontFamily: '"EB Garamond", Georgia, serif',
                 fontSize: '48px',
@@ -155,7 +155,7 @@ export function MyProcess({ onLearnMore }: { onLearnMore?: () => void }) {
                     onClick={() => {
                       document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
                     }}
-                    className="group px-8 py-4 border-2 border-brand-ink text-brand-ink hover:bg-brand-ink hover:text-background rounded-full transition-all duration-300 flex items-center justify-center gap-3"
+                    className="group px-8 py-4 border-2 border-brand-accent text-brand-accent hover:bg-brand-accent hover:text-on-brand-accent rounded-full transition-all duration-300 flex items-center justify-center gap-3"
                     style={{ 
                       fontFamily: 'var(--font-lato)',
                       fontWeight: 900,
@@ -174,7 +174,7 @@ export function MyProcess({ onLearnMore }: { onLearnMore?: () => void }) {
                   <motion.button
                     whileHover={{ x: 4 }}
                     whileTap={{ scale: 0.98 }}
-                    className="group py-4 text-foreground hover:text-brand-ink transition-all duration-300 flex items-center justify-center gap-2"
+                    className="group py-4 text-foreground hover:text-brand-accent transition-all duration-300 flex items-center justify-center gap-2"
                     style={{ 
                       fontFamily: 'var(--font-lato)',
                       fontWeight: 700,

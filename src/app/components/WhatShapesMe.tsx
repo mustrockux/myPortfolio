@@ -92,7 +92,7 @@ export function WhatShapesMe({ onClose, caseStudies }: WhatShapesMeProps) {
       {/* Close Button */}
       <motion.button
         onClick={onClose}
-        className="fixed top-8 right-8 md:right-16 w-12 h-12 rounded-full border-2 border-foreground flex items-center justify-center z-50 hover:border-brand-ink hover:text-brand-ink transition-all duration-300"
+        className="fixed top-8 right-8 md:right-16 w-12 h-12 rounded-full border-2 border-foreground flex items-center justify-center z-50 hover:border-brand-accent hover:text-brand-accent transition-all duration-300"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
         aria-label="Close"
@@ -112,7 +112,7 @@ export function WhatShapesMe({ onClose, caseStudies }: WhatShapesMeProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8 }}
-                className="text-[#e67ce4]"
+                className="text-brand-accent"
                 style={{
                   fontFamily: '"EB Garamond", Georgia, serif',
                   fontSize: '48px',
@@ -170,7 +170,7 @@ export function WhatShapesMe({ onClose, caseStudies }: WhatShapesMeProps) {
                     <li key={project.id}>
                       <Link
                         to={workPath(project)}
-                        className="text-foreground hover:text-brand-ink transition-colors duration-300"
+                        className="text-foreground hover:text-brand-accent transition-colors duration-300"
                         style={{
                           fontFamily: '"EB Garamond", Georgia, serif',
                           fontSize: '20px',

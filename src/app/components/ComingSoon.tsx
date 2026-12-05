@@ -42,7 +42,7 @@ export function ComingSoon({ onClose }: ComingSoonProps) {
               fontWeight: 400,
               letterSpacing: '0.02em',
               lineHeight: '1.1',
-              color: '#e67ce4',
+              color: 'var(--brand-accent)',
             }}
           >
             Coming Soon

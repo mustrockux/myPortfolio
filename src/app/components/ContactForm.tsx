@@ -120,10 +120,7 @@ export function ContactForm({ isOpen, onClose }: ContactFormProps) {
                 </p>
                 <motion.button
                   onClick={handleClose}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="mt-4 px-8 py-3 portfolio-primary-action"
-                  style={{ fontFamily: 'var(--font-lato)', fontSize: '14px', fontWeight: 700, letterSpacing: '0.05em', borderRadius: '2px' }}
+                  className="mt-4 portfolio-primary-action"
                 >
                   CLOSE
                 </motion.button>
@@ -259,10 +256,7 @@ export function ContactForm({ isOpen, onClose }: ContactFormProps) {
                   <motion.button
                     type="submit"
                     disabled={status === "submitting"}
-                    whileHover={{ scale: status === "submitting" ? 1 : 1.02 }}
-                    whileTap={{ scale: status === "submitting" ? 1 : 0.98 }}
-                    className="px-8 py-3 portfolio-primary-action flex items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
-                    style={{ fontFamily: 'var(--font-lato)', fontSize: '14px', fontWeight: 700, letterSpacing: '0.05em', borderRadius: '2px' }}
+                    className="portfolio-primary-action disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     {status === "submitting" ? (
                       <>

@@ -33,6 +33,10 @@
   --brand-decoration: var(--magenta-vivid);
   --work-filter-hover: var(--magenta-50);
   --on-brand-accent: oklch(0.97 0.015 80);
+  --pill-outline: var(--brand-accent);
+  --pill-fill: var(--brand-accent);
+  --pill-label: var(--brand-accent-readable);
+  --on-pill-fill: oklch(0.14 0.005 286);
   --font-lato: 'Lato', sans-serif;
   --font-bodoni: 'Bodoni Moda', serif;
 }
@@ -97,16 +101,54 @@
   }
 }
 
-/* A ring distinguishes hover and focus without swapping to another magenta. */
+/* Restore the original outline-to-fill motion and Lato label across primary actions. */
 .portfolio-primary-action {
-  background-color: var(--brand-accent-readable);
-  color: var(--on-brand-accent);
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 2px solid var(--brand-accent-readable);
+  border-radius: 9999px;
+  padding: 16px 32px;
+  background-color: transparent;
+  color: var(--brand-accent-readable);
+  font-family: var(--font-lato);
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 200ms, color 200ms, transform 200ms;
 }
 
-.portfolio-primary-action:not(:disabled):hover,
+@media (hover: hover) {
+  .portfolio-primary-action:not(:disabled):hover {
+    background-color: var(--brand-accent-readable);
+    color: var(--on-brand-accent);
+    transform: scale(1.05);
+  }
+}
+
+.portfolio-primary-action:not(:disabled):active {
+  transform: scale(0.98);
+}
+
 .portfolio-primary-action:focus-visible {
   outline: 2px solid var(--brand-accent-readable);
-  outline-offset: 2px;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-primary-action {
+    transition: none;
+  }
+
+  .portfolio-primary-action:not(:disabled):is(:hover, :active) {
+    transform: none;
+  }
 }
 
 /* Shared pill face for Work filters, project tags, and Ideas tags. */
@@ -122,8 +164,8 @@
   font-weight: 700;
   line-height: 1.5;
   letter-spacing: 0.05em;
-  background-color: var(--brand-accent-readable);
-  color: var(--on-brand-accent);
+  background-color: var(--pill-fill);
+  color: var(--on-pill-fill);
 }
 
 /* The transparent padding is part of the button, not the visible pill. */
@@ -136,15 +178,15 @@
 
 .portfolio-pill--outline,
 .work-filter .portfolio-pill {
-  border-color: var(--brand-accent-readable);
+  border-color: var(--pill-outline);
   background-color: transparent;
-  color: var(--brand-accent-readable);
+  color: var(--pill-label);
 }
 
 .portfolio-pill--work-tag,
 .work-filter[aria-pressed="true"] .portfolio-pill {
-  background-color: var(--brand-accent-readable);
-  color: var(--on-brand-accent);
+  background-color: var(--pill-fill);
+  color: var(--on-pill-fill);
 }
 
 .work-filter[aria-pressed="false"]:hover .portfolio-pill {

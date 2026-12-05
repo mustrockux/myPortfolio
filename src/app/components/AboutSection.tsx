@@ -28,7 +28,7 @@ export function AboutSection() {
               I'm motivated by a simple belief that technology should expand human capability, not erode it. The most transformative tools in my life are not the most advanced, but the ones that are founded in real need that are reliable, honest, and empowering.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <Link to={PROCESS_PATH} className="portfolio-primary-action inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-sm font-bold" style={{ fontFamily: 'var(--font-lato)' }}>
+              <Link to={PROCESS_PATH} className="portfolio-primary-action">
                 {PROCESS_LABEL}
                 <ChevronRight size={16} aria-hidden="true" />
               </Link>

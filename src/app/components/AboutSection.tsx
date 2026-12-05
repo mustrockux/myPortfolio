@@ -30,7 +30,7 @@ export function AboutSection() {
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Link to={ABOUT_PATH} className="portfolio-primary-action">
                 Learn more
-                <ChevronRight size={16} aria-hidden="true" />
+                <ChevronRight size={16} aria-hidden="true" className="portfolio-action-chevron" />
               </Link>
             </div>
           </div>

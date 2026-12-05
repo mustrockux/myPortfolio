@@ -24,7 +24,7 @@ export function MyProcess() {
             </p>
             <Link to={PROCESS_PATH} className="portfolio-primary-action">
               Learn more
-              <ChevronRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
+              <ChevronRight size={16} aria-hidden="true" className="portfolio-action-chevron" />
             </Link>
           </div>
         </div>

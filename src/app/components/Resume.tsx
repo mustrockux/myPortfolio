@@ -1,5 +1,5 @@
 import { DetailSectionHeading, DetailSubheading, PortfolioDetailPage } from './PortfolioDetailPage';
-import { ArrowDownToLine } from 'lucide-react';
+import { ArrowDownToLine, ChevronRight } from 'lucide-react';
 import { LINKEDIN_URL, RESUME_PDF_URL, RESUME_SUMMARY } from '../../seo/config';
 
 const experience = [
@@ -94,7 +94,10 @@ export function Resume({ onClose }: { onClose: () => void }) {
             Download résumé (PDF)
             <ArrowDownToLine aria-hidden="true" size={16} className="shrink-0" />
           </a>
-          <a className="text-sm underline underline-offset-4" href={LINKEDIN_URL}>LinkedIn</a>
+          <a href={LINKEDIN_URL} className="portfolio-secondary-action">
+            LinkedIn
+            <ChevronRight size={16} aria-hidden="true" className="portfolio-action-chevron" />
+          </a>
         </>
       )}
     >

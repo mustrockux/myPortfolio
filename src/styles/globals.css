@@ -101,27 +101,42 @@
   }
 }
 
-/* Restore the original outline-to-fill motion and Lato label across primary actions. */
-.portfolio-primary-action {
+/* Work-style outline/fill and Learn More-style text motion. */
+.portfolio-primary-action,
+.portfolio-secondary-action {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  border: 2px solid var(--brand-accent-readable);
-  border-radius: 9999px;
-  padding: 16px 32px;
-  background-color: transparent;
   color: var(--brand-accent-readable);
   font-family: var(--font-lato);
   font-size: 14px;
-  font-weight: 900;
   letter-spacing: 0.1em;
   line-height: 1.5;
   text-align: center;
   text-transform: uppercase;
   text-decoration: none;
-  transition: background-color 200ms, color 200ms, transform 200ms;
+  transition: background-color 300ms, color 300ms, transform 300ms;
+}
+
+.portfolio-primary-action {
+  gap: 12px;
+  border: 2px solid var(--brand-accent-readable);
+  border-radius: 9999px;
+  padding: 10px 16px;
+  background-color: transparent;
+  font-weight: 900;
+}
+
+.portfolio-secondary-action {
+  gap: 8px;
+  padding: 10px 0;
+  font-weight: 700;
+}
+
+.portfolio-action-chevron {
+  flex-shrink: 0;
+  transition: transform 300ms;
 }
 
 @media (hover: hover) {
@@ -130,23 +145,39 @@
     color: var(--on-brand-accent);
     transform: scale(1.05);
   }
+
+  .portfolio-secondary-action:hover,
+  .portfolio-primary-action:not(:disabled):hover .portfolio-action-chevron,
+  .portfolio-secondary-action:hover .portfolio-action-chevron {
+    transform: translateX(4px);
+  }
 }
 
 .portfolio-primary-action:not(:disabled):active {
+  transform: scale(0.95);
+}
+
+.portfolio-secondary-action:active {
   transform: scale(0.98);
 }
 
-.portfolio-primary-action:focus-visible {
+.portfolio-primary-action:focus-visible,
+.portfolio-secondary-action:focus-visible {
   outline: 2px solid var(--brand-accent-readable);
   outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .portfolio-primary-action {
+  .portfolio-primary-action,
+  .portfolio-secondary-action,
+  .portfolio-action-chevron {
     transition: none;
   }
 
-  .portfolio-primary-action:not(:disabled):is(:hover, :active) {
+  .portfolio-primary-action:not(:disabled):is(:hover, :active),
+  .portfolio-secondary-action:is(:hover, :active),
+  .portfolio-primary-action:not(:disabled):hover .portfolio-action-chevron,
+  .portfolio-secondary-action:hover .portfolio-action-chevron {
     transform: none;
   }
 }
@@ -196,8 +227,11 @@
   color: var(--on-pill-fill);
 }
 
-.work-filter[aria-pressed="false"]:hover .portfolio-pill {
-  background-color: var(--work-filter-hover);
+@media (hover: hover) {
+  .work-filter[aria-pressed="false"]:hover .portfolio-pill {
+    background-color: var(--work-filter-hover);
+    border-color: var(--pill-label);
+  }
 }
 
 .work-filter:focus-visible {

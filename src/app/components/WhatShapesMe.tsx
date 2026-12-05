@@ -73,7 +73,7 @@ export function WhatShapesMe({ onClose, caseStudies }: WhatShapesMeProps) {
   const y7 = useTransform(scrollProgress7, [0, 1], [20, -20]);
 
   return (
-    <PortfolioDetailPage id="about" label={ABOUT_PAGE_LABEL} title="Design is the art of creating balance" displayTitle subtitle="How I redesigned my life" divider={false} onClose={onClose}>
+    <PortfolioDetailPage id="about" label={ABOUT_PAGE_LABEL} labelClassName="portfolio-section-heading" title="Design is the art of creating balance" displayTitle subtitle="How I redesigned my life" divider={false} onClose={onClose}>
       <div className="max-w-3xl">
         <section className="mb-12">
           <div className="mb-12 space-y-6">

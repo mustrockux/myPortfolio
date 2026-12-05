@@ -7,6 +7,7 @@ import { ChronosphereThumbnail } from "./ChronosphereThumbnail";
 import { DistributedTracingVisual } from "./DistributedTracingVisual";
 import { TraceControlPlaneVisual } from "./TraceControlPlaneVisual";
 import { WorkPreview } from "./WorkPreview";
+import { WorkTag } from "./WorkTag";
 import { DeveloperOnboardingVisual } from "./DeveloperOnboardingVisual";
 import { DifferentialDiagnosisVisual } from "./DifferentialDiagnosisVisual";
 import { AlertDecipheringVisual } from "./AlertDecipheringVisual";
@@ -103,12 +104,7 @@ function ProjectCard({ project, index, onProjectClick }: { project: Project; ind
             : "mb-4"
         }`}>
           {project.tags.map((tag, tagIndex) => (
-            <span
-              key={tagIndex}
-              className="portfolio-pill portfolio-pill--thumbnail"
-            >
-              {tag}
-            </span>
+            <WorkTag key={tagIndex} label={tag} />
           ))}
         </div>
 

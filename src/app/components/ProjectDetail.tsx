@@ -5,6 +5,7 @@ import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { DistributedTracingVisual } from "./DistributedTracingVisual";
 import { TraceControlPlaneVisual } from "./TraceControlPlaneVisual";
 import { WorkPreview } from "./WorkPreview";
+import { WorkTag } from "./WorkTag";
 import { DifferentialDiagnosisVisual } from "./DifferentialDiagnosisVisual";
 import { AlertDecipheringVisual } from "./AlertDecipheringVisual";
 import { DeveloperOnboardingVisual } from "./DeveloperOnboardingVisual";
@@ -101,15 +102,10 @@ export function ProjectDetail({ project, onClose, onNext }: ProjectDetailProps) 
           <div className="mb-8">
             <p className="text-muted-foreground mb-6 text-sm tracking-wider uppercase">{project.client ?? 'Project preview'}{project.year && ` · ${project.year}`}</p>
             
-            {/* Tags - Matching home page design */}
+            {/* Tags */}
             <div className="flex flex-wrap gap-1.5 mb-8">
               {project.tags.map((tag, tagIndex) => (
-                <span
-                  key={tagIndex}
-                  className="portfolio-pill"
-                >
-                  {tag}
-                </span>
+                <WorkTag key={tagIndex} label={tag} />
               ))}
             </div>
 

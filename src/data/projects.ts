@@ -36,6 +36,7 @@ const projectRecords: ProjectRecord[] = [
   {
     ...WORK_PREVIEWS.synthetics,
     client: 'Palo Alto Networks · XCOR',
+    year: '2026',
     tags: ['Data Visualization', 'Design Leadership', 'Product Strategy', 'Visual Design', 'X-Function Collaboration'],
     workPreview: 'synthetics',
     images: [],
@@ -43,13 +44,14 @@ const projectRecords: ProjectRecord[] = [
   {
     ...WORK_PREVIEWS.integrations,
     client: 'Palo Alto Networks · XCOR',
+    year: '2026',
     tags: ['Design Leadership', 'Product Strategy', 'Service Design', 'Visual Design', 'X-Function Collaboration'],
     workPreview: 'integrations',
     images: [],
   },
   {
     ...WORK_PREVIEWS.baton,
-    client: 'XCOR · Design proposal',
+    client: 'XCOR',
     year: '2026',
     tags: ['AI-Workflow', 'Data Visualization', 'Product Strategy', 'Visual Design'],
     workPreview: 'baton',
@@ -59,7 +61,7 @@ const projectRecords: ProjectRecord[] = [
     id: 1,
     title: 'Developer Onboarding',
     client: 'Chronosphere',
-    year: '2025',
+    year: '2025–2026',
     description:
       'Designed a comprehensive onboarding experience that guides new developers through the Chronosphere platform. Created interactive tutorials, contextual help, and progressive disclosure patterns that reduce time-to-value and increase product adoption across engineering teams.',
     tags: [
@@ -99,7 +101,7 @@ const projectRecords: ProjectRecord[] = [
     id: 4,
     title: 'Trace Control Plane',
     client: 'Chronosphere',
-    year: '2024',
+    year: '2024–2025',
     description:
       'Led the design of a sophisticated control plane for managing distributed tracing at scale. Created intuitive controls for sampling strategies, data retention policies, and trace routing that empower platform teams to optimize observability costs while maintaining critical visibility.',
     tags: [
@@ -116,7 +118,7 @@ const projectRecords: ProjectRecord[] = [
     id: 5,
     title: 'Differential Diagnosis (DDx)',
     client: 'Chronosphere',
-    year: '2024',
+    year: '2024–2025',
     description:
       'Led the design of an advanced differential diagnosis tool that empowers SREs to compare system states and pinpoint root causes. Established a cohesive design system for data-dense interfaces while maintaining clarity and usability.',
     tags: [
@@ -133,7 +135,7 @@ const projectRecords: ProjectRecord[] = [
     id: 6,
     title: 'Distributed Tracing',
     client: 'Chronosphere',
-    year: '2023',
+    year: '2023–2025',
     description:
       'Designed an intuitive distributed tracing interface that helps engineers quickly identify performance bottlenecks across microservices. Created a visual language that transforms complex trace data into actionable insights, reducing mean time to resolution by 60%.',
     tags: [

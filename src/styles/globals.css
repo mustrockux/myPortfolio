@@ -21,15 +21,16 @@
   --border: oklch(0.88 0.008 286);
   --input: oklch(0.88 0.008 286);
   --ring: oklch(0.14 0.005 286);
-  /* Palette primitives; interface elements use the semantic accent below. */
-  --magenta-700: #a62fa0;
-  --magenta-500: #be44ba;
-  --magenta-300: #e67ce4;
-  --magenta-200: #f454ee;
-  --magenta-50: #f6e0f4;
+  /* The ramp shares the vivid swatch's OKLCH hue. Vivid stays exact and sits outside the numbered scale. */
+  --magenta-vivid: #f454ee;
+  --magenta-hue: 329.4;
+  --magenta-50: oklch(94.5% 0.037 var(--magenta-hue));
+  --magenta-300: oklch(79% 0.165 var(--magenta-hue));
+  --magenta-500: oklch(61.5% 0.238 var(--magenta-hue));
+  --magenta-700: oklch(51.5% 0.201 var(--magenta-hue));
   --brand-accent: var(--magenta-500);
   --brand-accent-readable: var(--magenta-700);
-  --brand-decoration: var(--magenta-200);
+  --brand-decoration: var(--magenta-vivid);
   --work-filter-hover: var(--magenta-50);
   --on-brand-accent: oklch(0.97 0.015 80);
   --font-lato: 'Lato', sans-serif;

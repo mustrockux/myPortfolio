@@ -28,6 +28,9 @@
   --magenta-200: #f454ee;
   --magenta-50: #f6e0f4;
   --brand-accent: var(--magenta-700);
+  --brand-display: var(--magenta-500);
+  --brand-decoration: var(--magenta-200);
+  --work-filter-hover: var(--magenta-50);
   --on-brand-accent: oklch(0.97 0.015 80);
   --font-lato: 'Lato', sans-serif;
   --font-bodoni: 'Bodoni Moda', serif;
@@ -74,6 +77,8 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-brand-accent: var(--brand-accent);
+  --color-brand-display: var(--brand-display);
+  --color-brand-decoration: var(--brand-decoration);
   --color-on-brand-accent: var(--on-brand-accent);
 }
 
@@ -139,7 +144,7 @@
 }
 
 .work-filter[aria-pressed="false"]:hover .portfolio-pill {
-  background-color: var(--secondary);
+  background-color: var(--work-filter-hover);
 }
 
 .work-filter:focus-visible {

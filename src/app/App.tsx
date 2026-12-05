@@ -595,7 +595,7 @@ export default function App() {
                       {HOME_FOCUS_AREAS.map((area, index) => (
                         <Fragment key={area}>
                           {index > 0 && (
-                            <span aria-hidden="true" style={{ color: "var(--brand-accent)" }}>
+                            <span aria-hidden="true" className="text-brand-decoration">
                               •
                             </span>
                           )}
@@ -664,7 +664,7 @@ export default function App() {
                     {HOME_H1}
                   </h1>
                   <p
-                    className="relative z-10 mt-6"
+                    className="relative z-10 mt-6 text-brand-display"
                     style={{
                       fontFamily: 'var(--font-bodoni)',
                       fontSize: 'clamp(32px, 8vw, 65px)',
@@ -675,10 +675,11 @@ export default function App() {
                       lineHeight: '1.2',
                       textDecoration: 'none',
                       textTransform: 'none',
-                      color: 'var(--brand-accent)',
                     }}
                   >
-                    Design. Balance. Create.
+                    Design<span className="text-brand-decoration">.</span>{' '}
+                    Balance<span className="text-brand-decoration">.</span>{' '}
+                    Create<span className="text-brand-decoration">.</span>
                   </p>
                 </motion.div>
 

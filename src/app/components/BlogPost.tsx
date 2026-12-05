@@ -3,6 +3,7 @@ import { ArrowLeft, X } from 'lucide-react';
 import { marked } from 'marked';
 import { IDEAS_LABEL } from '../../seo/config';
 import type { BlogPostMeta } from '../../data/blogPosts';
+import { IdeasTag } from './IdeasTag';
 
 // Import all blog markdown files — add a new line here for each post
 const markdownFiles = import.meta.glob('/src/content/blog/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
@@ -75,12 +76,7 @@ export function BlogPost({ post, onClose, onBack }: BlogPostProps) {
         >
           <div className="flex flex-wrap gap-2 mb-6">
             {post.tags.map((tag) => (
-              <span
-                key={tag}
-                className="portfolio-pill"
-              >
-                {tag}
-              </span>
+              <IdeasTag key={tag} label={tag} />
             ))}
           </div>
 

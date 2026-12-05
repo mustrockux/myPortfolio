@@ -111,6 +111,7 @@
   cursor: pointer;
 }
 
+.portfolio-pill--outline,
 .work-filter .portfolio-pill {
   border-color: var(--brand-ink);
   background-color: transparent;

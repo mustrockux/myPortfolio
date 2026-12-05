@@ -3,6 +3,7 @@ import { ArrowRight, X } from 'lucide-react';
 
 import { IDEAS_LABEL } from '../../seo/config';
 import type { BlogPostMeta } from '../../data/blogPosts';
+import { IdeasTag } from './IdeasTag';
 
 interface BlogListProps {
   posts: BlogPostMeta[];
@@ -78,12 +79,7 @@ export function BlogList({ posts, onPostClick, onClose }: BlogListProps) {
               {/* Tags */}
               <div className="flex flex-wrap gap-1.5">
                 {post.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="portfolio-pill"
-                  >
-                    {tag}
-                  </span>
+                  <IdeasTag key={tag} label={tag} />
                 ))}
               </div>
 

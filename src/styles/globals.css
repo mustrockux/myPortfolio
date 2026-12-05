@@ -186,6 +186,13 @@
 .portfolio-pill--work-tag,
 .work-filter[aria-pressed="true"] .portfolio-pill {
   background-color: var(--pill-fill);
+}
+
+.portfolio-pill--work-tag {
+  color: var(--on-brand-accent);
+}
+
+.work-filter[aria-pressed="true"] .portfolio-pill {
   color: var(--on-pill-fill);
 }
 

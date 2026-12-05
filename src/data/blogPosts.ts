@@ -12,7 +12,7 @@ export const blogPosts: BlogPostMeta[] = [
     id: 'designers-should-look-at-ai-evals',
     title: 'I Built My Own AI Evals Course to Learn How Evals Work',
     subtitle: 'Why AI evaluation is an exciting place for designers to bring their expertise.',
-    date: 'December 2026',
+    date: 'October 2026',
     readTime: '5 min read',
     tags: ['AI Evals', 'Product Design', 'AI'],
   },

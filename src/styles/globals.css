@@ -265,12 +265,13 @@
   font-family: var(--font-lato);
   font-size: var(--font-size-section-heading);
   font-weight: 400;
+  line-height: 1.5;
   color: var(--section-heading-ink);
   letter-spacing: var(--tracking-section-heading);
   text-transform: uppercase;
 }
 
-/* Typography shared by detail subheads and the identity above the home hero. */
+/* Type for detail subheads. */
 .portfolio-detail-subheading {
   font-family: var(--font-lato);
   font-size: 16px;
@@ -279,7 +280,7 @@
   color: var(--subheading-ink);
 }
 
-/* Work cards and case-study page titles share a visual role, not a heading level. */
+/* Project card H3 titles keep their own visual role. */
 .portfolio-work-title {
   font-family: var(--font-body);
   font-size: 38px;

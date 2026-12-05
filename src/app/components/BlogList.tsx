@@ -40,16 +40,7 @@ export function BlogList({ posts, onPostClick, onClose }: BlogListProps) {
           transition={{ duration: 0.8, delay: 0.3 }}
           className="mb-16 pb-8 border-b border-border"
         >
-          <h1
-            className="mb-4"
-            style={{
-              fontFamily: '"EB Garamond", Georgia, serif',
-              fontSize: '48px',
-              fontWeight: 400,
-              letterSpacing: '0.05em',
-              color: 'var(--brand-accent)'
-            }}
-          >
+          <h1 className="portfolio-section-heading mb-4">
             {IDEAS_LABEL}
           </h1>
           <p
@@ -79,15 +70,7 @@ export function BlogList({ posts, onPostClick, onClose }: BlogListProps) {
               </div>
 
               {/* Title */}
-              <h2
-                className="text-brand-accent"
-                style={{
-                  fontFamily: '"EB Garamond", Georgia, serif',
-                  fontSize: '24px',
-                  fontWeight: 400,
-                  lineHeight: '1.4'
-                }}
-              >
+              <h2 className="portfolio-section-heading">
                 {post.title}
               </h2>
 

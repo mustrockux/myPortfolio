@@ -3,13 +3,11 @@ import { PortfolioPrimaryLink } from './PortfolioActions';
 import workshopPhoto from 'figma:asset/4e6eb94357a801293b443119ffad6e63bfa909a3.png';
 import { ABOUT_LABEL, ABOUT_PATH } from '../../seo/config';
 
-const serif = { fontFamily: '"EB Garamond", Georgia, serif' };
-
 export function AboutSection() {
   return (
     <section id="about" aria-labelledby="home-about-title" className="px-4 py-12 sm:px-8 md:px-16 md:py-16">
       <div className="mx-auto max-w-[1800px]">
-        <p className="mb-8 text-lg font-bold uppercase tracking-[0.1em]" style={{ fontFamily: 'var(--font-lato)' }}>
+        <p className="portfolio-section-heading mb-8">
           {ABOUT_LABEL}
         </p>
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-20">
@@ -21,7 +19,7 @@ export function AboutSection() {
             className="aspect-[4/5] w-full max-w-md rounded-sm object-cover object-center lg:col-span-4"
           />
           <div className="lg:col-span-8">
-            <h2 id="home-about-title" className="max-w-2xl text-4xl leading-tight text-brand-accent md:text-5xl" style={serif}>
+            <h2 id="home-about-title" className="portfolio-section-heading max-w-2xl">
               Design is the art of creating balance
             </h2>
             <p className="portfolio-body-copy mt-6 max-w-2xl text-foreground">

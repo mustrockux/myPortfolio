@@ -80,16 +80,7 @@ export function BlogPost({ post, onClose, onBack }: BlogPostProps) {
             ))}
           </div>
 
-          <h1
-            className="mb-4"
-            style={{
-              fontFamily: '"EB Garamond", Georgia, serif',
-              fontSize: 'clamp(32px, 5vw, 52px)',
-              fontWeight: 400,
-              lineHeight: '1.25',
-              color: 'var(--brand-accent)'
-            }}
-          >
+          <h1 className="portfolio-section-heading mb-4">
             {post.title}
           </h1>
 

@@ -2,8 +2,6 @@ import type { ReactNode } from 'react';
 import { motion } from 'motion/react';
 import { X } from 'lucide-react';
 
-const serif = { fontFamily: '"EB Garamond", Georgia, serif' };
-
 interface PortfolioDetailPageProps {
   id: string;
   label: string;
@@ -38,7 +36,7 @@ export function PortfolioDetailPage({ id, label, title, subtitle, intro, actions
             <X size={19} aria-hidden="true" />
           </button>
         </div>
-        <h1 id={titleId} className="mt-2 text-4xl leading-tight text-brand-accent sm:text-6xl" style={serif}>{title}</h1>
+        <h1 id={titleId} className="portfolio-section-heading mt-2">{title}</h1>
         {subtitle && <p className="portfolio-h4 mt-4">{subtitle}</p>}
         {intro && <p className="portfolio-body-copy mt-4 max-w-3xl">{intro}</p>}
         {actions && <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">{actions}</div>}

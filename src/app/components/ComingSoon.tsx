@@ -34,17 +34,7 @@ export function ComingSoon({ onClose }: ComingSoonProps) {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="text-center max-w-3xl"
         >
-          <motion.h1
-            className="mb-8"
-            style={{
-              fontFamily: 'var(--font-bodoni)',
-              fontSize: 'clamp(48px, 10vw, 120px)',
-              fontWeight: 400,
-              letterSpacing: '0.02em',
-              lineHeight: '1.1',
-              color: 'var(--brand-accent)',
-            }}
-          >
+          <motion.h1 className="portfolio-section-heading mb-8">
             Coming Soon
           </motion.h1>
           

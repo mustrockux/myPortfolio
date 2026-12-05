@@ -560,7 +560,7 @@ export default function App() {
                   style={{ marginTop: '-40px' }}
                 >
                   <h1
-                    className="portfolio-detail-subheading relative z-10"
+                    className="portfolio-section-heading relative z-10"
                   >
                     {HOME_H1}
                   </h1>

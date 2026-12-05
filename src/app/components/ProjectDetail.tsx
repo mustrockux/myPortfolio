@@ -78,7 +78,7 @@ export function ProjectDetail({ project, onClose, onNext }: ProjectDetailProps) 
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="portfolio-work-title mb-3"
+            className="portfolio-section-heading mb-3"
           >
             {project.title}
           </motion.h1>

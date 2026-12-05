@@ -6,11 +6,11 @@ export function MyProcess() {
   return (
     <section id="process" aria-labelledby="home-process-title" className="px-4 py-12 sm:px-8 md:px-16 md:py-16">
       <div className="mx-auto max-w-[1800px]">
-        <p className="mb-8 text-lg font-bold uppercase tracking-[0.1em]" style={{ fontFamily: 'var(--font-lato)' }}>
+        <p className="portfolio-section-heading mb-8">
           Process
         </p>
         <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-20">
-          <h2 id="home-process-title" className="text-4xl leading-tight text-brand-accent md:text-5xl lg:col-span-4" style={{ fontFamily: 'var(--font-body)' }}>
+          <h2 id="home-process-title" className="portfolio-section-heading lg:col-span-4">
             Design with clarity and purpose
           </h2>
           <div className="max-w-2xl space-y-6 lg:col-span-8">

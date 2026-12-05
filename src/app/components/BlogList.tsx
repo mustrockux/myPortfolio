@@ -40,7 +40,7 @@ export function BlogList({ posts, onPostClick, onClose }: BlogListProps) {
           transition={{ duration: 0.8, delay: 0.3 }}
           className="mb-16 pb-8 border-b border-border"
         >
-          <h1 className="portfolio-display-heading mb-4 sm:text-6xl">
+          <h1 className="portfolio-section-heading mb-4">
             {IDEAS_LABEL}
           </h1>
           <p className="portfolio-display-heading max-w-3xl md:text-5xl">

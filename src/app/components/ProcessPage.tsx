@@ -121,6 +121,7 @@ export function ProcessPage({ onClose }: ProcessPageProps) {
       id="process"
       label={PROCESS_LABEL}
       title="Design with Clarity and Purpose"
+      displayTitle
       divider={false}
       onClose={onClose}
     >

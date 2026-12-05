@@ -43,9 +43,7 @@ export function BlogList({ posts, onPostClick, onClose }: BlogListProps) {
           <h1 className="portfolio-section-heading mb-4">
             {IDEAS_LABEL}
           </h1>
-          <p
-            className="portfolio-body-copy text-muted-foreground"
-          >
+          <p className="portfolio-display-heading max-w-3xl md:text-5xl">
             Thinking out loud about design, systems, and the space between the two.
           </p>
         </motion.div>

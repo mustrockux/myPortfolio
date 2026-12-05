@@ -6,6 +6,7 @@ interface PortfolioDetailPageProps {
   id: string;
   label: string;
   title: string;
+  displayTitle?: boolean;
   subtitle?: string;
   intro?: ReactNode;
   actions?: ReactNode;
@@ -14,7 +15,7 @@ interface PortfolioDetailPageProps {
   children: ReactNode;
 }
 
-export function PortfolioDetailPage({ id, label, title, subtitle, intro, actions, divider = true, onClose, children }: PortfolioDetailPageProps) {
+export function PortfolioDetailPage({ id, label, title, displayTitle = false, subtitle, intro, actions, divider = true, onClose, children }: PortfolioDetailPageProps) {
   const titleId = `${id}-title`;
   return (
     <motion.article
@@ -36,7 +37,7 @@ export function PortfolioDetailPage({ id, label, title, subtitle, intro, actions
             <X size={19} aria-hidden="true" />
           </button>
         </div>
-        <h1 id={titleId} className="portfolio-section-heading mt-2">{title}</h1>
+        <h1 id={titleId} className={displayTitle ? "portfolio-display-heading mt-2 sm:text-6xl" : "portfolio-section-heading mt-2"}>{title}</h1>
         {subtitle && <p className="portfolio-h4 mt-4">{subtitle}</p>}
         {intro && <p className="portfolio-body-copy mt-4 max-w-3xl">{intro}</p>}
         {actions && <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">{actions}</div>}

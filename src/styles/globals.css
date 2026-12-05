@@ -271,6 +271,15 @@
   text-transform: uppercase;
 }
 
+/* Display headlines are visually distinct from the small section labels. */
+@utility portfolio-display-heading {
+  font-family: var(--font-body);
+  font-size: 2.25rem;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--brand-accent);
+}
+
 /* Type for detail subheads. */
 .portfolio-detail-subheading {
   font-family: var(--font-lato);

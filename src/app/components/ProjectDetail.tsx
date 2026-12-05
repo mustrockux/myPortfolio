@@ -78,20 +78,14 @@ export function ProjectDetail({ project, onClose, onNext }: ProjectDetailProps) 
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="text-brand-accent mb-3"
-            style={{ 
-              fontFamily: '"EB Garamond", Georgia, serif',
-              fontSize: '48px',
-              lineHeight: '1.4',
-              fontWeight: 400
-            }}
+            className="portfolio-work-title mb-3"
           >
             {project.title}
           </motion.h1>
 
           {/* Project Meta */}
           <div className="mb-8">
-            <p className="text-muted-foreground mb-6 text-sm tracking-wider uppercase">{project.client ?? 'Project preview'}{project.year && ` · ${project.year}`}</p>
+            <p className="portfolio-h4 mb-6">{project.client ?? 'Project preview'}{project.year && ` · ${project.year}`}</p>
             
             {/* Tags */}
             <div className="flex flex-wrap gap-1.5 mb-8">

@@ -77,8 +77,7 @@ export function BlogPost({ post, onClose, onBack }: BlogPostProps) {
             {post.tags.map((tag) => (
               <span
                 key={tag}
-                className="px-2 py-0.5 rounded-full border text-[10px] font-bold tracking-wider uppercase"
-                style={{ borderColor: '#e67ce4', color: '#e67ce4', fontFamily: 'var(--font-lato)' }}
+                className="portfolio-pill"
               >
                 {tag}
               </span>
@@ -142,14 +141,14 @@ export function BlogPost({ post, onClose, onBack }: BlogPostProps) {
             <ol className="space-y-3">
               {refLinks.map((ref, i) => (
                 <li key={i} className="flex gap-3">
-                  <span className="text-[#e67ce4] shrink-0" style={{ fontFamily: 'var(--font-lato)', fontSize: '13px', fontWeight: 700 }}>
+                  <span className="text-brand-ink shrink-0" style={{ fontFamily: 'var(--font-lato)', fontSize: '13px', fontWeight: 700 }}>
                     {i + 1}.
                   </span>
                   <a
                     href={ref.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-muted-foreground hover:text-foreground transition-colors duration-200 underline underline-offset-4"
+                    className="text-brand-ink hover:text-foreground transition-colors duration-200 underline underline-offset-4"
                     style={{ fontFamily: '"EB Garamond", Georgia, serif', fontSize: '16px' }}
                   >
                     {ref.label}

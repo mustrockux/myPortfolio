@@ -28,7 +28,7 @@ export function ProjectDetail({ project, onClose, onNext }: ProjectDetailProps) 
       {/* Close Button */}
       <motion.button
         onClick={onClose}
-        className="fixed top-8 right-8 md:right-16 w-12 h-12 rounded-full border-2 border-foreground flex items-center justify-center z-50 hover:border-[#e67ce4] hover:text-[#e67ce4] transition-all duration-300"
+        className="fixed top-8 right-8 md:right-16 w-12 h-12 rounded-full border-2 border-foreground flex items-center justify-center z-50 hover:border-brand-ink hover:text-brand-ink transition-all duration-300"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
         aria-label="Close"
@@ -106,16 +106,7 @@ export function ProjectDetail({ project, onClose, onNext }: ProjectDetailProps) 
               {project.tags.map((tag, tagIndex) => (
                 <span
                   key={tagIndex}
-                  className="px-2 py-0.5 rounded-full border"
-                  style={{
-                    borderColor: '#e67ce4',
-                    backgroundColor: '#e67ce4',
-                    color: '#FFFFFF',
-                    fontFamily: 'var(--font-lato)',
-                    fontWeight: 700,
-                    fontSize: '10px',
-                    letterSpacing: '0.05em',
-                  }}
+                  className="portfolio-pill"
                 >
                   {tag}
                 </span>

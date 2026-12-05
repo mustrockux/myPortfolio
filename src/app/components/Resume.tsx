@@ -109,10 +109,10 @@ export function Resume({ onClose }: { onClose: () => void }) {
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
           <a
             href={RESUME_PDF_URL}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-current px-4 text-sm font-bold hover:bg-foreground hover:text-background focus-visible:outline-2 focus-visible:outline-offset-4"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-brand-magenta px-5 text-sm font-bold text-on-brand-magenta transition-colors duration-200 hover:bg-[#d66bd3] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-ink"
           >
-            <ArrowDownToLine aria-hidden="true" size={16} />
             Download résumé (PDF)
+            <ArrowDownToLine aria-hidden="true" size={16} className="shrink-0" />
           </a>
           <a className="text-sm underline underline-offset-4" href={LINKEDIN_URL}>LinkedIn</a>
         </div>

@@ -54,11 +54,11 @@ export function MusicPlayer() {
     <AnimatePresence>
       {isVisible && (
         <motion.div
-          initial={{ x: -100, opacity: 0 }}
+          initial={{ x: 100, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
-          exit={{ x: -100, opacity: 0 }}
+          exit={{ x: 100, opacity: 0 }}
           transition={{ duration: 0.5, delay: 0.5 }}
-          className="fixed bottom-8 left-8 z-50 w-[360px]"
+          className="fixed right-4 bottom-4 left-4 z-50 ml-auto max-w-[360px] sm:right-8 sm:bottom-8"
         >
           <div
             className="bg-background/95 backdrop-blur-xl border border-foreground/10 rounded-lg shadow-2xl overflow-hidden"

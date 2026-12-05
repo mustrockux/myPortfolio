@@ -212,7 +212,7 @@ export default function App() {
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
       const link = (event.target as Element | null)?.closest?.('a');
-      if (!link) return;
+      if (!link || link.hasAttribute('data-portfolio-back')) return;
       const href = link.getAttribute('href');
       if (!href || link.getAttribute('target') === '_blank') return;
       if (/^(https?:|mailto:|tel:)/i.test(href)) return;
@@ -688,8 +688,8 @@ export default function App() {
 
         {/* Standalone pages share the document layout and persistent site header. */}
         {showResume && <Resume />}
-        {showProcessPage && <ProcessPage onClose={closeToOrigin} />}
-        {showWhatShapesMe && <WhatShapesMe onClose={closeToOrigin} caseStudies={featuredCaseStudies} />}
+        {showProcessPage && <ProcessPage />}
+        {showWhatShapesMe && <WhatShapesMe caseStudies={featuredCaseStudies} />}
 
         {/* Projects Section */}
         {!showDetailPage && (

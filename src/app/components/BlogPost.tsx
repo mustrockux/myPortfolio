@@ -1,9 +1,10 @@
 import { motion } from 'motion/react';
 import { ArrowLeft } from 'lucide-react';
 import { marked } from 'marked';
-import { IDEAS_LABEL } from '../../seo/config';
+import { IDEAS_LABEL, IDEAS_PATH } from '../../seo/config';
 import type { BlogPostMeta } from '../../data/blogPosts';
 import { IdeasTag } from './IdeasTag';
+import { PortfolioBackLink } from './PortfolioBackLink';
 
 // Import all blog markdown files — add a new line here for each post
 const markdownFiles = import.meta.glob('/src/content/blog/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
@@ -41,18 +42,7 @@ export function BlogPost({ post, onBack }: BlogPostProps) {
       className="portfolio-page-start min-h-screen pb-24 px-8 md:px-16"
     >
       <div className="max-w-[780px] mx-auto">
-        {/* Back to Ideas */}
-        <motion.button
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          onClick={onBack}
-          className="group flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-300 mb-16"
-          style={{ fontFamily: 'var(--font-lato)', fontSize: '13px', fontWeight: 700, letterSpacing: '0.05em' }}
-        >
-          <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform duration-300" />
-          BACK TO {IDEAS_LABEL.toUpperCase()}
-        </motion.button>
+        <PortfolioBackLink to={IDEAS_PATH} label={`Back to ${IDEAS_LABEL}`} />
 
         {/* Header */}
         <motion.div

@@ -49,12 +49,6 @@ export function BlogPost({ post }: BlogPostProps) {
           transition={{ duration: 0.8, delay: 0.3 }}
           className="mb-12"
         >
-          <div className="flex flex-wrap gap-2 mb-6">
-            {post.tags.map((tag) => (
-              <IdeasTag key={tag} label={tag} />
-            ))}
-          </div>
-
           <h1 className="portfolio-display-heading mb-4 sm:text-6xl">
             {post.title}
           </h1>
@@ -64,6 +58,12 @@ export function BlogPost({ post }: BlogPostProps) {
           >
             {post.subtitle}
           </p>
+
+          <div className="flex flex-wrap gap-2 mb-6">
+            {post.tags.map((tag) => (
+              <IdeasTag key={tag} label={tag} />
+            ))}
+          </div>
 
           <div className="flex items-center gap-4 pb-8 border-b border-border">
             <span className="text-muted-foreground text-xs tracking-wider uppercase" style={{ fontFamily: 'var(--font-lato)', fontWeight: 700 }}>

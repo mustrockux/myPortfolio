@@ -47,13 +47,6 @@ export function BlogList({ posts, onPostClick }: BlogListProps) {
               className="text-left group border border-border p-8 hover:border-brand-accent-readable transition-all duration-300 flex flex-col gap-4"
               style={{ borderRadius: '2px' }}
             >
-              {/* Tags */}
-              <div className="flex flex-wrap gap-1.5">
-                {post.tags.map((tag) => (
-                  <IdeasTag key={tag} label={tag} />
-                ))}
-              </div>
-
               {/* Title */}
               <h2 className="portfolio-section-heading">
                 {post.title}
@@ -61,13 +54,20 @@ export function BlogList({ posts, onPostClick }: BlogListProps) {
 
               {/* Subtitle */}
               <p
-                className="portfolio-body-copy text-muted-foreground flex-1"
+                className="portfolio-body-copy text-muted-foreground"
               >
                 {post.subtitle}
               </p>
 
+              {/* Tags */}
+              <div className="flex flex-wrap gap-1.5">
+                {post.tags.map((tag) => (
+                  <IdeasTag key={tag} label={tag} />
+                ))}
+              </div>
+
               {/* Meta + Arrow */}
-              <div className="flex items-center justify-between pt-2 border-t border-border/40">
+              <div className="mt-auto flex items-center justify-between pt-2 border-t border-border/40">
                 <span
                   className="text-muted-foreground text-xs tracking-wider uppercase"
                   style={{ fontFamily: 'var(--font-lato)', fontWeight: 700 }}

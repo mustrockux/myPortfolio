@@ -331,11 +331,9 @@ export default function App() {
               <span className="text-xs font-black tracking-[0.1em]">
                 ROXANNE MUSTAFA
               </span>
-              {showHomeHero && (
-                <span className="hidden whitespace-nowrap text-[11px] font-bold uppercase leading-4 tracking-[0.1em] text-muted-foreground xl:inline" data-header-tagline="wide">
-                  Product Designer &amp; Creative Leader
-                </span>
-              )}
+              <span className="hidden whitespace-nowrap text-[11px] font-bold uppercase leading-4 tracking-[0.1em] text-muted-foreground xl:inline" data-header-tagline="wide">
+                Product Designer &amp; Creative Leader
+              </span>
             </span>
             <AnimatePresence initial={false}>
               {showHomeHero && !menuDocked && (

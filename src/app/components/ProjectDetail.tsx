@@ -16,6 +16,22 @@ interface ProjectDetailProps {
   nextHref: string;
 }
 
+function ProjectNavigation({ nextHref, position }: { nextHref: string; position: 'top' | 'bottom' }) {
+  const isTop = position === 'top';
+  return (
+    <motion.nav
+      aria-label={isTop ? 'Project navigation' : 'Project navigation footer'}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.8, delay: isTop ? 0.3 : 0.8 }}
+      className={`flex flex-wrap items-center justify-between gap-x-2 gap-y-3 sm:gap-x-4 ${isTop ? 'mb-16' : 'mt-32'}`}
+    >
+      <PortfolioBackLink to="/#work" label="Back to Work" />
+      <PortfolioNextLink to={nextHref} label="Next Project" className="ml-auto" />
+    </motion.nav>
+  );
+}
+
 export function ProjectDetail({ project, nextHref }: ProjectDetailProps) {
   return (
     <motion.div
@@ -26,27 +42,15 @@ export function ProjectDetail({ project, nextHref }: ProjectDetailProps) {
       className="fixed inset-0 bg-background z-[100] overflow-y-auto"
     >
       {/* Content */}
-      <div className="portfolio-page-start max-w-[1800px] mx-auto px-8 pb-24 md:px-16 md:pb-32">
+      <div className="portfolio-page-start max-w-[1800px] mx-auto px-6 pb-24 sm:px-8 md:px-16 md:pb-32">
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
-          {/* Top Navigation - Duplicate */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="mb-16 pb-8 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-6"
-          >
-            <PortfolioBackLink to="/#work" label="Back to Work" />
-            <PortfolioNextLink to={nextHref} label="Next Project" className="self-end sm:ml-auto sm:self-auto" />
-          </motion.div>
+          <ProjectNavigation nextHref={nextHref} position="top" />
 
-          {/* WORK H2 Header */}
-          <h2 className="portfolio-section-heading mb-6">
-            WORK
-          </h2>
+          <p className="portfolio-section-heading">Work</p>
 
           {/* Project Title */}
           <motion.h1
@@ -54,7 +58,7 @@ export function ProjectDetail({ project, nextHref }: ProjectDetailProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="portfolio-display-heading mb-3"
+            className="portfolio-display-heading mt-2 mb-3"
           >
             {project.title}
           </motion.h1>
@@ -184,16 +188,7 @@ export function ProjectDetail({ project, nextHref }: ProjectDetailProps) {
             </p>
           </motion.div>
 
-          {/* Bottom Navigation */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
-            className="mt-32 pt-8 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-6"
-          >
-            <PortfolioBackLink to="/#work" label="Back to Work" />
-            <PortfolioNextLink to={nextHref} label="Next Project" className="self-end sm:ml-auto sm:self-auto" />
-          </motion.div>
+          <ProjectNavigation nextHref={nextHref} position="bottom" />
         </motion.div>
       </div>
     </motion.div>

@@ -414,11 +414,6 @@
   margin: 2.5rem 0;
 }
 
-/* Hide the References h2 that marked renders — we render it ourselves */
-.blog-content h2:last-of-type {
-  display: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

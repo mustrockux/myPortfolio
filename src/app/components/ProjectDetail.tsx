@@ -54,7 +54,7 @@ export function ProjectDetail({ project, nextHref }: ProjectDetailProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="portfolio-display-heading mb-3 sm:text-6xl"
+            className="portfolio-display-heading portfolio-display-heading--ink mb-3"
           >
             {project.title}
           </motion.h1>

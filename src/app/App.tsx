@@ -15,7 +15,7 @@ import { ContactForm } from './components/ContactForm';
 import { BlogList } from './components/BlogList';
 import { blogPosts } from '../data/blogPosts';
 import { BlogPost } from './components/BlogPost';
-import { featuredCaseStudies, projects, type Project } from '../data/projects';
+import { projects, type Project } from '../data/projects';
 import { Seo } from '../seo/Seo';
 import {
   ABOUT_LABEL,
@@ -30,6 +30,7 @@ import {
   workPath,
 } from '../seo/config';
 import ideasIcon from '../assets/ideas-hero-icon.svg';
+import faviconMark from '../imports/image.png';
 import balanceIcon from 'figma:asset/92bce02428686bcce9c41d88339ae8a5646ebba0.png';
 import penIcon from "figma:asset/6cd455197da7d4377698c1048f1f62600c81c809.png";
 import processIcon from "figma:asset/69f971fcb27c459905b38880b1dd3f5e80470fc3.png";
@@ -103,6 +104,8 @@ export default function App() {
     if (id === 'resume' && showResume) return 'page';
     if (id === 'ideas' && showIdeas) return 'page';
     if (id === 'ideas' && selectedPost) return 'location';
+    if (id === 'about' && showWhatShapesMe) return 'location';
+    if (id === 'process' && showProcessPage) return 'location';
     if (showHomeHero && id === activeLandingSection) return 'location';
     return undefined;
   };
@@ -319,12 +322,19 @@ export default function App() {
           <motion.a
             href="/"
             whileHover={{ color: 'var(--brand-accent-readable)' }}
-            className="relative cursor-pointer transition-colors duration-100 flex items-center"
+            className="group/header-brand relative flex cursor-pointer items-center gap-2 transition-colors duration-100"
             onClick={(e) => {
               e.preventDefault();
               goHomeTop();
             }}
           >
+            <img
+              src={faviconMark}
+              alt=""
+              width={24}
+              height={28}
+              className="h-7 w-6 shrink-0 object-contain grayscale transition-[filter] duration-200 group-hover/header-brand:grayscale-0 group-focus-visible/header-brand:grayscale-0 motion-reduce:transition-none"
+            />
             <span
               className="tracking-[0.1em]"
               style={{ fontWeight: 900, fontSize: '12px' }}
@@ -625,7 +635,7 @@ export default function App() {
         {/* Standalone pages share the document layout and persistent site header. */}
         {showResume && <Resume />}
         {showProcessPage && <ProcessPage />}
-        {showWhatShapesMe && <WhatShapesMe caseStudies={featuredCaseStudies} />}
+        {showWhatShapesMe && <WhatShapesMe />}
 
         {/* Projects Section */}
         {!showDetailPage && (

@@ -80,7 +80,7 @@ function ProjectCard({ project, index, onProjectClick }: { project: Project; ind
       >
       {/* Project Info - Minimal */}
       <div className="mb-1">
-        <h3 className="portfolio-work-title">
+        <h3 className="portfolio-display-heading portfolio-display-heading--ink">
           {project.title}
         </h3>
         

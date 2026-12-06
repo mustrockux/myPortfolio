@@ -57,10 +57,10 @@ export const ABOUT_TITLE = `${ABOUT_PAGE_LABEL} | Roxanne Mustafa`
 export const ABOUT_DESCRIPTION = IDENTITY_DESCRIPTION
 
 export const ABOUT_BIO = [
-  'Across her career, Roxanne has designed products and platforms for engineers, data teams, and technical organizations. Her work spans developer experience, machine learning and experimentation, application modernization, cloud infrastructure, and observability.',
-  'She has worked across design leadership and senior individual contributor roles at organizations including Pivotal, VMware, Spotify, and Chronosphere. Her approach combines product strategy, systems thinking, user research, interaction design, and close collaboration with engineering and product teams.',
-  'Most recently, she was a Senior Staff Product Designer at Palo Alto Networks, following its acquisition of Chronosphere. Her work explored how AI can help engineers investigate problems, make decisions, and operate complex infrastructure.',
-  'She is particularly interested in design problems where powerful technical systems need to become understandable, trustworthy, and actionable.',
+  "I've spent my career designing products and platforms for engineers, data teams, and technical organizations. My work spans developer experience, machine learning and experimentation, application modernization, cloud infrastructure, and observability.",
+  "I've held design leadership and senior individual contributor roles at Pivotal, VMware, Spotify, and Chronosphere. I bring together product strategy, systems thinking, user research, and interaction design, working closely with engineering and product teams.",
+  "Most recently, I was a Senior Staff Product Designer at Palo Alto Networks after it acquired Chronosphere. I explored how AI can help engineers investigate problems, make decisions, and operate complex infrastructure.",
+  "I'm drawn to design problems that ask how to make powerful technical systems easier to understand, trust, and act on.",
 ] as const
 
 export const PERSON_NAME = 'Roxanne Mustafa'
@@ -338,8 +338,6 @@ export function htmlFileForPath(pathname: string): string {
   }
   return `${path.replace(/^\//, '')}.html`
 }
-
-export const FEATURED_CASE_STUDY_IDS = [2, 5, 6, 1, 4, 7, 8, 9] as const
 
 export function canonicalUrl(pathname: string): string {
   if (pathname === '/' || pathname === '') {

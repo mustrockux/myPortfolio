@@ -19,7 +19,7 @@ export function AboutSection() {
             className="aspect-[4/5] w-full max-w-md rounded-sm object-cover object-center lg:col-span-4"
           />
           <div className="lg:col-span-8">
-            <h2 id="home-about-title" className="portfolio-display-heading max-w-2xl md:text-5xl">
+            <h2 id="home-about-title" className="portfolio-display-heading max-w-2xl">
               Design is the art of creating balance
             </h2>
             <p className="portfolio-body-copy mt-6 max-w-2xl text-foreground">

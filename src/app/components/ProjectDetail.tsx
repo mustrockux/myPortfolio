@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import type { Project } from "../../data/projects";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { DistributedTracingVisual } from "./DistributedTracingVisual";
@@ -19,49 +19,32 @@ interface ProjectDetailProps {
 function ProjectNavigation({ nextHref, position }: { nextHref: string; position: 'top' | 'bottom' }) {
   const isTop = position === 'top';
   return (
-    <motion.nav
+    <nav
       aria-label={isTop ? 'Project navigation' : 'Project navigation footer'}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.8, delay: isTop ? 0.3 : 0.8 }}
       className={`flex flex-wrap items-center justify-between gap-x-2 gap-y-3 sm:gap-x-4 ${isTop ? 'mb-16' : 'mt-32'}`}
     >
-      <PortfolioBackLink to="/#work" label="Back to Work" />
-      <PortfolioNextLink to={nextHref} label="Next Project" className="ml-auto" />
-    </motion.nav>
+      <PortfolioBackLink to="/#work" label="Back to Work" animateEntrance={false} />
+      <PortfolioNextLink to={nextHref} label="Next Project" animateEntrance={false} className="ml-auto" />
+    </nav>
   );
 }
 
 export function ProjectDetail({ project, nextHref }: ProjectDetailProps) {
+  const reduceMotion = useReducedMotion();
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.4 }}
-      className="fixed inset-0 bg-background z-[100] overflow-y-auto"
-    >
+    <div className="fixed inset-0 bg-background z-[100] overflow-y-auto">
       {/* Content */}
       <div className="portfolio-page-start max-w-[1800px] mx-auto px-6 pb-24 sm:px-8 md:px-16 md:pb-32">
         <motion.div
-          initial={{ opacity: 0 }}
+          initial={reduceMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          transition={{ duration: reduceMotion ? 0 : 0.2, ease: 'easeOut' }}
         >
           <ProjectNavigation nextHref={nextHref} position="top" />
 
           <p className="portfolio-section-heading">Work</p>
 
-          {/* Project Title */}
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="portfolio-display-heading mt-2 mb-3"
-          >
-            {project.title}
-          </motion.h1>
+          <h1 className="portfolio-display-heading mt-2 mb-3">{project.title}</h1>
 
           {/* Project Meta */}
           <div className="mb-8">
@@ -191,6 +174,6 @@ export function ProjectDetail({ project, nextHref }: ProjectDetailProps) {
           <ProjectNavigation nextHref={nextHref} position="bottom" />
         </motion.div>
       </div>
-    </motion.div>
+    </div>
   );
 }

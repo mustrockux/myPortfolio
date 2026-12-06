@@ -43,6 +43,6 @@ export function DetailSectionHeading({ id, divider = true, children }: { id?: st
   return <h2 id={id} className={divider ? "portfolio-section-heading mb-5 border-b border-border pb-2" : "portfolio-section-heading mb-5"}>{children}</h2>;
 }
 
-export function DetailSubheading({ children }: { children: ReactNode }) {
-  return <h3 className="portfolio-detail-subheading">{children}</h3>;
+export function DetailSubheading({ children, as: Heading = 'h3' }: { children: ReactNode; as?: 'h2' | 'h3' }) {
+  return <Heading className="portfolio-detail-subheading">{children}</Heading>;
 }

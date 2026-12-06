@@ -16,10 +16,9 @@ import { useRef } from "react";
 
 interface ProjectGridProps {
   projects: Project[];
-  onProjectClick: (project: Project) => void;
 }
 
-function ProjectCard({ project, index, onProjectClick }: { project: Project; index: number; onProjectClick: (project: Project) => void }) {
+function ProjectCard({ project, index }: { project: Project; index: number }) {
   const cardRef = useRef<HTMLDivElement>(null);
   
   const { scrollYProgress } = useScroll({
@@ -76,7 +75,6 @@ function ProjectCard({ project, index, onProjectClick }: { project: Project; ind
       <Link
         to={workPath(project)}
         className="cursor-pointer block text-inherit no-underline"
-        onClick={() => onProjectClick(project)}
       >
       {/* Project Info - Minimal */}
       <div className="mb-1">
@@ -177,7 +175,7 @@ function ProjectCard({ project, index, onProjectClick }: { project: Project; ind
   );
 }
 
-export function ProjectGrid({ projects, onProjectClick }: ProjectGridProps) {
+export function ProjectGrid({ projects }: ProjectGridProps) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-16 lg:gap-y-20 relative">
       {projects.map((project, index) => (
@@ -185,7 +183,6 @@ export function ProjectGrid({ projects, onProjectClick }: ProjectGridProps) {
           key={project.id}
           project={project}
           index={index}
-          onProjectClick={onProjectClick}
         />
       ))}
     </div>

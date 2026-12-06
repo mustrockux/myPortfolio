@@ -1,11 +1,12 @@
 import { motion } from "motion/react";
-import { ArrowRight, ArrowLeft } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Project } from "../../data/projects";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { DistributedTracingVisual } from "./DistributedTracingVisual";
 import { TraceControlPlaneVisual } from "./TraceControlPlaneVisual";
 import { WorkPreview } from "./WorkPreview";
 import { WorkTag } from "./WorkTag";
+import { PortfolioBackLink } from "./PortfolioBackLink";
 import { DifferentialDiagnosisVisual } from "./DifferentialDiagnosisVisual";
 import { AlertDecipheringVisual } from "./AlertDecipheringVisual";
 import { DeveloperOnboardingVisual } from "./DeveloperOnboardingVisual";
@@ -13,11 +14,10 @@ import { CommentsAndCollaborationVisual } from "./CommentsAndCollaborationVisual
 
 interface ProjectDetailProps {
   project: Project;
-  onClose: () => void;
   onNext: () => void;
 }
 
-export function ProjectDetail({ project, onClose, onNext }: ProjectDetailProps) {
+export function ProjectDetail({ project, onNext }: ProjectDetailProps) {
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -38,15 +38,9 @@ export function ProjectDetail({ project, onClose, onNext }: ProjectDetailProps) 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="mb-16 pb-8 border-b border-border flex flex-col sm:flex-row justify-between gap-6"
+            className="mb-16 pb-8 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-6"
           >
-            <button
-              onClick={onClose}
-              className="group flex items-center gap-3 text-foreground hover:opacity-60 transition-opacity duration-300"
-            >
-              <ArrowLeft className="w-5 h-5" />
-              <span className="text-lg">Back to work</span>
-            </button>
+            <PortfolioBackLink to="/#work" label="Back to Work" />
             <button
               onClick={onNext}
               className="group flex items-center gap-3 text-foreground hover:opacity-60 transition-opacity duration-300 sm:ml-auto self-end sm:self-auto"
@@ -202,15 +196,9 @@ export function ProjectDetail({ project, onClose, onNext }: ProjectDetailProps) 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.8 }}
-            className="mt-32 pt-8 border-t border-border flex flex-col sm:flex-row justify-between gap-6"
+            className="mt-32 pt-8 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-6"
           >
-            <button
-              onClick={onClose}
-              className="group flex items-center gap-3 text-foreground hover:opacity-60 transition-opacity duration-300"
-            >
-              <ArrowLeft className="w-5 h-5" />
-              <span className="text-lg">Back to work</span>
-            </button>
+            <PortfolioBackLink to="/#work" label="Back to Work" />
             <button
               onClick={onNext}
               className="group flex items-center gap-3 text-foreground hover:opacity-60 transition-opacity duration-300 sm:ml-auto self-end sm:self-auto"

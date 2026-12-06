@@ -27,7 +27,7 @@ export function PortfolioDetailPage({ id, label, labelClassName = 'text-xs font-
       style={{ fontFamily: 'var(--font-lato)' }}
     >
       <header className={divider ? "mb-12 border-b border-border pb-8" : "mb-12"}>
-        {back && <PortfolioBackLink {...back} />}
+        {back && <PortfolioBackLink {...back} className="mb-16" />}
         <p className={labelClassName}>{label}</p>
         <h1 id={titleId} className={`mt-2 ${displayTitle ? "portfolio-display-heading sm:text-6xl" : "portfolio-section-heading"}`}>{title}</h1>
         {subtitle && <p className="portfolio-h4 mt-4">{subtitle}</p>}

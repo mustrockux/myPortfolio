@@ -1,5 +1,4 @@
 import { motion } from 'motion/react';
-import { ArrowLeft } from 'lucide-react';
 import { marked } from 'marked';
 import { IDEAS_LABEL, IDEAS_PATH } from '../../seo/config';
 import type { BlogPostMeta } from '../../data/blogPosts';
@@ -11,10 +10,9 @@ const markdownFiles = import.meta.glob('/src/content/blog/*.md', { query: '?raw'
 
 interface BlogPostProps {
   post: BlogPostMeta;
-  onBack: () => void;
 }
 
-export function BlogPost({ post, onBack }: BlogPostProps) {
+export function BlogPost({ post }: BlogPostProps) {
   const raw = markdownFiles[`/src/content/blog/${post.id}.md`] ?? '';
 
   // Strip frontmatter and References section (rendered separately in metadata / below)
@@ -42,7 +40,7 @@ export function BlogPost({ post, onBack }: BlogPostProps) {
       className="portfolio-page-start min-h-screen pb-24 px-8 md:px-16"
     >
       <div className="max-w-[780px] mx-auto">
-        <PortfolioBackLink to={IDEAS_PATH} label={`Back to ${IDEAS_LABEL}`} />
+        <PortfolioBackLink to={IDEAS_PATH} label={`Back to ${IDEAS_LABEL}`} className="mb-16" />
 
         {/* Header */}
         <motion.div
@@ -139,13 +137,7 @@ export function BlogPost({ post, onBack }: BlogPostProps) {
           transition={{ duration: 0.8, delay: 1 }}
           className="mt-16 pt-8 border-t border-border"
         >
-          <button
-            onClick={onBack}
-            className="group flex items-center gap-3 text-foreground hover:opacity-60 transition-opacity duration-300"
-          >
-            <ArrowLeft className="w-5 h-5" />
-            <span className="text-lg" style={{ fontFamily: '"EB Garamond", Georgia, serif' }}>Back to {IDEAS_LABEL}</span>
-          </button>
+          <PortfolioBackLink to={IDEAS_PATH} label={`Back to ${IDEAS_LABEL}`} />
         </motion.div>
       </div>
     </motion.div>

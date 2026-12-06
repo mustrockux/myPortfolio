@@ -62,8 +62,6 @@ export default function App() {
   const dockingRef = useRef(false);
   const menuFocus = useRef<string | null>(null);
   const lastViewedProjectId = useRef<number | null>(null);
-  const returnStack = useRef<Array<{ pathname: string; hash: string; scrollY: number }>>([]);
-  const pendingRestore = useRef<{ pathname: string; hash: string; scrollY: number } | null>(null);
   const projectTopTimer = useRef<number | null>(null);
 
   // Derive page state from URL
@@ -147,7 +145,7 @@ export default function App() {
 
   // Standalone pages use the document scroll, not an overlay or the landing page's scroll position.
   useLayoutEffect(() => {
-    if (showDetailPage && pendingRestore.current?.pathname !== path) {
+    if (showDetailPage) {
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
   }, [path, showDetailPage]);
@@ -166,66 +164,11 @@ export default function App() {
     setHoveredNavItem(null);
   }, [path]);
 
-  const captureReturnSpot = () => {
-    pendingRestore.current = null;
-    const spot = {
-      pathname: location.pathname,
-      hash: location.hash,
-      scrollY: window.scrollY,
-    };
-    const last = returnStack.current[returnStack.current.length - 1];
-    if (last && last.pathname === spot.pathname && last.hash === spot.hash) {
-      last.scrollY = spot.scrollY;
-      return;
-    }
-    returnStack.current.push(spot);
-  };
-
-  const closeToOrigin = () => {
-    setHoveredNavItem(null);
-    if (projectTopTimer.current != null) {
-      window.clearTimeout(projectTopTimer.current);
-      projectTopTimer.current = null;
-    }
-    const spot = returnStack.current.pop();
-    pendingRestore.current = spot ?? null;
-    if (spot) navigate({ pathname: spot.pathname || '/', hash: spot.hash });
-    else navigate('/#work');
-  };
-
-  const goToIdeasIndex = () => {
-    const last = returnStack.current[returnStack.current.length - 1];
-    if (last?.pathname === IDEAS_PATH) {
-      returnStack.current.pop();
-    }
-    pendingRestore.current = null;
-    navigate(IDEAS_PATH);
-  };
-
   const goHomeTop = () => {
     setHoveredNavItem(null);
-    returnStack.current = [];
-    pendingRestore.current = null;
     navigate('/');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
-
-  useEffect(() => {
-    const onClick = (event: MouseEvent) => {
-      const link = (event.target as Element | null)?.closest?.('a');
-      if (!link || link.hasAttribute('data-portfolio-back')) return;
-      const href = link.getAttribute('href');
-      if (!href || link.getAttribute('target') === '_blank') return;
-      if (/^(https?:|mailto:|tel:)/i.test(href)) return;
-      const url = new URL(href, window.location.href);
-      if (url.origin !== window.location.origin) return;
-      if (href.startsWith('#')) return;
-      if (url.pathname === path) return;
-      captureReturnSpot();
-    };
-    document.addEventListener('click', onClick, true);
-    return () => document.removeEventListener('click', onClick, true);
-  }, [path, location.hash, location.pathname]);
 
   const handleOpenProject = (project: Project) => {
     lastViewedProjectId.current = project.id;
@@ -238,10 +181,6 @@ export default function App() {
       }
       projectTopTimer.current = null;
     }, 300);
-  };
-
-  const handleCloseProject = () => {
-    closeToOrigin();
   };
 
   // Handle going to next project
@@ -277,22 +216,6 @@ export default function App() {
   };
 
   useEffect(() => {
-    const spot = pendingRestore.current;
-    if (spot && path === (spot.pathname || '/')) {
-      const apply = () => {
-        if (pendingRestore.current === spot) window.scrollTo({ top: spot.scrollY, behavior: 'instant' });
-      };
-      apply();
-      const timers = [50, 200, 400, 800].map((ms) => window.setTimeout(apply, ms));
-      const done = window.setTimeout(() => {
-        if (pendingRestore.current === spot) pendingRestore.current = null;
-      }, 850);
-      return () => {
-        timers.forEach((timer) => window.clearTimeout(timer));
-        window.clearTimeout(done);
-      };
-    }
-    if (pendingRestore.current) return;
     if (!showHomeHero) return;
     const id = location.hash.replace(/^#/, '');
     if (!id) return;
@@ -348,10 +271,7 @@ export default function App() {
       <AnimatePresence>
         {selectedPost && (
           <div className="fixed inset-0 bg-background z-[90] overflow-y-auto">
-            <BlogPost
-              post={selectedPost}
-              onBack={goToIdeasIndex}
-            />
+            <BlogPost post={selectedPost} />
           </div>
         )}
       </AnimatePresence>
@@ -362,10 +282,7 @@ export default function App() {
           <div id="portfolio-ideas-scroll" className="fixed inset-0 bg-background z-[80] overflow-y-auto">
             <BlogList
               posts={blogPosts}
-              onPostClick={(post) => {
-                captureReturnSpot();
-                navigate(ideasPostPath(post));
-              }}
+              onPostClick={(post) => navigate(ideasPostPath(post))}
             />
           </div>
         )}
@@ -761,7 +678,6 @@ export default function App() {
               <ProjectDetail
                 key={selectedProject.id}
                 project={selectedProject}
-                onClose={handleCloseProject}
                 onNext={handleNextProject}
               />
             ) : null}

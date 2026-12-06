@@ -104,6 +104,8 @@ export default function App() {
     if (id === 'resume' && showResume) return 'page';
     if (id === 'ideas' && showIdeas) return 'page';
     if (id === 'ideas' && selectedPost) return 'location';
+    if (id === 'about' && showWhatShapesMe) return 'location';
+    if (id === 'process' && showProcessPage) return 'location';
     if (showHomeHero && id === activeLandingSection) return 'location';
     return undefined;
   };

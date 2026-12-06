@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { ArrowRight, X } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 import { IDEAS_LABEL } from '../../seo/config';
 import type { BlogPostMeta } from '../../data/blogPosts';
@@ -8,31 +8,18 @@ import { IdeasTag } from './IdeasTag';
 interface BlogListProps {
   posts: BlogPostMeta[];
   onPostClick: (post: BlogPostMeta) => void;
-  onClose: () => void;
 }
 
-export function BlogList({ posts, onPostClick, onClose }: BlogListProps) {
+export function BlogList({ posts, onPostClick }: BlogListProps) {
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.4 }}
-      className="min-h-screen pt-32 pb-24 px-8 md:px-16"
+      className="portfolio-page-start min-h-screen pb-24 px-8 md:px-16"
     >
       <div className="max-w-[1400px] mx-auto">
-        {/* Close Button */}
-        <motion.button
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          onClick={onClose}
-          className="fixed top-24 right-8 md:right-16 z-50 w-12 h-12 rounded-full border-2 border-foreground flex items-center justify-center hover:bg-foreground hover:text-background transition-all duration-300"
-          aria-label={`Close ${IDEAS_LABEL}`}
-        >
-          <X className="w-5 h-5" />
-        </motion.button>
-
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -60,13 +47,6 @@ export function BlogList({ posts, onPostClick, onClose }: BlogListProps) {
               className="text-left group border border-border p-8 hover:border-brand-accent-readable transition-all duration-300 flex flex-col gap-4"
               style={{ borderRadius: '2px' }}
             >
-              {/* Tags */}
-              <div className="flex flex-wrap gap-1.5">
-                {post.tags.map((tag) => (
-                  <IdeasTag key={tag} label={tag} />
-                ))}
-              </div>
-
               {/* Title */}
               <h2 className="portfolio-section-heading">
                 {post.title}
@@ -74,13 +54,20 @@ export function BlogList({ posts, onPostClick, onClose }: BlogListProps) {
 
               {/* Subtitle */}
               <p
-                className="portfolio-body-copy text-muted-foreground flex-1"
+                className="portfolio-body-copy text-muted-foreground"
               >
                 {post.subtitle}
               </p>
 
+              {/* Tags */}
+              <div className="flex flex-wrap gap-1.5">
+                {post.tags.map((tag) => (
+                  <IdeasTag key={tag} label={tag} />
+                ))}
+              </div>
+
               {/* Meta + Arrow */}
-              <div className="flex items-center justify-between pt-2 border-t border-border/40">
+              <div className="mt-auto flex items-center justify-between pt-2 border-t border-border/40">
                 <span
                   className="text-muted-foreground text-xs tracking-wider uppercase"
                   style={{ fontFamily: 'var(--font-lato)', fontWeight: 700 }}

@@ -14,11 +14,10 @@ import { MusicPlayer } from './MusicPlayer';
 import { DetailSectionHeading, DetailSubheading, PortfolioDetailPage } from './PortfolioDetailPage';
 
 interface WhatShapesMeProps {
-  onClose: () => void;
   caseStudies: Project[];
 }
 
-export function WhatShapesMe({ onClose, caseStudies }: WhatShapesMeProps) {
+export function WhatShapesMe({ caseStudies }: WhatShapesMeProps) {
 
   // Refs for parallax images
   const imageRef1 = useRef<HTMLDivElement>(null);
@@ -73,7 +72,7 @@ export function WhatShapesMe({ onClose, caseStudies }: WhatShapesMeProps) {
   const y7 = useTransform(scrollProgress7, [0, 1], [20, -20]);
 
   return (
-    <PortfolioDetailPage id="about" label={ABOUT_PAGE_LABEL} labelClassName="portfolio-section-heading" title="Design is the art of creating balance" displayTitle subtitle="How I redesigned my life" divider={false} onClose={onClose}>
+    <PortfolioDetailPage id="about" label={ABOUT_PAGE_LABEL} labelClassName="portfolio-section-heading" title="Design is the art of creating balance" displayTitle subtitle="How I redesigned my life" divider={false} back={{ to: "/#about", label: "Back to About" }}>
       <div className="max-w-3xl">
         <section className="mb-12">
           <div className="mb-12 space-y-6">

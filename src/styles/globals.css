@@ -3,6 +3,7 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  --portfolio-page-top: 8rem;
   --background: oklch(0.97 0.015 80);
   --foreground: oklch(0.14 0.005 286);
   --card: oklch(0.97 0.015 80);
@@ -252,6 +253,17 @@
   outline-offset: 1px;
 }
 
+/* Use the Ideas index as the vertical reference for every detail-page entry. */
+.portfolio-page-start {
+  padding-top: var(--portfolio-page-top);
+}
+
+.portfolio-header-link[aria-current] {
+  color: var(--brand-accent-readable);
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
 /* Prose and section-heading roles. Display titles and UI labels have separate styles. */
 .portfolio-body-copy,
 .blog-content :is(p, li, blockquote) {
@@ -400,11 +412,6 @@
   border: none;
   border-top: 1px solid var(--border);
   margin: 2.5rem 0;
-}
-
-/* Hide the References h2 that marked renders — we render it ourselves */
-.blog-content h2:last-of-type {
-  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

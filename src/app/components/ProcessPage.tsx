@@ -4,11 +4,7 @@ import { useState } from 'react';
 import { DetailSectionHeading, DetailSubheading, PortfolioDetailPage } from './PortfolioDetailPage';
 import { Lightbulb, Pencil, Zap, Search, Settings, Wrench, Users } from 'lucide-react';
 
-interface ProcessPageProps {
-  onClose: () => void;
-}
-
-export function ProcessPage({ onClose }: ProcessPageProps) {
+export function ProcessPage() {
   const [activePhase, setActivePhase] = useState<number | null>(null);
   const [activeToolCategory, setActiveToolCategory] = useState<string | null>(null);
   const [activePractice, setActivePractice] = useState<string | null>(null);
@@ -124,7 +120,7 @@ export function ProcessPage({ onClose }: ProcessPageProps) {
       title="Design with Clarity and Purpose"
       displayTitle
       divider={false}
-      onClose={onClose}
+      back={{ to: "/#process", label: "Back to Process" }}
     >
       <p className="portfolio-body-copy mb-12">
         My process blends traditional design thinking with cutting-edge AI capabilities, creating a collaborative workflow that's both human-centered and technologically empowered.

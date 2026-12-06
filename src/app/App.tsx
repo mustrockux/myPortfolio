@@ -694,7 +694,7 @@ export default function App() {
 
         {/* Projects Section */}
         {!showDetailPage && (
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode={showHomeHero ? "sync" : "wait"}>
             {showHomeHero ? (
               <motion.section
                 key="projects"

@@ -44,6 +44,9 @@ const MENU_ITEMS = [
   { id: 'ideas', label: IDEAS_LABEL, href: IDEAS_PATH, icon: ideasIcon },
 ] as const;
 
+const LANDING_SECTIONS = ['work', 'process', 'about'] as const;
+type LandingSection = typeof LANDING_SECTIONS[number];
+
 const navIcons: Record<string, string> = Object.fromEntries(MENU_ITEMS.map(({ id, icon }) => [id, icon]));
 
 export default function App() {
@@ -57,6 +60,7 @@ export default function App() {
   const [selectedFilters, setSelectedFilters] = useState<string[]>([]);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [menuDocked, setMenuDocked] = useState(false);
+  const [activeLandingSection, setActiveLandingSection] = useState<LandingSection | null>(null);
   const headerRef = useRef<HTMLElement>(null);
   const menuSlotRef = useRef<HTMLDivElement>(null);
   const dockingRef = useRef(false);
@@ -99,6 +103,7 @@ export default function App() {
     if (id === 'resume' && showResume) return 'page';
     if (id === 'ideas' && showIdeas) return 'page';
     if (id === 'ideas' && selectedPost) return 'location';
+    if (showHomeHero && id === activeLandingSection) return 'location';
     return undefined;
   };
 
@@ -108,8 +113,28 @@ export default function App() {
     const header = headerRef.current;
     if (!slot || !header) return;
     let frame = 0;
+    let previousSection: LandingSection | null | undefined;
     const measure = () => {
-      const next = slot.getBoundingClientRect().top <= header.getBoundingClientRect().bottom + 12;
+      const headerBottom = header.getBoundingClientRect().bottom;
+      const activeLine = headerBottom + Math.min(96, window.innerHeight * 0.16);
+      let activeSection: LandingSection | null = null;
+      let aboutTop = Infinity;
+      for (const id of LANDING_SECTIONS) {
+        const top = document.getElementById(id)?.getBoundingClientRect().top ?? Infinity;
+        if (top <= activeLine) activeSection = id;
+        if (id === 'about') aboutTop = top;
+      }
+      const scroller = document.scrollingElement;
+      // About can be fully visible at the end without reaching the active line.
+      if (scroller && scroller.scrollTop > 0 && scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2 && aboutTop < window.innerHeight) {
+        activeSection = 'about';
+      }
+      if (activeSection !== previousSection) {
+        previousSection = activeSection;
+        setActiveLandingSection(activeSection);
+      }
+
+      const next = slot.getBoundingClientRect().top <= headerBottom + 12;
       if (next === dockingRef.current) return;
       const active = document.activeElement;
       const oldMenu = next ? slot : header.querySelector('#portfolio-menu-header');
@@ -579,7 +604,8 @@ export default function App() {
                       transition={{ duration: 0.1 }}
                       href={href}
                       data-menu-item={id}
-                      className="group relative text-sm font-black tracking-[0.1em] uppercase"
+                      aria-current={menuCurrent(id)}
+                      className="portfolio-header-link group relative text-sm font-black tracking-[0.1em] uppercase"
                       onClick={(event) => activateMenuLink(event, href)}
                       onMouseEnter={() => setHoveredNavItem(id)}
                       onMouseLeave={() => setHoveredNavItem(null)}

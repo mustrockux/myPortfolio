@@ -24,5 +24,21 @@ Magenta/100 and the alternate 14 px Ideas heading shown in Figma are exploration
 ## Remaining issues and decisions
 
 - **Contrast:** Cream on Magenta/500 is about **3.87:1**, below **4.5:1** for the 10 px filled labels. Magenta/500 works for the 36 px display on cream. A small-label-specific /700 fill with cream would be about **5.78:1**; do not change the /500 display role as a side effect. Muted metadata on cream is close but below the threshold at about **4.45:1**. The Vivid hero phrase on cream is about **2.6:1**, below **3:1** for large readable text. Preserve Vivid on decorative elements if the phrase is moved to a darker token. These are measured color pairs, not a full conformance claim. [WCAG 2.2 contrast guidance](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
-- **Performance:** The production build still flags the main bundle at about 571 kB minified (~176 kB gzip); the largest landing/About photo is ~9.7 MB before transfer compression. Optimize the photo with image review, and benchmark route splitting against the Work transition rather than hiding the build warning.
-- **Accessibility follow-up:** Extend reduced-motion coverage for the animated landing hero and project artwork, and audit page landmarks, skip links and the drawer’s complete keyboard flow. The native Contact dialog is not a claim that the whole site is accessible.
+- **Further asset work:** Other About/detail photos remain large; the next-largest emitted image is about 4.7 MB. This pass only replaces the 9.7 MB workshop photo.
+- **Further accessibility work:** This is a targeted keyboard and motion pass, not an accessibility conformance claim. The contrast items above are unchanged. Consider a universal pause control for continuously moving decoration and assistive-technology checks on additional devices.
+
+## Performance and accessibility follow-up in PR #21
+
+The workshop photo uses 480w and 960w WebP variants (64 kB and 273 kB, down from a 9.72 MB PNG). Compared the original and both output variants side by side at the site's 448 × 560 crop, checked that the browser picked the responsive asset, and kept the original crop and alt text. The original is preserved in Git history.
+
+About Me, My Process, Résumé, the Ideas list and article pages load separate route chunks, with an announced loading state and a reload action if a chunk fails. Landing and Work detail code remain eager.
+
+| Vite production artifact | Before | After |
+| --- | ---: | ---: |
+| Largest JavaScript chunk, minified | 570.75 kB | 298.74 kB |
+| Total JavaScript fetched on initial landing, minified | 570.75 kB | 478.87 kB including the eager shared chunk |
+| Total initial JavaScript, gzip | 175.61 kB | 146.66 kB |
+
+The unchanged Vite chunk threshold produced no size warning after splitting. Work transition benchmark: alternating the equivalent built pages in Chromium, HTTP cache disabled, 85 ms simulated RTT and 285 kB/s download, image/media requests suppressed to isolate navigation. Three clicks per build and width from the settled Work grid to Distributed Tracing; median time from click to title at 99% opacity was 212 → 209 ms at 390 px and 209 → 208 ms at 1440 px. Neither build fetched JavaScript on the Work click. Neither showed an outgoing-grid jump in these runs. These are controlled browser checks, not production field metrics.
+
+All routes share a main landmark and first-tab skip link; the document footer is outside the landmark. The mobile menu is a native dialog with forward/reverse focus containment, a visible Close button, Escape, focus return and background scroll lock. Links move focus to main; switching to desktop closes the drawer. Reduced-motion mode suppresses hero rocking/pulsing, Work parallax and hover movement, and the Work SVG animation loops. Changing the OS preference while on a project also updates the artwork. Normal-motion styling and the Work fade are retained. Browser-tested the skip link, landmarks, drawer interactions, preference changes, and that Contact still opens and closes with keyboard focus restored.

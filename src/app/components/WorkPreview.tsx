@@ -1,5 +1,6 @@
+import { usePortfolioReducedMotion } from '../hooks/usePortfolioReducedMotion';
 import { useId, useRef } from 'react'
-import { useInView, useReducedMotion } from 'motion/react'
+import { useInView } from 'motion/react'
 import type { WorkPreviewKind } from '../../data/projects'
 import './work-preview.css'
 
@@ -131,7 +132,7 @@ export function WorkPreview({ kind }: { kind: WorkPreviewKind }) {
   const id = useId()
   const ref = useRef<SVGSVGElement>(null)
   const inView = useInView(ref, { amount: 0.25 })
-  const reduceMotion = useReducedMotion()
+  const reduceMotion = usePortfolioReducedMotion()
   const [light, dark, primary, secondary] = PALETTES[kind]
   const Visual = kind === 'baton' ? null : visuals[kind]
 

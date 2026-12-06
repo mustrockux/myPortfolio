@@ -246,6 +246,10 @@
   outline-offset: 1px;
 }
 
+html:has(.portfolio-mobile-drawer[open]) {
+  overflow: hidden;
+}
+
 /* Use the Ideas index as the vertical reference for every detail-page entry. */
 .portfolio-page-start {
   padding-top: var(--portfolio-page-top);
@@ -405,6 +409,7 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

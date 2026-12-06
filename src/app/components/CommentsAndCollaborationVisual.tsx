@@ -1,6 +1,8 @@
+import { usePortfolioReducedMotion } from '../hooks/usePortfolioReducedMotion';
 import { motion } from "motion/react";
 
 export function CommentsAndCollaborationVisual() {
+  const reduceMotion = usePortfolioReducedMotion();
   return (
     <div className="w-full h-full bg-[radial-gradient(ellipse_at_bottom_left,_#0d1117_0%,_#05080f_100%)] flex items-center justify-center overflow-hidden relative">
       <svg width="100%" height="100%" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet">
@@ -42,13 +44,13 @@ export function CommentsAndCollaborationVisual() {
         <g transform="translate(180, 160)">
           {/* Thread Line connecting down to data */}
           <path d="M 20 50 L 120 90" stroke="url(#thread-grad)" strokeWidth="2" strokeDasharray="4 4">
-            <animate attributeName="stroke-dashoffset" from="16" to="0" dur="2s" repeatCount="indefinite" />
+            {!reduceMotion && (<animate attributeName="stroke-dashoffset" from="16" to="0" dur="2s" repeatCount="indefinite" />)}
           </path>
           
           <motion.g
-            initial={{ opacity: 0, y: 10 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 2, repeat: Infinity, repeatType: "reverse" }}
+            transition={reduceMotion ? { duration: 0 } : { duration: 2, repeat: Infinity, repeatType: "reverse" }}
           >
             {/* Comment Bubble Background */}
             <rect x="0" y="0" width="160" height="48" rx="8" fill="#1e293b" stroke="#38bdf8" strokeWidth="1.5" opacity="0.8" filter="url(#glow-sky)" />
@@ -68,13 +70,13 @@ export function CommentsAndCollaborationVisual() {
         <g transform="translate(420, 80)">
           {/* Thread Line */}
           <path d="M 20 50 L 80 120" stroke="url(#thread-grad)" strokeWidth="2" strokeDasharray="4 4">
-            <animate attributeName="stroke-dashoffset" from="16" to="0" dur="2s" repeatCount="indefinite" />
+            {!reduceMotion && (<animate attributeName="stroke-dashoffset" from="16" to="0" dur="2s" repeatCount="indefinite" />)}
           </path>
 
           <motion.g
-            initial={{ opacity: 0, y: -10 }}
+            initial={reduceMotion ? false : { opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 2.5, repeat: Infinity, repeatType: "reverse", delay: 1 }}
+            transition={reduceMotion ? { duration: 0 } : { duration: 2.5, repeat: Infinity, repeatType: "reverse", delay: 1 }}
           >
             {/* Comment Bubble Background */}
             <rect x="0" y="0" width="140" height="48" rx="8" fill="#1e293b" stroke="#8b5cf6" strokeWidth="1.5" opacity="0.8" filter="url(#glow-violet)" />
@@ -92,9 +94,9 @@ export function CommentsAndCollaborationVisual() {
         <g transform="translate(460, 140)">
           <path d="M -20 -10 L 0 20" stroke="#8b5cf6" strokeWidth="1.5" fill="none" opacity="0.5" />
           <motion.g
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={reduceMotion ? false : { opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 2, repeat: Infinity, repeatType: "reverse", delay: 1.5 }}
+            transition={reduceMotion ? { duration: 0 } : { duration: 2, repeat: Infinity, repeatType: "reverse", delay: 1.5 }}
           >
             <rect x="0" y="0" width="120" height="36" rx="8" fill="#0f172a" stroke="#475569" strokeWidth="1" opacity="0.9" />
             {/* Avatar */}
@@ -106,8 +108,8 @@ export function CommentsAndCollaborationVisual() {
 
         {/* Collaboration Cursor */}
         <motion.g
-          animate={{ x: [0, -50, 40, 0], y: [0, 40, 20, 0] }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+          animate={reduceMotion ? { x: 0, y: 0 } : { x: [0, -50, 40, 0], y: [0, 40, 20, 0] }}
+          transition={reduceMotion ? { duration: 0 } : { duration: 6, repeat: Infinity, ease: "easeInOut" }}
           transform="translate(360, 260)"
         >
           {/* Pointer */}

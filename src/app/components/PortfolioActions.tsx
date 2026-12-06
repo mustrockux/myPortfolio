@@ -1,11 +1,12 @@
+import { usePortfolioReducedMotion } from '../hooks/usePortfolioReducedMotion';
 import type { ReactNode } from 'react';
-import { motion, useReducedMotion, type HTMLMotionProps } from 'motion/react';
+import { motion, type HTMLMotionProps } from 'motion/react';
 import { Link } from 'react-router-dom';
 
 const MotionLink = motion.create(Link);
 
 function useActionMotion(variant: 'primary' | 'secondary', disabled = false) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePortfolioReducedMotion();
   if (reduceMotion || disabled) return {};
   return variant === 'primary'
     ? { whileHover: { scale: 1.05 }, whileTap: { scale: 0.95 } }

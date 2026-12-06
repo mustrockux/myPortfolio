@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from "motion/react";
+import { usePortfolioReducedMotion } from '../hooks/usePortfolioReducedMotion';
+import { motion } from "motion/react";
 import type { Project } from "../../data/projects";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { DistributedTracingVisual } from "./DistributedTracingVisual";
@@ -30,7 +31,7 @@ function ProjectNavigation({ nextHref, position }: { nextHref: string; position:
 }
 
 export function ProjectDetail({ project, nextHref }: ProjectDetailProps) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePortfolioReducedMotion();
   return (
     <div className="fixed inset-0 bg-background z-[100] overflow-y-auto">
       {/* Content */}
@@ -72,9 +73,9 @@ export function ProjectDetail({ project, nextHref }: ProjectDetailProps) {
               </div>
             ) : project.title.includes("Distributed Tracing") ? (
               <motion.div
-                initial={{ opacity: 0, y: 40 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 40 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.3 }}
+                transition={reduceMotion ? { duration: 0 } : { duration: 0.8, delay: 0.3 }}
                 className="w-full"
               >
                 <div className="relative w-full overflow-hidden bg-white rounded-lg p-8 aspect-[16/10]">
@@ -83,9 +84,9 @@ export function ProjectDetail({ project, nextHref }: ProjectDetailProps) {
               </motion.div>
             ) : project.title.includes("Trace Control Plane") ? (
               <motion.div
-                initial={{ opacity: 0, y: 40 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 40 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.3 }}
+                transition={reduceMotion ? { duration: 0 } : { duration: 0.8, delay: 0.3 }}
                 className="w-full"
               >
                 <div className="relative w-full overflow-hidden bg-white rounded-lg p-8 aspect-[16/10]">
@@ -94,9 +95,9 @@ export function ProjectDetail({ project, nextHref }: ProjectDetailProps) {
               </motion.div>
             ) : project.title.includes("Differential Diagnosis") ? (
               <motion.div
-                initial={{ opacity: 0, y: 40 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 40 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.3 }}
+                transition={reduceMotion ? { duration: 0 } : { duration: 0.8, delay: 0.3 }}
                 className="w-full"
               >
                 <div className="relative w-full overflow-hidden bg-white rounded-lg p-8 aspect-[16/10]">
@@ -105,9 +106,9 @@ export function ProjectDetail({ project, nextHref }: ProjectDetailProps) {
               </motion.div>
             ) : project.title.includes("Alert Deciphering") ? (
               <motion.div
-                initial={{ opacity: 0, y: 40 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 40 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.3 }}
+                transition={reduceMotion ? { duration: 0 } : { duration: 0.8, delay: 0.3 }}
                 className="w-full"
               >
                 <div className="relative w-full overflow-hidden bg-white rounded-lg p-8 aspect-[16/10]">
@@ -116,9 +117,9 @@ export function ProjectDetail({ project, nextHref }: ProjectDetailProps) {
               </motion.div>
             ) : project.title.includes("Developer Onboarding") ? (
               <motion.div
-                initial={{ opacity: 0, y: 40 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 40 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.3 }}
+                transition={reduceMotion ? { duration: 0 } : { duration: 0.8, delay: 0.3 }}
                 className="w-full"
               >
                 <div className="relative w-full overflow-hidden bg-white rounded-lg p-8 aspect-[16/10]">
@@ -127,9 +128,9 @@ export function ProjectDetail({ project, nextHref }: ProjectDetailProps) {
               </motion.div>
             ) : project.title.includes("Comments & Collaboration") ? (
               <motion.div
-                initial={{ opacity: 0, y: 40 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 40 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.3 }}
+                transition={reduceMotion ? { duration: 0 } : { duration: 0.8, delay: 0.3 }}
                 className="w-full"
               >
                 <div className="relative w-full overflow-hidden bg-white rounded-lg p-8 aspect-[16/10]">
@@ -140,9 +141,9 @@ export function ProjectDetail({ project, nextHref }: ProjectDetailProps) {
               project.images.map((image, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 40 }}
+                  initial={reduceMotion ? false : { opacity: 0, y: 40 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: 0.3 + index * 0.15 }}
+                  transition={reduceMotion ? { duration: 0 } : { duration: 0.8, delay: 0.3 + index * 0.15 }}
                   className="w-full"
                 >
                   <div className="relative aspect-[16/10] overflow-hidden bg-muted">
@@ -159,9 +160,9 @@ export function ProjectDetail({ project, nextHref }: ProjectDetailProps) {
 
           {/* Case Study Coming Soon */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
+            transition={reduceMotion ? { duration: 0 } : { duration: 0.8, delay: 0.6 }}
             className="mt-32 mb-32 max-w-3xl mx-auto text-center"
           >
             <p 

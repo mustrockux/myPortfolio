@@ -1,5 +1,7 @@
+import { usePortfolioReducedMotion } from '../hooks/usePortfolioReducedMotion';
 
 export function TraceControlPlaneVisual() {
+  const reduceMotion = usePortfolioReducedMotion();
   return (
     <div className="w-full h-full bg-[radial-gradient(ellipse_at_bottom,_#1a1025_0%,_#08050d_100%)] flex items-center justify-center overflow-hidden relative">
       <svg width="100%" height="100%" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet">
@@ -25,26 +27,26 @@ export function TraceControlPlaneVisual() {
           {/* Prometheus Paths */}
           <g stroke="#e67ce4" strokeDasharray="8 8">
             <path d="M 100 150 C 140 20, 180 280, 220 150 C 240 80, 250 225, 270 225 L 288 225">
-              <animate attributeName="stroke-dashoffset" from="160" to="0" dur="2s" repeatCount="indefinite" />
+              {!reduceMotion && (<animate attributeName="stroke-dashoffset" from="160" to="0" dur="2s" repeatCount="indefinite" />)}
             </path>
             <path d="M 100 150 C 130 250, 170 40,  210 170 C 230 260, 250 235, 270 235 L 288 235">
-              <animate attributeName="stroke-dashoffset" from="160" to="0" dur="2.5s" repeatCount="indefinite" />
+              {!reduceMotion && (<animate attributeName="stroke-dashoffset" from="160" to="0" dur="2.5s" repeatCount="indefinite" />)}
             </path>
             <path d="M 100 150 C 150 80,  190 220, 230 130 C 250 40,  250 245, 270 245 L 288 245">
-              <animate attributeName="stroke-dashoffset" from="160" to="0" dur="1.8s" repeatCount="indefinite" />
+              {!reduceMotion && (<animate attributeName="stroke-dashoffset" from="160" to="0" dur="1.8s" repeatCount="indefinite" />)}
             </path>
           </g>
 
           {/* Otel Paths */}
           <g stroke="#3b82f6" strokeDasharray="8 8">
             <path d="M 100 350 C 140 480, 180 220, 220 350 C 240 420, 250 255, 270 255 L 288 255">
-              <animate attributeName="stroke-dashoffset" from="160" to="0" dur="2.2s" repeatCount="indefinite" />
+              {!reduceMotion && (<animate attributeName="stroke-dashoffset" from="160" to="0" dur="2.2s" repeatCount="indefinite" />)}
             </path>
             <path d="M 100 350 C 130 250, 170 460, 210 330 C 230 240, 250 265, 270 265 L 288 265">
-              <animate attributeName="stroke-dashoffset" from="160" to="0" dur="1.9s" repeatCount="indefinite" />
+              {!reduceMotion && (<animate attributeName="stroke-dashoffset" from="160" to="0" dur="1.9s" repeatCount="indefinite" />)}
             </path>
             <path d="M 100 350 C 150 420, 190 280, 230 370 C 250 460, 250 275, 270 275 L 288 275">
-              <animate attributeName="stroke-dashoffset" from="160" to="0" dur="2.4s" repeatCount="indefinite" />
+              {!reduceMotion && (<animate attributeName="stroke-dashoffset" from="160" to="0" dur="2.4s" repeatCount="indefinite" />)}
             </path>
           </g>
         </g>
@@ -52,40 +54,40 @@ export function TraceControlPlaneVisual() {
         {/* Animated particles flowing (Inbound) */}
         <g>
           {/* Prometheus Particles */}
-          <circle r="4" fill="#e67ce4" filter="drop-shadow(0 0 6px rgba(230,124,228,0.9))">
-            <animateMotion path="M 100 150 C 140 20, 180 280, 220 150 C 240 80, 250 225, 270 225 L 288 225" dur="3s" repeatCount="indefinite" />
-          </circle>
-          <circle r="4" fill="#e67ce4" filter="drop-shadow(0 0 6px rgba(230,124,228,0.9))">
-            <animateMotion path="M 100 150 C 130 250, 170 40,  210 170 C 230 260, 250 235, 270 235 L 288 235" dur="3.5s" repeatCount="indefinite" begin="1s" />
-          </circle>
-          <circle r="4" fill="#e67ce4" filter="drop-shadow(0 0 6px rgba(230,124,228,0.9))">
-            <animateMotion path="M 100 150 C 150 80,  190 220, 230 130 C 250 40,  250 245, 270 245 L 288 245" dur="2.8s" repeatCount="indefinite" begin="0.5s" />
-          </circle>
+          {!reduceMotion && (<circle r="4" fill="#e67ce4" filter="drop-shadow(0 0 6px rgba(230,124,228,0.9))">
+            {!reduceMotion && (<animateMotion path="M 100 150 C 140 20, 180 280, 220 150 C 240 80, 250 225, 270 225 L 288 225" dur="3s" repeatCount="indefinite" />)}
+          </circle>)}
+          {!reduceMotion && (<circle r="4" fill="#e67ce4" filter="drop-shadow(0 0 6px rgba(230,124,228,0.9))">
+            {!reduceMotion && (<animateMotion path="M 100 150 C 130 250, 170 40,  210 170 C 230 260, 250 235, 270 235 L 288 235" dur="3.5s" repeatCount="indefinite" begin="1s" />)}
+          </circle>)}
+          {!reduceMotion && (<circle r="4" fill="#e67ce4" filter="drop-shadow(0 0 6px rgba(230,124,228,0.9))">
+            {!reduceMotion && (<animateMotion path="M 100 150 C 150 80,  190 220, 230 130 C 250 40,  250 245, 270 245 L 288 245" dur="2.8s" repeatCount="indefinite" begin="0.5s" />)}
+          </circle>)}
 
           {/* Otel Particles */}
-          <circle r="4" fill="#3b82f6" filter="drop-shadow(0 0 6px rgba(59,130,246,0.9))">
-            <animateMotion path="M 100 350 C 140 480, 180 220, 220 350 C 240 420, 250 255, 270 255 L 288 255" dur="3.2s" repeatCount="indefinite" />
-          </circle>
-          <circle r="4" fill="#3b82f6" filter="drop-shadow(0 0 6px rgba(59,130,246,0.9))">
-            <animateMotion path="M 100 350 C 130 250, 170 460, 210 330 C 230 240, 250 265, 270 265 L 288 265" dur="2.9s" repeatCount="indefinite" begin="1.2s" />
-          </circle>
-          <circle r="4" fill="#3b82f6" filter="drop-shadow(0 0 6px rgba(59,130,246,0.9))">
-            <animateMotion path="M 100 350 C 150 420, 190 280, 230 370 C 250 460, 250 275, 270 275 L 288 275" dur="3.4s" repeatCount="indefinite" begin="0.7s" />
-          </circle>
+          {!reduceMotion && (<circle r="4" fill="#3b82f6" filter="drop-shadow(0 0 6px rgba(59,130,246,0.9))">
+            {!reduceMotion && (<animateMotion path="M 100 350 C 140 480, 180 220, 220 350 C 240 420, 250 255, 270 255 L 288 255" dur="3.2s" repeatCount="indefinite" />)}
+          </circle>)}
+          {!reduceMotion && (<circle r="4" fill="#3b82f6" filter="drop-shadow(0 0 6px rgba(59,130,246,0.9))">
+            {!reduceMotion && (<animateMotion path="M 100 350 C 130 250, 170 460, 210 330 C 230 240, 250 265, 270 265 L 288 265" dur="2.9s" repeatCount="indefinite" begin="1.2s" />)}
+          </circle>)}
+          {!reduceMotion && (<circle r="4" fill="#3b82f6" filter="drop-shadow(0 0 6px rgba(59,130,246,0.9))">
+            {!reduceMotion && (<animateMotion path="M 100 350 C 150 420, 190 280, 230 370 C 250 460, 250 275, 270 275 L 288 275" dur="3.4s" repeatCount="indefinite" begin="0.7s" />)}
+          </circle>)}
         </g>
 
         {/* Data Streams (Outbound) */}
         <g stroke="#a855f7" strokeWidth="2.5" opacity="0.8" strokeDasharray="8 8">
           <path d="M 512,250 L 704,250">
-            <animate attributeName="stroke-dashoffset" from="0" to="-160" dur="1.8s" repeatCount="indefinite" />
+            {!reduceMotion && (<animate attributeName="stroke-dashoffset" from="0" to="-160" dur="1.8s" repeatCount="indefinite" />)}
           </path>
         </g>
         
         {/* Outbound Particles */}
         <g>
-          <circle r="4" fill="#a855f7" filter="drop-shadow(0 0 6px rgba(168,85,247,0.9))">
-            <animateMotion path="M 512,250 L 704,250" dur="1.8s" repeatCount="indefinite" />
-          </circle>
+          {!reduceMotion && (<circle r="4" fill="#a855f7" filter="drop-shadow(0 0 6px rgba(168,85,247,0.9))">
+            {!reduceMotion && (<animateMotion path="M 512,250 L 704,250" dur="1.8s" repeatCount="indefinite" />)}
+          </circle>)}
         </g>
         
         {/* Icons */}
@@ -123,33 +125,33 @@ export function TraceControlPlaneVisual() {
           
           {/* Animated border rotating ring */}
           <circle cx="400" cy="250" r="112" fill="none" stroke="#e67ce4" strokeWidth="1.5" strokeDasharray="351.8" strokeDashoffset="175.9" opacity="0.6">
-            <animateTransform attributeName="transform" type="rotate" from="0 400 250" to="360 400 250" dur="20s" repeatCount="indefinite" />
+            {!reduceMotion && (<animateTransform attributeName="transform" type="rotate" from="0 400 250" to="360 400 250" dur="20s" repeatCount="indefinite" />)}
           </circle>
 
           {/* Curved Text Labels */}
           <text fill="#fafafa" fontSize="10" fontFamily="var(--font-lato)" fontWeight="500" letterSpacing="0.2em" opacity="0.8">
-            <animate attributeName="opacity" values="0.4; 1; 0.4" dur="4s" repeatCount="indefinite" begin="0s" />
+            {!reduceMotion && (<animate attributeName="opacity" values="0.4; 1; 0.4" dur="4s" repeatCount="indefinite" begin="0s" />)}
             <textPath href="#arc-top" startOffset="50%" textAnchor="middle" dominantBaseline="middle">
               ANALYZE
             </textPath>
           </text>
           
           <text fill="#fafafa" fontSize="10" fontFamily="var(--font-lato)" fontWeight="500" letterSpacing="0.2em" opacity="0.8">
-            <animate attributeName="opacity" values="0.4; 1; 0.4" dur="4s" repeatCount="indefinite" begin="1s" />
+            {!reduceMotion && (<animate attributeName="opacity" values="0.4; 1; 0.4" dur="4s" repeatCount="indefinite" begin="1s" />)}
             <textPath href="#arc-right" startOffset="50%" textAnchor="middle" dominantBaseline="middle">
               OPTIMIZE
             </textPath>
           </text>
           
           <text fill="#fafafa" fontSize="10" fontFamily="var(--font-lato)" fontWeight="500" letterSpacing="0.2em" opacity="0.8">
-            <animate attributeName="opacity" values="0.4; 1; 0.4" dur="4s" repeatCount="indefinite" begin="2s" />
+            {!reduceMotion && (<animate attributeName="opacity" values="0.4; 1; 0.4" dur="4s" repeatCount="indefinite" begin="2s" />)}
             <textPath href="#arc-bottom" startOffset="50%" textAnchor="middle" dominantBaseline="middle">
               DELEGATE
             </textPath>
           </text>
           
           <text fill="#fafafa" fontSize="10" fontFamily="var(--font-lato)" fontWeight="500" letterSpacing="0.2em" opacity="0.8">
-            <animate attributeName="opacity" values="0.4; 1; 0.4" dur="4s" repeatCount="indefinite" begin="3s" />
+            {!reduceMotion && (<animate attributeName="opacity" values="0.4; 1; 0.4" dur="4s" repeatCount="indefinite" begin="3s" />)}
             <textPath href="#arc-left" startOffset="50%" textAnchor="middle" dominantBaseline="middle">
               SHAPE
             </textPath>

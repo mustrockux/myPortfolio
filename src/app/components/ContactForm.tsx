@@ -1,5 +1,6 @@
+import { usePortfolioReducedMotion } from '../hooks/usePortfolioReducedMotion';
 import { PortfolioActionButton } from './PortfolioActions';
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { X, Send, Loader2, CheckCircle } from "lucide-react";
 import { useLayoutEffect, useRef, useState } from "react";
 import { CONTACT_LABEL } from "../../seo/config";
@@ -21,7 +22,7 @@ export function ContactForm({ isOpen, onClose }: ContactFormProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const successRef = useRef<HTMLParagraphElement>(null);
   const attempt = useRef(0);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePortfolioReducedMotion();
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current;

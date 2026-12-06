@@ -49,7 +49,7 @@ export function BlogPost({ post }: BlogPostProps) {
           transition={{ duration: 0.8, delay: 0.3 }}
           className="mb-12"
         >
-          <h1 className="portfolio-display-heading mb-4 sm:text-6xl">
+          <h1 className="portfolio-display-heading mb-4">
             {post.title}
           </h1>
 

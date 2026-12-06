@@ -30,18 +30,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   const y = useTransform(scrollYProgress, [0, 1], [50, -50]);
   const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0.6, 1, 1, 0.6]);
 
-  // Define color schemes for Chronosphere projects
-  const getChronosphereAccentColor = (title: string) => {
-    if (title.includes("Distributed Tracing")) return "#22c55e"; // Green for tracing
-    if (title.includes("Differential Diagnosis")) return "#22c55e"; // Green for diagnosis
-    if (title.includes("Alert Deciphering")) return "#3b82f6"; // Blue for alerts
-    if (title.includes("Comments")) return "#a855f7"; // Purple for collaboration
-    return "#22c55e";
-  };
-
   const isChronosphereProject = (client: string) => client === "Chronosphere";
-
-  const isFullBleed = (title: string) => title.includes("Alert Deciphering");
 
   const isDarkMode = (client: string) => client === "VMware";
 
@@ -143,8 +132,6 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             <ChronosphereThumbnail
               src={project.coverImage}
               alt={project.title}
-              accentColor={getChronosphereAccentColor(project.title)}
-              fullBleed={isFullBleed(project.title)}
               zoom={getZoomLevel(project.title)}
               brightness={getBrightness(project.title)}
               objectPosition={getObjectPosition(project.title)}

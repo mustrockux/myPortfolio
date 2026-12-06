@@ -1,16 +1,18 @@
 import { motion } from 'motion/react';
+import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 
-import { IDEAS_LABEL } from '../../seo/config';
+import { IDEAS_LABEL, ideasPostPath } from '../../seo/config';
 import type { BlogPostMeta } from '../../data/blogPosts';
 import { IdeasTag } from './IdeasTag';
 
+const PostLink = motion.create(Link);
+
 interface BlogListProps {
   posts: BlogPostMeta[];
-  onPostClick: (post: BlogPostMeta) => void;
 }
 
-export function BlogList({ posts, onPostClick }: BlogListProps) {
+export function BlogList({ posts }: BlogListProps) {
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -38,12 +40,12 @@ export function BlogList({ posts, onPostClick }: BlogListProps) {
         {/* Post Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {posts.map((post, index) => (
-            <motion.button
+            <PostLink
               key={post.id}
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 + index * 0.1 }}
-              onClick={() => onPostClick(post)}
+              to={ideasPostPath(post)}
               className="text-left group border border-border p-8 hover:border-brand-accent-readable transition-all duration-300 flex flex-col gap-4"
               style={{ borderRadius: '2px' }}
             >
@@ -79,7 +81,7 @@ export function BlogList({ posts, onPostClick }: BlogListProps) {
                   className="text-muted-foreground group-hover:text-brand-accent-readable group-hover:translate-x-1 transition-all duration-300"
                 />
               </div>
-            </motion.button>
+            </PostLink>
           ))}
         </div>
       </div>

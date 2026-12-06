@@ -4,8 +4,6 @@ import { ImageWithFallback } from "./figma/ImageWithFallback";
 interface ChronosphereThumbnailProps {
   src: string;
   alt: string;
-  accentColor?: string;
-  fullBleed?: boolean;
   zoom?: number;
   brightness?: number;
   objectPosition?: string;
@@ -14,8 +12,6 @@ interface ChronosphereThumbnailProps {
 export function ChronosphereThumbnail({ 
   src, 
   alt,
-  accentColor = "#22c55e",
-  fullBleed = false,
   zoom = 1,
   brightness = 1.15,
   objectPosition = "top"

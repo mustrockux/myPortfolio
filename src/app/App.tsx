@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useLayoutEffect, Fragment } from 'react';
+import { useCallback, useState, useRef, useEffect, useLayoutEffect, Fragment } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import type { MouseEvent as ReactMouseEvent } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
@@ -55,7 +55,11 @@ export default function App() {
   const location = useLocation();
   const reduceMotion = useReducedMotion();
 
-  const [hoveredNavItem, setHoveredNavItem] = useState<string | null>(null);
+  const [hover, setHover] = useState<{ item: string; entry: string } | null>(null);
+  const hoveredNavItem = hover?.entry === location.key ? hover.item : null;
+  const setHoveredNavItem = useCallback((item: string | null) => {
+    setHover(item ? { item, entry: location.key } : null);
+  }, [location.key]);
   const [showComingSoon, setShowComingSoon] = useState(false);
   const [showContactForm, setShowContactForm] = useState(false);
   const [selectedFilters, setSelectedFilters] = useState<string[]>([]);
@@ -63,6 +67,8 @@ export default function App() {
   const [menuDocked, setMenuDocked] = useState(false);
   const [activeLandingSection, setActiveLandingSection] = useState<LandingSection | null>(null);
   const headerRef = useRef<HTMLElement>(null);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
+  const mobileNavRef = useRef<HTMLElement>(null);
   const menuSlotRef = useRef<HTMLDivElement>(null);
   const dockingRef = useRef(false);
   const menuFocus = useRef<string | null>(null);
@@ -161,7 +167,7 @@ export default function App() {
       resize.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [showHomeHero]);
+  }, [showHomeHero, setHoveredNavItem]);
 
   useLayoutEffect(() => {
     const id = menuFocus.current;
@@ -178,25 +184,42 @@ export default function App() {
     }
   }, [path, showDetailPage]);
 
-  // Hovered section icons must not persist after leaving (mouseLeave
-  // often does not fire when the secondary nav unmounts on navigation).
   useEffect(() => {
-    setHoveredNavItem(null);
-  }, [path]);
+    if (!mobileMenuOpen) return;
+    const nav = mobileNavRef.current;
+    nav?.querySelector('a')?.focus({ preventScroll: true });
+    const desktop = window.matchMedia('(min-width: 768px)');
+    const closeOnDesktop = () => {
+      if (desktop.matches) setMobileMenuOpen(false);
+    };
+    const handleMenuKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setMobileMenuOpen(false);
+        menuToggleRef.current?.focus();
+      }
+    };
+    desktop.addEventListener('change', closeOnDesktop);
+    window.addEventListener('keydown', handleMenuKey);
+    return () => {
+      desktop.removeEventListener('change', closeOnDesktop);
+      window.removeEventListener('keydown', handleMenuKey);
+    };
+  }, [mobileMenuOpen]);
 
   const goHomeTop = () => {
     setHoveredNavItem(null);
     navigate('/');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'instant' : 'smooth' });
   };
 
-  const scrollToSection = (id: string) => {
+  const scrollToSection = useCallback((id: string) => {
     const element = document.getElementById(id);
     if (!element) return;
     const navOffset = (headerRef.current?.offsetHeight ?? 88) + 16;
     const y = element.getBoundingClientRect().top + window.scrollY - navOffset;
     window.scrollTo({ top: y, behavior: reduceMotion ? 'instant' : 'smooth' });
-  };
+  }, [reduceMotion]);
 
   const activateMenuLink = (event: ReactMouseEvent<HTMLAnchorElement>, href: string) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -219,7 +242,7 @@ export default function App() {
     if (!id) return;
     const timer = window.setTimeout(() => scrollToSection(id), 80);
     return () => window.clearTimeout(timer);
-  }, [path, showHomeHero, location.hash]);
+  }, [path, showHomeHero, location.hash, scrollToSection]);
 
   const filterCategories = [
     "AI-Workflow",
@@ -278,10 +301,7 @@ export default function App() {
       <AnimatePresence>
         {showIdeas && !selectedPost && (
           <div id="portfolio-ideas-scroll" className="fixed inset-0 bg-background z-[80] overflow-y-auto">
-            <BlogList
-              posts={blogPosts}
-              onPostClick={(post) => navigate(ideasPostPath(post))}
-            />
+            <BlogList posts={blogPosts} />
           </div>
         )}
       </AnimatePresence>
@@ -290,9 +310,9 @@ export default function App() {
       <motion.header
         ref={headerRef}
         id="portfolio-header"
-        initial={{ opacity: 0 }}
+        initial={reduceMotion ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 0.2 }}
+        transition={reduceMotion ? { duration: 0 } : { duration: 1, delay: 0.2 }}
         className="fixed top-0 left-0 right-0 z-[110] bg-background border-b border-border/40"
         style={{ fontFamily: 'var(--font-lato)' }}
       >
@@ -301,8 +321,9 @@ export default function App() {
             href="/"
             whileHover={{ color: 'var(--brand-accent-readable)' }}
             className="group/header-brand relative flex cursor-pointer items-center gap-2 transition-colors duration-100"
-            onClick={(e) => {
-              e.preventDefault();
+            onClick={(event) => {
+              if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
               goHomeTop();
             }}
           >
@@ -313,11 +334,15 @@ export default function App() {
               height={28}
               className="h-7 w-6 shrink-0 object-contain grayscale transition-[filter] duration-200 group-hover/header-brand:grayscale-0 group-focus-visible/header-brand:grayscale-0 motion-reduce:transition-none"
             />
-            <span
-              className="tracking-[0.1em]"
-              style={{ fontWeight: 900, fontSize: '12px' }}
-            >
-              ROXANNE MUSTAFA
+            <span className="flex flex-col">
+              <span className="text-xs font-black tracking-[0.1em]">
+                ROXANNE MUSTAFA
+              </span>
+              {showHomeHero && (
+                <span className="hidden whitespace-nowrap text-[11px] font-bold uppercase leading-4 tracking-[0.1em] text-muted-foreground xl:inline" data-header-tagline="wide">
+                  Product Designer &amp; Creative Leader
+                </span>
+              )}
             </span>
             <AnimatePresence initial={false}>
               {showHomeHero && !menuDocked && (
@@ -326,7 +351,8 @@ export default function App() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0, y: reduceMotion ? 0 : -4 }}
                   transition={{ duration: reduceMotion ? 0 : 0.14 }}
-                  className="pointer-events-none absolute left-full ml-3 hidden whitespace-nowrap text-xs font-black uppercase tracking-[0.1em] text-muted-foreground sm:inline"
+                  className="pointer-events-none absolute left-full ml-3 hidden whitespace-nowrap text-xs font-black uppercase tracking-[0.1em] text-muted-foreground sm:inline xl:hidden"
+                  data-header-tagline="inline"
                 >
                   Product Designer &amp; Creative Leader
                 </motion.span>
@@ -359,6 +385,7 @@ export default function App() {
           <div className="flex gap-3 items-center">
             {/* Hamburger Menu Button - Visible on md and below */}
             <motion.button
+              ref={menuToggleRef}
               whileHover={{ opacity: 0.5 }}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="md:hidden w-9 h-9 rounded-full border-2 border-foreground flex flex-col items-center justify-center gap-[6px] transition-all duration-100 p-2"
@@ -378,7 +405,10 @@ export default function App() {
               />
             </motion.button>
 
-            <SocialLinks onEmail={() => setShowContactForm(true)} />
+            <SocialLinks onEmail={() => {
+              setMobileMenuOpen(false);
+              setShowContactForm(true);
+            }} />
           </div>
         </div>
       </motion.header>
@@ -390,9 +420,12 @@ export default function App() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: reduceMotion ? 0 : 0.3 }}
             className="fixed inset-0 z-[105] md:hidden"
-            onClick={() => setMobileMenuOpen(false)}
+            onClick={() => {
+              setMobileMenuOpen(false);
+              menuToggleRef.current?.focus();
+            }}
           >
             {/* Backdrop */}
             <motion.div
@@ -404,14 +437,14 @@ export default function App() {
 
             {/* Menu Content */}
             <motion.div
-              initial={{ x: '100%' }}
+              initial={reduceMotion ? false : { x: '100%' }}
               animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ type: 'spring', damping: 30, stiffness: 300 }}
+              exit={reduceMotion ? { opacity: 0 } : { x: '100%' }}
+              transition={reduceMotion ? { duration: 0 } : { type: 'spring', damping: 30, stiffness: 300 }}
               className="absolute right-0 top-[88px] bottom-0 w-[85%] max-w-[400px] bg-background border-l border-border/40 shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <nav id="portfolio-menu-mobile" aria-label="Portfolio menu" className="flex h-full flex-col gap-6 overflow-y-auto p-8" style={{ fontFamily: 'var(--font-lato)' }}>
+              <nav ref={mobileNavRef} id="portfolio-menu-mobile" aria-label="Portfolio menu" className="flex h-full flex-col gap-6 overflow-y-auto p-8" style={{ fontFamily: 'var(--font-lato)' }}>
                 {MENU_ITEMS.map(({ id, label, href }) => (
                   <motion.a
                     key={id}

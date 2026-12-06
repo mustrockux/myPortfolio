@@ -1,5 +1,6 @@
+import { usePortfolioReducedMotion } from '../hooks/usePortfolioReducedMotion';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 
 const MotionLink = motion.create(Link);
@@ -12,7 +13,7 @@ type PortfolioDirectionLinkProps = {
 };
 
 function PortfolioDirectionLink({ to, label, className = '', animateEntrance = true, direction }: PortfolioDirectionLinkProps & { direction: 'back' | 'next' }) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePortfolioReducedMotion();
   const enter = animateEntrance && !reduceMotion;
   const forward = direction === 'next';
   const Icon = forward ? ArrowRight : ArrowLeft;

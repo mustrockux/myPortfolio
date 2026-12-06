@@ -1,20 +1,17 @@
-import { useState, useRef, useEffect, useLayoutEffect, Fragment } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { usePortfolioReducedMotion } from './hooks/usePortfolioReducedMotion';
+import { useCallback, useState, useRef, useEffect, useLayoutEffect, Fragment } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import type { MouseEvent as ReactMouseEvent } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { ProjectGrid } from './components/ProjectGrid';
 import { ProjectDetail } from './components/ProjectDetail';
-import { Resume } from './components/Resume';
+import { BlogList, BlogPost, ProcessPage, Resume, WhatShapesMe } from './SecondaryRoutes';
 import { ComingSoon } from './components/ComingSoon';
 import { SocialLinks } from './components/SocialLinks';
 import { AboutSection } from './components/AboutSection';
 import { MyProcess } from './components/MyProcess';
-import { ProcessPage } from './components/ProcessPage';
-import { WhatShapesMe } from './components/WhatShapesMe';
 import { ContactForm } from './components/ContactForm';
-import { BlogList } from './components/BlogList';
 import { blogPosts } from '../data/blogPosts';
-import { BlogPost } from './components/BlogPost';
 import { projects } from '../data/projects';
 import { Seo } from '../seo/Seo';
 import {
@@ -53,9 +50,13 @@ const navIcons: Record<string, string> = Object.fromEntries(MENU_ITEMS.map(({ id
 export default function App() {
   const navigate = useNavigate();
   const location = useLocation();
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePortfolioReducedMotion();
 
-  const [hoveredNavItem, setHoveredNavItem] = useState<string | null>(null);
+  const [hover, setHover] = useState<{ item: string; entry: string } | null>(null);
+  const hoveredNavItem = hover?.entry === location.key ? hover.item : null;
+  const setHoveredNavItem = useCallback((item: string | null) => {
+    setHover(item ? { item, entry: location.key } : null);
+  }, [location.key]);
   const [showComingSoon, setShowComingSoon] = useState(false);
   const [showContactForm, setShowContactForm] = useState(false);
   const [selectedFilters, setSelectedFilters] = useState<string[]>([]);
@@ -63,6 +64,9 @@ export default function App() {
   const [menuDocked, setMenuDocked] = useState(false);
   const [activeLandingSection, setActiveLandingSection] = useState<LandingSection | null>(null);
   const headerRef = useRef<HTMLElement>(null);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDialogElement>(null);
+  const mainRef = useRef<HTMLElement>(null);
   const menuSlotRef = useRef<HTMLDivElement>(null);
   const dockingRef = useRef(false);
   const menuFocus = useRef<string | null>(null);
@@ -161,7 +165,7 @@ export default function App() {
       resize.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [showHomeHero]);
+  }, [showHomeHero, setHoveredNavItem]);
 
   useLayoutEffect(() => {
     const id = menuFocus.current;
@@ -178,29 +182,49 @@ export default function App() {
     }
   }, [path, showDetailPage]);
 
-  // Hovered section icons must not persist after leaving (mouseLeave
-  // often does not fire when the secondary nav unmounts on navigation).
-  useEffect(() => {
-    setHoveredNavItem(null);
-  }, [path]);
+  useLayoutEffect(() => {
+    const drawer = drawerRef.current;
+    if (!drawer) return;
+    if (mobileMenuOpen && !drawer.open) {
+      drawer.showModal();
+      drawer.querySelector<HTMLAnchorElement>('nav a')?.focus({ preventScroll: true });
+    } else if (!mobileMenuOpen && drawer.open) {
+      drawer.close();
+    }
+    if (!mobileMenuOpen) return;
+    const desktop = window.matchMedia('(min-width: 768px)');
+    const onResize = () => {
+      if (!desktop.matches) return;
+      setMobileMenuOpen(false);
+      requestAnimationFrame(() => headerRef.current?.querySelector<HTMLAnchorElement>('a[href="/"]')?.focus({ preventScroll: true }));
+    };
+    desktop.addEventListener('change', onResize);
+    return () => desktop.removeEventListener('change', onResize);
+  }, [mobileMenuOpen]);
+
+  const dismissMobileMenu = () => {
+    setMobileMenuOpen(false);
+    requestAnimationFrame(() => menuToggleRef.current?.focus({ preventScroll: true }));
+  };
 
   const goHomeTop = () => {
     setHoveredNavItem(null);
     navigate('/');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'instant' : 'smooth' });
   };
 
-  const scrollToSection = (id: string) => {
+  const scrollToSection = useCallback((id: string) => {
     const element = document.getElementById(id);
     if (!element) return;
     const navOffset = (headerRef.current?.offsetHeight ?? 88) + 16;
     const y = element.getBoundingClientRect().top + window.scrollY - navOffset;
     window.scrollTo({ top: y, behavior: reduceMotion ? 'instant' : 'smooth' });
-  };
+  }, [reduceMotion]);
 
   const activateMenuLink = (event: ReactMouseEvent<HTMLAnchorElement>, href: string) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    if (mobileMenuOpen) requestAnimationFrame(() => mainRef.current?.focus({ preventScroll: true }));
     setMobileMenuOpen(false);
     setHoveredNavItem(null);
     if (href.startsWith('/#') && path === '/' && location.hash === href.slice(1)) {
@@ -219,7 +243,7 @@ export default function App() {
     if (!id) return;
     const timer = window.setTimeout(() => scrollToSection(id), 80);
     return () => window.clearTimeout(timer);
-  }, [path, showHomeHero, location.hash]);
+  }, [path, showHomeHero, location.hash, scrollToSection]);
 
   const filterCategories = [
     "AI-Workflow",
@@ -251,6 +275,16 @@ export default function App() {
 
   return (
     <div className={showDetailPage ? "min-h-screen bg-background [overflow-anchor:none]" : "min-h-screen bg-background"}>
+      <a
+        href="#portfolio-main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[115] focus:rounded focus:bg-background focus:px-4 focus:py-3 focus:outline-2 focus:outline-brand-accent-readable"
+        onClick={(event) => {
+          event.preventDefault();
+          mainRef.current?.focus();
+        }}
+      >
+        Skip to main content
+      </a>
       <Seo
         title={pageSeo.title}
         description={pageSeo.description}
@@ -265,34 +299,13 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* Blog Post - Full Screen Overlay */}
-      <AnimatePresence>
-        {selectedPost && (
-          <div className="fixed inset-0 bg-background z-[90] overflow-y-auto">
-            <BlogPost post={selectedPost} />
-          </div>
-        )}
-      </AnimatePresence>
-
-      {/* Blog List - Full Screen Overlay */}
-      <AnimatePresence>
-        {showIdeas && !selectedPost && (
-          <div id="portfolio-ideas-scroll" className="fixed inset-0 bg-background z-[80] overflow-y-auto">
-            <BlogList
-              posts={blogPosts}
-              onPostClick={(post) => navigate(ideasPostPath(post))}
-            />
-          </div>
-        )}
-      </AnimatePresence>
-
       {/* Navigation - Minimal and Clean - Fixed to top */}
       <motion.header
         ref={headerRef}
         id="portfolio-header"
-        initial={{ opacity: 0 }}
+        initial={reduceMotion ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 0.2 }}
+        transition={reduceMotion ? { duration: 0 } : { duration: 1, delay: 0.2 }}
         className="fixed top-0 left-0 right-0 z-[110] bg-background border-b border-border/40"
         style={{ fontFamily: 'var(--font-lato)' }}
       >
@@ -301,8 +314,9 @@ export default function App() {
             href="/"
             whileHover={{ color: 'var(--brand-accent-readable)' }}
             className="group/header-brand relative flex cursor-pointer items-center gap-2 transition-colors duration-100"
-            onClick={(e) => {
-              e.preventDefault();
+            onClick={(event) => {
+              if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
               goHomeTop();
             }}
           >
@@ -313,20 +327,25 @@ export default function App() {
               height={28}
               className="h-7 w-6 shrink-0 object-contain grayscale transition-[filter] duration-200 group-hover/header-brand:grayscale-0 group-focus-visible/header-brand:grayscale-0 motion-reduce:transition-none"
             />
-            <span
-              className="tracking-[0.1em]"
-              style={{ fontWeight: 900, fontSize: '12px' }}
-            >
-              ROXANNE MUSTAFA
+            <span className="flex flex-col">
+              <span className="text-xs font-black tracking-[0.1em]">
+                ROXANNE MUSTAFA
+              </span>
+              {showHomeHero && (
+                <span className="hidden whitespace-nowrap text-[11px] font-bold uppercase leading-4 tracking-[0.1em] text-muted-foreground xl:inline" data-header-tagline="wide">
+                  Product Designer &amp; Creative Leader
+                </span>
+              )}
             </span>
             <AnimatePresence initial={false}>
               {showHomeHero && !menuDocked && (
                 <motion.span
-                  initial={{ opacity: 0 }}
+                  initial={reduceMotion ? false : { opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0, y: reduceMotion ? 0 : -4 }}
                   transition={{ duration: reduceMotion ? 0 : 0.14 }}
-                  className="pointer-events-none absolute left-full ml-3 hidden whitespace-nowrap text-xs font-black uppercase tracking-[0.1em] text-muted-foreground sm:inline"
+                  className="pointer-events-none absolute left-full ml-3 hidden whitespace-nowrap text-xs font-black uppercase tracking-[0.1em] text-muted-foreground sm:inline xl:hidden"
+                  data-header-tagline="inline"
                 >
                   Product Designer &amp; Creative Leader
                 </motion.span>
@@ -359,63 +378,75 @@ export default function App() {
           <div className="flex gap-3 items-center">
             {/* Hamburger Menu Button - Visible on md and below */}
             <motion.button
+              ref={menuToggleRef}
               whileHover={{ opacity: 0.5 }}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="md:hidden w-9 h-9 rounded-full border-2 border-foreground flex flex-col items-center justify-center gap-[6px] transition-all duration-100 p-2"
               aria-label="Menu"
               aria-expanded={mobileMenuOpen}
-              aria-controls={mobileMenuOpen ? "portfolio-menu-mobile" : undefined}
+              aria-haspopup="dialog"
+              aria-controls="portfolio-mobile-drawer"
             >
               <motion.span
                 animate={mobileMenuOpen ? { rotate: 45, y: 7 } : { rotate: 0, y: 0 }}
-                transition={{ duration: 0.2 }}
+                transition={reduceMotion ? { duration: 0 } : { duration: 0.2 }}
                 className="w-full h-[2px] bg-foreground origin-center"
               />
               <motion.span
                 animate={mobileMenuOpen ? { rotate: -45, y: -7 } : { rotate: 0, y: 0 }}
-                transition={{ duration: 0.2 }}
+                transition={reduceMotion ? { duration: 0 } : { duration: 0.2 }}
                 className="w-full h-[2px] bg-foreground origin-center"
               />
             </motion.button>
 
-            <SocialLinks onEmail={() => setShowContactForm(true)} />
+            <SocialLinks onEmail={() => {
+              setMobileMenuOpen(false);
+              setShowContactForm(true);
+            }} />
           </div>
         </div>
       </motion.header>
 
-      {/* Mobile Menu Overlay */}
-      <AnimatePresence>
+      <dialog
+        ref={drawerRef}
+        id="portfolio-mobile-drawer"
+        aria-label="Site menu"
+        onKeyDown={(event) => {
+          if (event.key !== 'Tab') return;
+          const items = event.currentTarget.querySelectorAll<HTMLElement>('button:not([disabled]), a[href]');
+          const first = items[0];
+          const last = items[items.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last?.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first?.focus();
+          }
+        }}
+        onCancel={(event) => {
+          event.preventDefault();
+          dismissMobileMenu();
+        }}
+        className="portfolio-mobile-drawer fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none border-0 bg-transparent p-0 text-foreground backdrop:bg-transparent md:hidden"
+      >
         {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[105] md:hidden"
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            {/* Backdrop */}
+          <>
+            <div aria-hidden="true" onClick={dismissMobileMenu} className="absolute inset-x-0 bottom-0 top-[88px] bg-background/95 backdrop-blur-md" />
+            <button type="button" aria-label="Close menu" onClick={dismissMobileMenu} className="absolute right-4 top-3 flex size-11 items-center justify-center rounded-full border-2 border-foreground bg-background text-lg sm:right-8 sm:top-4">
+              <span aria-hidden="true">×</span>
+            </button>
             <motion.div
-              className="absolute inset-0 bg-background/95 backdrop-blur-md"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-            />
-
-            {/* Menu Content */}
-            <motion.div
-              initial={{ x: '100%' }}
+              initial={reduceMotion ? false : { x: '100%' }}
               animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-              className="absolute right-0 top-[88px] bottom-0 w-[85%] max-w-[400px] bg-background border-l border-border/40 shadow-2xl"
-              onClick={(e) => e.stopPropagation()}
+              transition={reduceMotion ? { duration: 0 } : { type: 'spring', damping: 30, stiffness: 300 }}
+              className="absolute bottom-0 right-0 top-[88px] w-[85%] max-w-[400px] border-l border-border/40 bg-background shadow-2xl"
             >
-              <nav id="portfolio-menu-mobile" aria-label="Portfolio menu" className="flex h-full flex-col gap-6 overflow-y-auto p-8" style={{ fontFamily: 'var(--font-lato)' }}>
+              <nav id="portfolio-menu-mobile" aria-label="Portfolio menu" className="flex h-full flex-col gap-6 overflow-y-auto overscroll-contain p-8" style={{ fontFamily: 'var(--font-lato)' }}>
                 {MENU_ITEMS.map(({ id, label, href }) => (
                   <motion.a
                     key={id}
-                    whileHover={{ x: 8, color: 'var(--brand-accent-readable)' }}
+                    whileHover={{ x: reduceMotion ? 0 : 8, color: 'var(--brand-accent-readable)' }}
                     href={href}
                     aria-current={menuCurrent(id)}
                     className="portfolio-header-link border-b border-border/30 py-3 text-lg font-black tracking-[0.1em] uppercase"
@@ -426,21 +457,40 @@ export default function App() {
                 ))}
               </nav>
             </motion.div>
-          </motion.div>
+          </>
         )}
-      </AnimatePresence>
+      </dialog>
 
       {/* Content wrapper with padding for fixed nav */}
-      <div className={showHomeHero ? "pt-[88px]" : undefined}>
+      <main ref={mainRef} id="portfolio-main" tabIndex={-1} className={showHomeHero ? "pt-[88px] focus:outline-none" : "focus:outline-none"}>
+        {/* Blog Post - Full Screen Overlay */}
+        <AnimatePresence>
+          {selectedPost && (
+            <div className="fixed inset-0 bg-background z-[90] overflow-y-auto">
+              <BlogPost post={selectedPost} />
+            </div>
+          )}
+        </AnimatePresence>
+
+        {/* Blog List - Full Screen Overlay */}
+        <AnimatePresence>
+          {showIdeas && !selectedPost && (
+            <div id="portfolio-ideas-scroll" className="fixed inset-0 bg-background z-[80] overflow-y-auto">
+              <BlogList posts={blogPosts} />
+            </div>
+          )}
+        </AnimatePresence>
+
+
         {/* Hero Section - Stark and Spacious - Hide immediately when project selected */}
         {showHomeHero && (
           <AnimatePresence>
             <motion.section
               key="hero"
-              initial={{ opacity: 0 }}
+              initial={reduceMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.8 }}
+              transition={reduceMotion ? { duration: 0 } : { duration: 0.8 }}
               className="min-h-[calc(100vh-144px)] flex flex-col relative overflow-x-hidden"
             >
               {/* Hero Content - Takes up remaining space */}
@@ -452,13 +502,13 @@ export default function App() {
                 >
                   <div className="relative w-full max-w-[1152px]">
                     <motion.div
-                      initial={{ opacity: 0, scale: 0.8 }}
+                      initial={reduceMotion ? false : { opacity: 0, scale: 0.8 }}
                       animate={{
                         opacity: hoveredNavItem ? 0 : 0.4,
                         scale: 1,
-                        rotate: hoveredNavItem ? 0 : [-1.5, 1.5, -1.5],
+                        rotate: reduceMotion || hoveredNavItem ? 0 : [-1.5, 1.5, -1.5],
                       }}
-                      transition={{
+                      transition={reduceMotion ? { duration: 0 } : {
                         opacity: { duration: 0.6, ease: "easeOut" },
                         scale: { duration: 0.6, ease: "easeOut" },
                         rotate: {
@@ -475,9 +525,9 @@ export default function App() {
                       />
                     </motion.div>
                     <motion.p
-                      initial={{ opacity: 0, y: 12 }}
+                      initial={reduceMotion ? false : { opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 1, delay: 1.8, ease: "easeOut" }}
+                      transition={reduceMotion ? { duration: 0 } : { duration: 1, delay: 1.8, ease: "easeOut" }}
                       className="absolute left-0 right-0 top-full z-10 mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 px-4"
                       style={{
                         fontFamily: "var(--font-lato)",
@@ -509,13 +559,13 @@ export default function App() {
                       key={hoveredNavItem}
                       data-hero-icon={hoveredNavItem}
                       aria-hidden="true"
-                      initial={{ opacity: 0, scale: 0.8 }}
+                      initial={reduceMotion ? false : { opacity: 0, scale: 0.8 }}
                       animate={{
                         opacity: 0.4,
-                        scale: [1, 1.03, 1]
+                        scale: reduceMotion ? 1 : [1, 1.03, 1]
                       }}
-                      exit={{ opacity: 0, scale: 0.8, transition: { duration: 0.25, ease: "easeOut" } }}
-                      transition={{
+                      exit={reduceMotion ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, scale: 0.8, transition: { duration: 0.25, ease: "easeOut" } }}
+                      transition={reduceMotion ? { duration: 0 } : {
                         opacity: { duration: 0.6, ease: "easeOut" },
                         scale: {
                           duration: 4.5,
@@ -540,9 +590,9 @@ export default function App() {
 
                 {/* Identity and tagline */}
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={reduceMotion ? false : { opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 1, delay: 1.4, ease: "easeOut" }}
+                  transition={reduceMotion ? { duration: 0 } : { duration: 1, delay: 1.4, ease: "easeOut" }}
                   className="max-w-5xl mx-auto text-center relative z-10"
                   style={{ marginTop: '-40px' }}
                 >
@@ -589,7 +639,7 @@ export default function App() {
                     <motion.a
                       key={id}
                       whileHover={{ color: 'var(--brand-accent-readable)' }}
-                      transition={{ duration: 0.1 }}
+                      transition={reduceMotion ? { duration: 0 } : { duration: 0.1 }}
                       href={href}
                       data-menu-item={id}
                       aria-current={menuCurrent(id)}
@@ -620,15 +670,15 @@ export default function App() {
           <motion.section
             initial={reduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.6 }}
+            transition={reduceMotion ? { duration: 0 } : { duration: 0.6 }}
             id="work"
             className="py-10 sm:py-12 md:py-16 px-8 md:px-16"
           >
             <div className="max-w-[1800px] mx-auto">
               <motion.div
-                initial={{ opacity: 0 }}
+                initial={reduceMotion ? false : { opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ duration: 0.8, delay: 0.3 }}
+                transition={reduceMotion ? { duration: 0 } : { duration: 0.8, delay: 0.3 }}
                 className="mb-16"
               >
                 <h2 className="portfolio-section-heading">
@@ -638,9 +688,9 @@ export default function App() {
 
               {/* Filter Pills */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.4 }}
+                transition={reduceMotion ? { duration: 0 } : { duration: 0.8, delay: 0.4 }}
                 className="mb-16"
                 style={{ fontFamily: 'var(--font-lato)' }}
               >
@@ -686,17 +736,20 @@ export default function App() {
           <>
             <MyProcess />
             <AboutSection />
-            <footer id="contact" className="border-t border-border px-4 py-8 sm:px-8 md:px-16">
-              <div className="mx-auto flex max-w-[1800px] items-center justify-between gap-4">
-                <p className="text-sm font-bold tracking-[0.08em] uppercase" style={{ fontFamily: 'var(--font-lato)' }}>
-                  Roxanne Mustafa
-                </p>
-                <SocialLinks onEmail={() => setShowContactForm(true)} />
-              </div>
-            </footer>
           </>
         )}
-      </div>
+      </main>
+
+      {showHomeHero && (
+        <footer id="contact" className="border-t border-border px-4 py-8 sm:px-8 md:px-16">
+          <div className="mx-auto flex max-w-[1800px] items-center justify-between gap-4">
+            <p className="text-sm font-bold tracking-[0.08em] uppercase" style={{ fontFamily: 'var(--font-lato)' }}>
+              Roxanne Mustafa
+            </p>
+            <SocialLinks onEmail={() => setShowContactForm(true)} />
+          </div>
+        </footer>
+      )}
 
       {/* Contact Form Modal */}
       <ContactForm isOpen={showContactForm} onClose={() => setShowContactForm(false)} />

@@ -1,11 +1,10 @@
+import { usePortfolioReducedMotion } from '../hooks/usePortfolioReducedMotion';
 import { motion } from "motion/react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 
 interface ChronosphereThumbnailProps {
   src: string;
   alt: string;
-  accentColor?: string;
-  fullBleed?: boolean;
   zoom?: number;
   brightness?: number;
   objectPosition?: string;
@@ -14,19 +13,18 @@ interface ChronosphereThumbnailProps {
 export function ChronosphereThumbnail({ 
   src, 
   alt,
-  accentColor = "#22c55e",
-  fullBleed = false,
   zoom = 1,
   brightness = 1.15,
   objectPosition = "top"
 }: ChronosphereThumbnailProps) {
+  const reduceMotion = usePortfolioReducedMotion();
   return (
     <div className="relative w-full h-full overflow-hidden flex items-center justify-center">
       {/* Main image - floating with no background */}
       <motion.div
         className="w-full h-full flex items-center justify-center"
-        whileHover={{ scale: 1.02, y: -4 }}
-        transition={{ duration: 0.4, ease: "easeOut" }}
+        whileHover={reduceMotion ? undefined : { scale: 1.02, y: -4 }}
+        transition={reduceMotion ? { duration: 0 } : { duration: 0.4, ease: "easeOut" }}
       >
         <ImageWithFallback
           src={src} 

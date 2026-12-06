@@ -1,6 +1,7 @@
 import { ChevronRight } from 'lucide-react';
 import { PortfolioPrimaryLink } from './PortfolioActions';
-import workshopPhoto from 'figma:asset/4e6eb94357a801293b443119ffad6e63bfa909a3.png';
+import workshopPhotoSmall from '../../assets/about-workshop-480.webp';
+import workshopPhoto from '../../assets/about-workshop-960.webp';
 import { ABOUT_LABEL, ABOUT_PATH } from '../../seo/config';
 
 export function AboutSection() {
@@ -13,6 +14,10 @@ export function AboutSection() {
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-20">
           <img
             src={workshopPhoto}
+            srcSet={`${workshopPhotoSmall} 480w, ${workshopPhoto} 960w`}
+            sizes="(max-width: 479px) calc(100vw - 2rem), 448px"
+            width={960}
+            height={1280}
             alt="Roxanne Mustafa discussing design at a workshop"
             loading="lazy"
             decoding="async"

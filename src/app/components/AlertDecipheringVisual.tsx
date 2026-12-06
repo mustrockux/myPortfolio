@@ -1,6 +1,7 @@
-import { motion } from "motion/react";
+import { usePortfolioReducedMotion } from '../hooks/usePortfolioReducedMotion';
 
 export function AlertDecipheringVisual() {
+  const reduceMotion = usePortfolioReducedMotion();
   return (
     <div className="w-full h-full bg-[radial-gradient(ellipse_at_top_right,_#141a29_0%,_#070a12_100%)] flex items-center justify-center overflow-hidden relative">
       <svg width="100%" height="100%" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet">
@@ -40,10 +41,10 @@ export function AlertDecipheringVisual() {
         {/* Sweeping Radar Line */}
         <g transform="translate(400, 250)">
           <line x1="0" y1="0" x2="0" y2="-200" stroke="#60a5fa" strokeWidth="2" opacity="0.8">
-            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="4s" repeatCount="indefinite" />
+            {!reduceMotion && (<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="4s" repeatCount="indefinite" />)}
           </line>
           <path d="M 0 0 L 0 -200 A 200 200 0 0 1 100 -173 Z" fill="#60a5fa" opacity="0.15">
-            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="4s" repeatCount="indefinite" />
+            {!reduceMotion && (<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="4s" repeatCount="indefinite" />)}
           </path>
           
           {/* Radar Circles */}
@@ -56,29 +57,29 @@ export function AlertDecipheringVisual() {
         {/* Alert Node 1 (Critical) */}
         <g transform="translate(480, 150)">
           <circle cx="0" cy="0" r="24" fill="url(#alert-pulse)">
-            <animate attributeName="r" values="12; 32; 12" dur="1.5s" repeatCount="indefinite" />
-            <animate attributeName="opacity" values="1; 0; 1" dur="1.5s" repeatCount="indefinite" />
+            {!reduceMotion && (<animate attributeName="r" values="12; 32; 12" dur="1.5s" repeatCount="indefinite" />)}
+            {!reduceMotion && (<animate attributeName="opacity" values="1; 0; 1" dur="1.5s" repeatCount="indefinite" />)}
           </circle>
           <circle cx="0" cy="0" r="6" fill="#ef4444" filter="url(#glow-red)" />
           <text x="14" y="4" fill="#ef4444" fontSize="10" fontFamily="var(--font-lato)" fontWeight="700" letterSpacing="0.1em">CRITICAL</text>
           
           {/* Deciphering Connection Lines */}
           <path d="M 0 0 L -80 100" stroke="#ef4444" strokeWidth="1.5" strokeDasharray="4 4" opacity="0.6">
-            <animate attributeName="stroke-dashoffset" from="100" to="0" dur="2s" repeatCount="indefinite" />
+            {!reduceMotion && (<animate attributeName="stroke-dashoffset" from="100" to="0" dur="2s" repeatCount="indefinite" />)}
           </path>
         </g>
 
         {/* Alert Node 2 (Warning) */}
         <g transform="translate(250, 200)">
           <circle cx="0" cy="0" r="16" fill="#f59e0b" opacity="0.2">
-            <animate attributeName="r" values="8; 24; 8" dur="2s" repeatCount="indefinite" />
-            <animate attributeName="opacity" values="0.4; 0; 0.4" dur="2s" repeatCount="indefinite" />
+            {!reduceMotion && (<animate attributeName="r" values="8; 24; 8" dur="2s" repeatCount="indefinite" />)}
+            {!reduceMotion && (<animate attributeName="opacity" values="0.4; 0; 0.4" dur="2s" repeatCount="indefinite" />)}
           </circle>
           <circle cx="0" cy="0" r="5" fill="#f59e0b" />
           
           {/* Deciphering Connection Lines */}
           <path d="M 0 0 L 150 50" stroke="#f59e0b" strokeWidth="1.5" strokeDasharray="4 4" opacity="0.4">
-            <animate attributeName="stroke-dashoffset" from="100" to="0" dur="3s" repeatCount="indefinite" />
+            {!reduceMotion && (<animate attributeName="stroke-dashoffset" from="100" to="0" dur="3s" repeatCount="indefinite" />)}
           </path>
         </g>
 
@@ -87,7 +88,7 @@ export function AlertDecipheringVisual() {
           <circle cx="0" cy="0" r="4" fill="#22c55e" opacity="0.8" />
           {/* Deciphering Connection Lines */}
           <path d="M 0 0 L 50 -100" stroke="#22c55e" strokeWidth="1.5" strokeDasharray="4 4" opacity="0.3">
-            <animate attributeName="stroke-dashoffset" from="100" to="0" dur="4s" repeatCount="indefinite" />
+            {!reduceMotion && (<animate attributeName="stroke-dashoffset" from="100" to="0" dur="4s" repeatCount="indefinite" />)}
           </path>
         </g>
 
@@ -95,25 +96,25 @@ export function AlertDecipheringVisual() {
         <g transform="translate(400, 250)">
           {/* Rotating decipher rings */}
           <circle cx="0" cy="0" r="30" fill="none" stroke="#ffffff" strokeWidth="2.5" strokeDasharray="10 10" opacity="0.9">
-            <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="10s" repeatCount="indefinite" />
+            {!reduceMotion && (<animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="10s" repeatCount="indefinite" />)}
           </circle>
           <circle cx="0" cy="0" r="22" fill="none" stroke="#60a5fa" strokeWidth="2.5" strokeDasharray="20 5 5 5" opacity="1">
-            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="8s" repeatCount="indefinite" />
+            {!reduceMotion && (<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="8s" repeatCount="indefinite" />)}
           </circle>
           <circle cx="0" cy="0" r="14" fill="#fafafa" opacity="0.1" />
           
           {/* Center processing dot */}
           <circle cx="0" cy="0" r="4" fill="#fafafa">
-            <animate attributeName="opacity" values="0.4; 1; 0.4" dur="2s" repeatCount="indefinite" />
+            {!reduceMotion && (<animate attributeName="opacity" values="0.4; 1; 0.4" dur="2s" repeatCount="indefinite" />)}
           </circle>
           
           {/* Deciphering text popups */}
           <text x="45" y="4" fill="#fafafa" fontSize="10" fontFamily="var(--font-lato)" fontWeight="700" letterSpacing="0.1em" opacity="0">
-            <animate attributeName="opacity" values="0; 1; 1; 0; 0" keyTimes="0; 0.1; 0.4; 0.5; 1" dur="4s" repeatCount="indefinite" />
+            {!reduceMotion && (<animate attributeName="opacity" values="0; 1; 1; 0; 0" keyTimes="0; 0.1; 0.4; 0.5; 1" dur="4s" repeatCount="indefinite" />)}
             ANALYZING...
           </text>
           <text x="45" y="4" fill="#ef4444" fontSize="10" fontFamily="var(--font-lato)" fontWeight="700" letterSpacing="0.1em" opacity="0">
-            <animate attributeName="opacity" values="0; 0; 0; 1; 1; 0" keyTimes="0; 0.4; 0.5; 0.6; 0.9; 1" dur="4s" repeatCount="indefinite" />
+            {!reduceMotion && (<animate attributeName="opacity" values="0; 0; 0; 1; 1; 0" keyTimes="0; 0.4; 0.5; 0.6; 0.9; 1" dur="4s" repeatCount="indefinite" />)}
             CORRELATING
           </text>
         </g>

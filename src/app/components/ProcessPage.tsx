@@ -7,7 +7,6 @@ import { Lightbulb, Pencil, Zap, Search, Settings, Wrench, Users } from 'lucide-
 export function ProcessPage() {
   const [activePhase, setActivePhase] = useState<number | null>(null);
   const [activeToolCategory, setActiveToolCategory] = useState<string | null>(null);
-  const [activePractice, setActivePractice] = useState<string | null>(null);
 
   const processPhases = [
     {
@@ -88,27 +87,6 @@ export function ProcessPage() {
       category: 'AI Tools',
       icon: Wrench,
       tools: ['LLMs', 'Vibe Design', 'Deep research & Synthesis', 'Agents & Automation', 'Prompting and Evaluation']
-    }
-  ];
-
-  const keyPractices = [
-    {
-      title: 'Brainstorms',
-      icon: Users,
-      color: 'hsl(271, 68%, 69%)',
-      items: ['Research', 'Kickoffs', 'Design Studios', 'Story Mapping']
-    },
-    {
-      title: 'Design Studios',
-      icon: Lightbulb,
-      color: 'hsl(301, 68%, 69%)',
-      items: ['Facilitated Workshops', 'Cross-functional Collaboration', 'Rapid Ideation', 'Concept Validation']
-    },
-    {
-      title: 'Small Releases',
-      icon: Zap,
-      color: 'hsl(211, 68%, 69%)',
-      items: ['Early Access Programs', 'Small Releases', 'User Feedback', 'Iterative Testing']
     }
   ];
 

@@ -1,6 +1,7 @@
-import { motion } from "motion/react";
+import { usePortfolioReducedMotion } from '../hooks/usePortfolioReducedMotion';
 
 export function DeveloperOnboardingVisual() {
+  const reduceMotion = usePortfolioReducedMotion();
   return (
     <div className="w-full h-full bg-[#111111] flex items-center justify-center overflow-hidden relative">
       <svg width="100%" height="100%" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet">
@@ -61,20 +62,20 @@ export function DeveloperOnboardingVisual() {
         {/* The Golden Path (Glowing Overlay) */}
         <path d="M 120 350 C 200 350, 250 150, 350 150 C 450 150, 500 350, 600 350 C 650 350, 680 250, 720 250" 
               fill="none" stroke="url(#path-grad)" strokeWidth="3" strokeLinecap="round" opacity="0.8" filter="url(#glow-blue)">
-          <animate attributeName="stroke-dasharray" values="0 1000; 1000 0" dur="5s" repeatCount="indefinite" />
+          {!reduceMotion && (<animate attributeName="stroke-dasharray" values="0 1000; 1000 0" dur="5s" repeatCount="indefinite" />)}
         </path>
 
         {/* Particles flowing along the path representing learning progress */}
         <g>
-          <circle r="5" fill="#ffffff" filter="drop-shadow(0 0 8px #ffffff)">
-            <animateMotion href="#journey-path" dur="5s" repeatCount="indefinite" begin="0s" />
-          </circle>
-          <circle r="4" fill="#e67ce4" filter="drop-shadow(0 0 6px #e67ce4)">
-            <animateMotion href="#journey-path" dur="5s" repeatCount="indefinite" begin="1.5s" />
-          </circle>
-          <circle r="3" fill="#3b82f6" filter="drop-shadow(0 0 6px #3b82f6)">
-            <animateMotion href="#journey-path" dur="5s" repeatCount="indefinite" begin="3s" />
-          </circle>
+          {!reduceMotion && (<circle r="5" fill="#ffffff" filter="drop-shadow(0 0 8px #ffffff)">
+            {!reduceMotion && (<animateMotion href="#journey-path" dur="5s" repeatCount="indefinite" begin="0s" />)}
+          </circle>)}
+          {!reduceMotion && (<circle r="4" fill="#e67ce4" filter="drop-shadow(0 0 6px #e67ce4)">
+            {!reduceMotion && (<animateMotion href="#journey-path" dur="5s" repeatCount="indefinite" begin="1.5s" />)}
+          </circle>)}
+          {!reduceMotion && (<circle r="3" fill="#3b82f6" filter="drop-shadow(0 0 6px #3b82f6)">
+            {!reduceMotion && (<animateMotion href="#journey-path" dur="5s" repeatCount="indefinite" begin="3s" />)}
+          </circle>)}
         </g>
 
         {/* Nodes / Checkpoints */}
@@ -83,8 +84,8 @@ export function DeveloperOnboardingVisual() {
         <g transform="translate(120, 350)">
           {/* Pulsing ring */}
           <circle r="24" fill="none" stroke="#e67ce4" strokeWidth="2" opacity="0.6">
-            <animate attributeName="r" values="20; 35; 20" dur="3s" repeatCount="indefinite" />
-            <animate attributeName="opacity" values="0.6; 0; 0.6" dur="3s" repeatCount="indefinite" />
+            {!reduceMotion && (<animate attributeName="r" values="20; 35; 20" dur="3s" repeatCount="indefinite" />)}
+            {!reduceMotion && (<animate attributeName="opacity" values="0.6; 0; 0.6" dur="3s" repeatCount="indefinite" />)}
           </circle>
           <circle r="20" fill="#1a1a1a" stroke="#e67ce4" strokeWidth="2.5" filter="url(#glow-pink)" />
           {/* User Icon */}
@@ -107,7 +108,7 @@ export function DeveloperOnboardingVisual() {
           
           {/* Floating UI tooltips to show progressive disclosure */}
           <g transform="translate(-80, -20)" opacity="0">
-            <animate attributeName="opacity" values="0; 1; 1; 0" keyTimes="0; 0.2; 0.8; 1" dur="5s" begin="1s" repeatCount="indefinite" />
+            {!reduceMotion && (<animate attributeName="opacity" values="0; 1; 1; 0" keyTimes="0; 0.2; 0.8; 1" dur="5s" begin="1s" repeatCount="indefinite" />)}
             <rect x="0" y="0" width="60" height="20" rx="4" fill="#3b82f6" fillOpacity="0.2" stroke="#3b82f6" strokeWidth="1" />
             <line x1="10" y1="10" x2="50" y2="10" stroke="#fafafa" strokeWidth="2" strokeOpacity="0.5" strokeLinecap="round" />
           </g>
@@ -124,7 +125,7 @@ export function DeveloperOnboardingVisual() {
           <text x="0" y="45" fill="#a855f7" fontSize="10" fontFamily="var(--font-lato)" textAnchor="middle" letterSpacing="0.1em" fontWeight="bold">ONBOARD</text>
 
           <g transform="translate(30, -15)" opacity="0">
-            <animate attributeName="opacity" values="0; 1; 1; 0" keyTimes="0; 0.2; 0.8; 1" dur="5s" begin="2.5s" repeatCount="indefinite" />
+            {!reduceMotion && (<animate attributeName="opacity" values="0; 1; 1; 0" keyTimes="0; 0.2; 0.8; 1" dur="5s" begin="2.5s" repeatCount="indefinite" />)}
             <rect x="0" y="0" width="50" height="20" rx="4" fill="#a855f7" fillOpacity="0.2" stroke="#a855f7" strokeWidth="1" />
             <line x1="10" y1="10" x2="40" y2="10" stroke="#fafafa" strokeWidth="2" strokeOpacity="0.5" strokeLinecap="round" />
           </g>
@@ -134,8 +135,8 @@ export function DeveloperOnboardingVisual() {
         <g transform="translate(720, 250)">
           {/* Pulsing rings of success */}
           <circle r="30" fill="none" stroke="#22c55e" strokeWidth="1.5" opacity="0.4">
-            <animate attributeName="r" values="20; 45" dur="2s" repeatCount="indefinite" />
-            <animate attributeName="opacity" values="0.6; 0" dur="2s" repeatCount="indefinite" />
+            {!reduceMotion && (<animate attributeName="r" values="20; 45" dur="2s" repeatCount="indefinite" />)}
+            {!reduceMotion && (<animate attributeName="opacity" values="0.6; 0" dur="2s" repeatCount="indefinite" />)}
           </circle>
           <circle r="20" fill="#1a1a1a" stroke="#22c55e" strokeWidth="2.5" filter="url(#glow-green)" />
           {/* Chart/Value Icon */}

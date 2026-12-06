@@ -1,3 +1,4 @@
+import { usePortfolioReducedMotion } from '../hooks/usePortfolioReducedMotion';
 import { motion, useScroll, useTransform } from "motion/react";
 import { Link } from "react-router-dom";
 import type { Project } from "../../data/projects";
@@ -19,6 +20,7 @@ interface ProjectGridProps {
 }
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
+  const reduceMotion = usePortfolioReducedMotion();
   const cardRef = useRef<HTMLDivElement>(null);
   
   const { scrollYProgress } = useScroll({
@@ -30,18 +32,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   const y = useTransform(scrollYProgress, [0, 1], [50, -50]);
   const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0.6, 1, 1, 0.6]);
 
-  // Define color schemes for Chronosphere projects
-  const getChronosphereAccentColor = (title: string) => {
-    if (title.includes("Distributed Tracing")) return "#22c55e"; // Green for tracing
-    if (title.includes("Differential Diagnosis")) return "#22c55e"; // Green for diagnosis
-    if (title.includes("Alert Deciphering")) return "#3b82f6"; // Blue for alerts
-    if (title.includes("Comments")) return "#a855f7"; // Purple for collaboration
-    return "#22c55e";
-  };
-
   const isChronosphereProject = (client: string) => client === "Chronosphere";
-
-  const isFullBleed = (title: string) => title.includes("Alert Deciphering");
 
   const isDarkMode = (client: string) => client === "VMware";
 
@@ -67,9 +58,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
     <motion.div
       ref={cardRef}
       id={`project-${project.id}`}
-      initial={{ opacity: 0, y: 60 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 60 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 1, delay: index * 0.15, ease: [0.22, 1, 0.36, 1] }}
+      transition={reduceMotion ? { duration: 0 } : { duration: 1, delay: index * 0.15, ease: [0.22, 1, 0.36, 1] }}
       className="group relative"
     >
       <Link
@@ -104,11 +95,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       {/* Image Container - Photography Focused with Parallax */}
       <motion.div 
         className="relative aspect-[16/9] overflow-hidden bg-transparent flex items-center justify-center"
-        whileHover={{ scale: 0.98 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        whileHover={reduceMotion ? undefined : { scale: 0.98 }}
+        transition={reduceMotion ? { duration: 0 } : { duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       >
         <motion.div
-          style={{ y: project.workPreview ? 0 : y, opacity: project.workPreview ? 1 : opacity, position: 'relative' }}
+          style={{ y: reduceMotion || project.workPreview ? 0 : y, opacity: reduceMotion || project.workPreview ? 1 : opacity, position: 'relative' }}
           className="w-full h-full"
         >
           {project.workPreview ? (
@@ -143,8 +134,6 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             <ChronosphereThumbnail
               src={project.coverImage}
               alt={project.title}
-              accentColor={getChronosphereAccentColor(project.title)}
-              fullBleed={isFullBleed(project.title)}
               zoom={getZoomLevel(project.title)}
               brightness={getBrightness(project.title)}
               objectPosition={getObjectPosition(project.title)}
@@ -152,8 +141,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           ) : (
             <motion.div
               className="w-full h-full flex items-center justify-center"
-              whileHover={{ scale: 1.02, y: -4 }}
-              transition={{ duration: 0.4, ease: "easeOut" }}
+              whileHover={reduceMotion ? undefined : { scale: 1.02, y: -4 }}
+              transition={reduceMotion ? { duration: 0 } : { duration: 0.4, ease: "easeOut" }}
             >
               <ImageWithFallback
                 src={project.coverImage}

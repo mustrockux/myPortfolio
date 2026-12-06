@@ -1,8 +1,6 @@
 import { motion, useScroll, useTransform } from 'motion/react';
 import { useRef } from 'react';
-import { Link } from 'react-router-dom';
-import type { Project } from '../../data/projects';
-import { ABOUT_BIO, ABOUT_PAGE_LABEL, workPath } from '../../seo/config';
+import { ABOUT_BIO, ABOUT_PAGE_LABEL } from '../../seo/config';
 import conferenceImage from 'figma:asset/d231690d168aace877e3590ec36899953d768ba4.png';
 import audioEngineeringImage from 'figma:asset/0179ede01c91262d3f5550b376a8f81b794d6ec9.png';
 import designWorkshopImage from 'figma:asset/ef0510e639a02617380b3548f142a950929c046c.png';
@@ -13,11 +11,7 @@ import photographyImage from 'figma:asset/b71724627bb5524a0a7b7c276879db6974227b
 import { MusicPlayer } from './MusicPlayer';
 import { DetailSectionHeading, DetailSubheading, PortfolioDetailPage } from './PortfolioDetailPage';
 
-interface WhatShapesMeProps {
-  caseStudies: Project[];
-}
-
-export function WhatShapesMe({ caseStudies }: WhatShapesMeProps) {
+export function WhatShapesMe() {
 
   // Refs for parallax images
   const imageRef1 = useRef<HTMLDivElement>(null);
@@ -74,36 +68,13 @@ export function WhatShapesMe({ caseStudies }: WhatShapesMeProps) {
   return (
     <PortfolioDetailPage id="about" label={ABOUT_PAGE_LABEL} labelClassName="portfolio-section-heading" title="Design is the art of creating balance" displayTitle subtitle="How I redesigned my life" divider={false} back={{ to: "/#about", label: "Back to About" }}>
       <div className="max-w-3xl">
-        <section className="mb-12">
-          <div className="mb-12 space-y-6">
-            {ABOUT_BIO.map((paragraph) => (
-              <p
-                key={paragraph}
-                className="portfolio-body-copy text-foreground"
-              >
-                {paragraph}
-              </p>
-            ))}
-          </div>
-
-          <DetailSectionHeading>Selected work</DetailSectionHeading>
-          <ul className="space-y-4">
-            {caseStudies.map((project) => (
-              <li key={project.id}>
-                <Link
-                  to={workPath(project)}
-                  className="portfolio-body-copy text-foreground hover:text-brand-accent-readable transition-colors duration-300"
-                >
-                  {project.title}
-                  <span className="text-muted-foreground">
-                    {' '}
-                    · {project.client}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <div className="mb-12 space-y-6">
+          {ABOUT_BIO.map((paragraph) => (
+            <p key={paragraph} className="portfolio-body-copy text-foreground">
+              {paragraph}
+            </p>
+          ))}
+        </div>
 
         <section aria-labelledby="about-interests">
           <DetailSectionHeading id="about-interests">What shapes me</DetailSectionHeading>

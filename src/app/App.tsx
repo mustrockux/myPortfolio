@@ -15,7 +15,7 @@ import { ContactForm } from './components/ContactForm';
 import { BlogList } from './components/BlogList';
 import { blogPosts } from '../data/blogPosts';
 import { BlogPost } from './components/BlogPost';
-import { featuredCaseStudies, projects, type Project } from '../data/projects';
+import { projects, type Project } from '../data/projects';
 import { Seo } from '../seo/Seo';
 import {
   ABOUT_LABEL,
@@ -635,7 +635,7 @@ export default function App() {
         {/* Standalone pages share the document layout and persistent site header. */}
         {showResume && <Resume />}
         {showProcessPage && <ProcessPage />}
-        {showWhatShapesMe && <WhatShapesMe caseStudies={featuredCaseStudies} />}
+        {showWhatShapesMe && <WhatShapesMe />}
 
         {/* Projects Section */}
         {!showDetailPage && (

@@ -339,8 +339,6 @@ export function htmlFileForPath(pathname: string): string {
   return `${path.replace(/^\//, '')}.html`
 }
 
-export const FEATURED_CASE_STUDY_IDS = [2, 5, 6, 1, 4, 7, 8, 9] as const
-
 export function canonicalUrl(pathname: string): string {
   if (pathname === '/' || pathname === '') {
     return `${SITE_ORIGIN}/`

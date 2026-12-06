@@ -12,7 +12,7 @@ Published reference: [PR #20](https://github.com/mustrockux/myPortfolio/pull/20)
 | Filters and tags | Same 21 px high pill face, Lato Bold 10/15 px, 5% tracking. Work filters use an outlined idle face, Magenta/50 hover, then Magenta/500 fill and cream label when pressed. Work tags are filled with a transparent edge; Ideas tags are outlined. The clickable filter area is 27 px high. |
 | Page entry and project links | Shared 8 rem top offset; Work details use a divider-free Back to Work / Next Project row and align vertically with My Process. Navigation reflects the active page. |
 
-Magenta/100 and the alternate 14 px Ideas heading shown in Figma are explorations, not shipped styles. The duplicate same-value /100 Figma variables were preserved because they may be referenced outside the website guide. The wide-screen header in this review is not part of the published PR #20 baseline: at 1280 px and wider on the landing page the subtitle stays under the name; below 1280 px it retains the compact docked behavior.
+Magenta/100 and the alternate 14 px Ideas heading shown in Figma are explorations, not shipped styles. The duplicate same-value /100 Figma variables were preserved because they may be referenced outside the website guide. The wide-screen header was introduced on the landing page in PR #21. The shared header now uses that same treatment on every route: at 1280 px and wider the subtitle sits under the name. Below 1280 px, docked and detail-page headers stay compact; the undocked landing behavior is unchanged.
 
 ## Cleaned up in this review
 

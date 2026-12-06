@@ -76,6 +76,7 @@ export default function App() {
   const selectedProject = workSegment
     ? (projects.find((p) => p.slug === workSegment || String(p.id) === workSegment) ?? null)
     : null;
+  const nextProject = selectedProject ? projects[(projects.indexOf(selectedProject) + 1) % projects.length] : null;
   const showHomeHero =
     !selectedProject &&
     !showDetailPage &&
@@ -181,15 +182,6 @@ export default function App() {
       }
       projectTopTimer.current = null;
     }, 300);
-  };
-
-  // Handle going to next project
-  const handleNextProject = () => {
-    if (!selectedProject) return;
-    const currentIndex = projects.findIndex(p => p.id === selectedProject.id);
-    const nextProject = projects[(currentIndex + 1) % projects.length];
-    navigate(workPath(nextProject));
-    window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   const scrollToSection = (id: string) => {
@@ -674,11 +666,11 @@ export default function App() {
                   />
                 </div>
               </motion.section>
-            ) : selectedProject ? (
+            ) : selectedProject && nextProject ? (
               <ProjectDetail
                 key={selectedProject.id}
                 project={selectedProject}
-                onNext={handleNextProject}
+                nextHref={workPath(nextProject)}
               />
             ) : null}
           </AnimatePresence>

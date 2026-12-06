@@ -8,10 +8,12 @@ type PortfolioDirectionLinkProps = {
   to: string;
   label: string;
   className?: string;
+  animateEntrance?: boolean;
 };
 
-function PortfolioDirectionLink({ to, label, className = '', direction }: PortfolioDirectionLinkProps & { direction: 'back' | 'next' }) {
+function PortfolioDirectionLink({ to, label, className = '', animateEntrance = true, direction }: PortfolioDirectionLinkProps & { direction: 'back' | 'next' }) {
   const reduceMotion = useReducedMotion();
+  const enter = animateEntrance && !reduceMotion;
   const forward = direction === 'next';
   const Icon = forward ? ArrowRight : ArrowLeft;
   const arrow = (
@@ -25,9 +27,9 @@ function PortfolioDirectionLink({ to, label, className = '', direction }: Portfo
   return (
     <MotionLink
       to={to}
-      initial={reduceMotion ? false : { opacity: 0, x: forward ? 20 : -20 }}
+      initial={enter ? { opacity: 0, x: forward ? 20 : -20 } : false}
       animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: reduceMotion ? 0 : 0.6, delay: reduceMotion ? 0 : 0.2 }}
+      transition={enter ? { duration: 0.6, delay: 0.2 } : { duration: 0 }}
       className={`group flex w-fit items-center gap-2 text-muted-foreground uppercase transition-colors duration-300 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 ${className}`}
       style={{ fontFamily: 'var(--font-lato)', fontSize: '13px', fontWeight: 700, letterSpacing: '0.05em' }}
     >

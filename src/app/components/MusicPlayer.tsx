@@ -35,7 +35,7 @@ const tracks: Track[] = [
   },
   {
     title: "Anti-Alias",
-    subtitle: "Untitled",
+    subtitle: "Flamenco",
     credit: "Lead Guitar, Writer",
     link: "https://on.soundcloud.com/aJ8W3HV8jPeUhYGZe5"
   },

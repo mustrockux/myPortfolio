@@ -1,8 +1,6 @@
 import { motion, useScroll, useTransform } from 'motion/react';
 import { useRef } from 'react';
-import { Link } from 'react-router-dom';
-import type { Project } from '../../data/projects';
-import { ABOUT_BIO, ABOUT_PAGE_LABEL, workPath } from '../../seo/config';
+import { ABOUT_BIO, ABOUT_PAGE_LABEL } from '../../seo/config';
 import conferenceImage from 'figma:asset/d231690d168aace877e3590ec36899953d768ba4.png';
 import audioEngineeringImage from 'figma:asset/0179ede01c91262d3f5550b376a8f81b794d6ec9.png';
 import designWorkshopImage from 'figma:asset/ef0510e639a02617380b3548f142a950929c046c.png';
@@ -11,13 +9,9 @@ import blackAtPivotalImage from 'figma:asset/1a3283812975bd23af5f207fbbf7403ffc4
 import lunaImage from 'figma:asset/02cd229a66b5954de261d79b9af7f820e8815149.png';
 import photographyImage from 'figma:asset/b71724627bb5524a0a7b7c276879db6974227be3.png';
 import { MusicPlayer } from './MusicPlayer';
-import { DetailSectionHeading, DetailSubheading, PortfolioDetailPage } from './PortfolioDetailPage';
+import { DetailSubheading, PortfolioDetailPage } from './PortfolioDetailPage';
 
-interface WhatShapesMeProps {
-  caseStudies: Project[];
-}
-
-export function WhatShapesMe({ caseStudies }: WhatShapesMeProps) {
+export function WhatShapesMe() {
 
   // Refs for parallax images
   const imageRef1 = useRef<HTMLDivElement>(null);
@@ -74,42 +68,18 @@ export function WhatShapesMe({ caseStudies }: WhatShapesMeProps) {
   return (
     <PortfolioDetailPage id="about" label={ABOUT_PAGE_LABEL} labelClassName="portfolio-section-heading" title="Design is the art of creating balance" displayTitle subtitle="How I redesigned my life" divider={false} back={{ to: "/#about", label: "Back to About" }}>
       <div className="max-w-3xl">
-        <section className="mb-12">
-          <div className="mb-12 space-y-6">
-            {ABOUT_BIO.map((paragraph) => (
-              <p
-                key={paragraph}
-                className="portfolio-body-copy text-foreground"
-              >
-                {paragraph}
-              </p>
-            ))}
-          </div>
+        <div className="mb-12 space-y-6">
+          {ABOUT_BIO.map((paragraph) => (
+            <p key={paragraph} className="portfolio-body-copy text-foreground">
+              {paragraph}
+            </p>
+          ))}
+        </div>
 
-          <DetailSectionHeading>Selected work</DetailSectionHeading>
-          <ul className="space-y-4">
-            {caseStudies.map((project) => (
-              <li key={project.id}>
-                <Link
-                  to={workPath(project)}
-                  className="portfolio-body-copy text-foreground hover:text-brand-accent-readable transition-colors duration-300"
-                >
-                  {project.title}
-                  <span className="text-muted-foreground">
-                    {' '}
-                    · {project.client}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section aria-labelledby="about-interests">
-          <DetailSectionHeading id="about-interests">What shapes me</DetailSectionHeading>
+        <div>
           {/* Section 1: Music, Production, and Creative Craft */}
           <section className="mb-12">
-            <div className="mb-5"><DetailSubheading>Music, Production, and Creative Craft</DetailSubheading></div>
+            <div className="mb-5"><DetailSubheading as="h2">Music, Production, and Creative Craft</DetailSubheading></div>
 
             {/* Audio Engineering Image */}
             <div ref={imageRef1} className="relative overflow-hidden mb-8 max-w-2xl">
@@ -145,7 +115,7 @@ export function WhatShapesMe({ caseStudies }: WhatShapesMeProps) {
 
           {/* Section 2: A Shift towards Systems and Design */}
           <section className="mb-12">
-            <div className="mb-5"><DetailSubheading>A Shift towards Systems and Design</DetailSubheading></div>
+            <div className="mb-5"><DetailSubheading as="h2">A Shift towards Systems and Design</DetailSubheading></div>
 
             {/* Design Workshop Image */}
             <div ref={imageRef2} className="relative overflow-hidden mb-8 max-w-2xl">
@@ -181,7 +151,7 @@ export function WhatShapesMe({ caseStudies }: WhatShapesMeProps) {
 
           {/* Section 3: Perspective Through Travel and Experience */}
           <section className="mb-12">
-            <div className="mb-5"><DetailSubheading>Perspective Through Travel and Experience</DetailSubheading></div>
+            <div className="mb-5"><DetailSubheading as="h2">Perspective Through Travel and Experience</DetailSubheading></div>
 
             {/* Photography Website Image */}
             <div ref={imageRef3} className="relative overflow-hidden mb-8 max-w-2xl">
@@ -217,7 +187,7 @@ export function WhatShapesMe({ caseStudies }: WhatShapesMeProps) {
 
           {/* Section 4: Design as a Way of Thinking */}
           <section className="mb-12">
-            <div className="mb-5"><DetailSubheading>Design as a Way of Thinking</DetailSubheading></div>
+            <div className="mb-5"><DetailSubheading as="h2">Design as a Way of Thinking</DetailSubheading></div>
 
             {/* Kids at Pivotal Image */}
             <div ref={imageRef4} className="relative overflow-hidden mb-8 max-w-2xl">
@@ -248,7 +218,7 @@ export function WhatShapesMe({ caseStudies }: WhatShapesMeProps) {
 
           {/* Section 5: Community, Responsibility, and Place */}
           <section className="mb-12">
-            <div className="mb-5"><DetailSubheading>Community, Responsibility, and Place</DetailSubheading></div>
+            <div className="mb-5"><DetailSubheading as="h2">Community, Responsibility, and Place</DetailSubheading></div>
 
             {/* Black at Pivotal Image */}
             <div ref={imageRef5} className="relative overflow-hidden mb-8 max-w-2xl">
@@ -303,7 +273,7 @@ export function WhatShapesMe({ caseStudies }: WhatShapesMeProps) {
 
           {/* Section 6: And Life, Too */}
           <section className="mb-16">
-            <div className="mb-5"><DetailSubheading>And Life, Too</DetailSubheading></div>
+            <div className="mb-5"><DetailSubheading as="h2">And Life, Too</DetailSubheading></div>
 
             {/* Luna Image */}
             <div ref={imageRef7} className="relative overflow-hidden mb-8 max-w-2xl">
@@ -332,7 +302,7 @@ export function WhatShapesMe({ caseStudies }: WhatShapesMeProps) {
             </div>
           </section>
 
-        </section>
+        </div>
 
         {/* Closing */}
         <p

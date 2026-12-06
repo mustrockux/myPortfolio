@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import type { Project } from "../../data/projects";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { DistributedTracingVisual } from "./DistributedTracingVisual";
@@ -16,48 +16,35 @@ interface ProjectDetailProps {
   nextHref: string;
 }
 
-export function ProjectDetail({ project, nextHref }: ProjectDetailProps) {
+function ProjectNavigation({ nextHref, position }: { nextHref: string; position: 'top' | 'bottom' }) {
+  const isTop = position === 'top';
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.4 }}
-      className="fixed inset-0 bg-background z-[100] overflow-y-auto"
+    <nav
+      aria-label={isTop ? 'Project navigation' : 'Project navigation footer'}
+      className={`flex flex-wrap items-center justify-between gap-x-2 gap-y-3 sm:gap-x-4 ${isTop ? 'mb-16' : 'mt-32'}`}
     >
+      <PortfolioBackLink to="/#work" label="Back to Work" animateEntrance={false} />
+      <PortfolioNextLink to={nextHref} label="Next Project" animateEntrance={false} className="ml-auto" />
+    </nav>
+  );
+}
+
+export function ProjectDetail({ project, nextHref }: ProjectDetailProps) {
+  const reduceMotion = useReducedMotion();
+  return (
+    <div className="fixed inset-0 bg-background z-[100] overflow-y-auto">
       {/* Content */}
-      <div className="portfolio-page-start max-w-[1800px] mx-auto px-8 pb-24 md:px-16 md:pb-32">
+      <div className="portfolio-page-start max-w-[1800px] mx-auto px-6 pb-24 sm:px-8 md:px-16 md:pb-32">
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          initial={reduceMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: reduceMotion ? 0 : 0.2, ease: 'easeOut' }}
         >
-          {/* Top Navigation - Duplicate */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="mb-16 pb-8 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-6"
-          >
-            <PortfolioBackLink to="/#work" label="Back to Work" />
-            <PortfolioNextLink to={nextHref} label="Next Project" className="self-end sm:ml-auto sm:self-auto" />
-          </motion.div>
+          <ProjectNavigation nextHref={nextHref} position="top" />
 
-          {/* WORK H2 Header */}
-          <h2 className="portfolio-section-heading mb-6">
-            WORK
-          </h2>
+          <p className="portfolio-section-heading">Work</p>
 
-          {/* Project Title */}
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="portfolio-display-heading mb-3 sm:text-6xl"
-          >
-            {project.title}
-          </motion.h1>
+          <h1 className="portfolio-display-heading mt-2 mb-3">{project.title}</h1>
 
           {/* Project Meta */}
           <div className="mb-8">
@@ -184,18 +171,9 @@ export function ProjectDetail({ project, nextHref }: ProjectDetailProps) {
             </p>
           </motion.div>
 
-          {/* Bottom Navigation */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
-            className="mt-32 pt-8 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-6"
-          >
-            <PortfolioBackLink to="/#work" label="Back to Work" />
-            <PortfolioNextLink to={nextHref} label="Next Project" className="self-end sm:ml-auto sm:self-auto" />
-          </motion.div>
+          <ProjectNavigation nextHref={nextHref} position="bottom" />
         </motion.div>
       </div>
-    </motion.div>
+    </div>
   );
 }

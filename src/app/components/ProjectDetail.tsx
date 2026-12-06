@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { ArrowRight, ArrowLeft, X } from "lucide-react";
+import { ArrowRight, ArrowLeft } from "lucide-react";
 import type { Project } from "../../data/projects";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { DistributedTracingVisual } from "./DistributedTracingVisual";
@@ -26,17 +26,6 @@ export function ProjectDetail({ project, onClose, onNext }: ProjectDetailProps) 
       transition={{ duration: 0.4 }}
       className="fixed inset-0 bg-background z-[100] overflow-y-auto"
     >
-      {/* Close Button */}
-      <motion.button
-        onClick={onClose}
-        className="fixed top-[var(--portfolio-page-top)] right-8 md:right-16 w-12 h-12 rounded-full border-2 border-foreground flex items-center justify-center z-50 hover:border-brand-accent-readable hover:text-brand-accent-readable transition-all duration-300"
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.95 }}
-        aria-label="Close"
-      >
-        <X size={20} />
-      </motion.button>
-
       {/* Content */}
       <div className="portfolio-page-start max-w-[1800px] mx-auto px-8 pb-24 md:px-16 md:pb-32">
         <motion.div
@@ -49,7 +38,7 @@ export function ProjectDetail({ project, onClose, onNext }: ProjectDetailProps) 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="mb-16 pb-8 pr-16 border-b border-border flex flex-col sm:flex-row justify-between gap-6"
+            className="mb-16 pb-8 border-b border-border flex flex-col sm:flex-row justify-between gap-6"
           >
             <button
               onClick={onClose}

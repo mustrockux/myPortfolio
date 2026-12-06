@@ -187,9 +187,10 @@ export default function App() {
       window.clearTimeout(projectTopTimer.current);
       projectTopTimer.current = null;
     }
-    const spot = returnStack.current.pop() ?? { pathname: '/', hash: '', scrollY: 0 };
-    pendingRestore.current = spot;
-    navigate({ pathname: spot.pathname || '/', hash: spot.hash });
+    const spot = returnStack.current.pop();
+    pendingRestore.current = spot ?? null;
+    if (spot) navigate({ pathname: spot.pathname || '/', hash: spot.hash });
+    else navigate('/#work');
   };
 
   const goToIdeasIndex = () => {

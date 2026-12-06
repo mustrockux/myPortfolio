@@ -61,6 +61,10 @@ You don't need permission or a bootcamp to start. Here's what worked for me.
 
 I started this course to prepare for one conversation. I came out of it with a new area I want to keep working in. AI is only as useful as our ability to know when it's right, and designers are good at exactly that kind of question. If you're a designer wondering where your skills fit in AI, start with evals.
 
+## Want to try the course?
+
+It's coming soon.
+
 ## References
 
 - [AI Evals For Engineers & PMs, Hamel Husain and Shreya Shankar](https://maven.com/parlance-labs/evals)

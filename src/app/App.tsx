@@ -102,9 +102,7 @@ export default function App() {
   const brandRef = useRef<HTMLAnchorElement>(null);
   const socialRef = useRef<HTMLDivElement>(null);
   const navGroupMeasureRef = useRef<HTMLDivElement>(null);
-  const navBarMeasureRef = useRef<HTMLDivElement>(null);
   const [navCollapsed, setNavCollapsed] = useState(false);
-  const [menuBarFits, setMenuBarFits] = useState(true);
   const menuToggleRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDialogElement>(null);
   const mainRef = useRef<HTMLElement>(null);
@@ -241,22 +239,16 @@ export default function App() {
     const brand = brandRef.current;
     const social = socialRef.current;
     const links = navGroupMeasureRef.current;
-    const bar = navBarMeasureRef.current;
-    if (!row || !brand || !social || !links || !bar) return;
+    if (!row || !brand || !social || !links) return;
 
+    // One rule for every page: the links show only where the centered header slot can hold them.
     const measure = () => {
       const rowStyle = getComputedStyle(row);
       const rowPad = parseFloat(rowStyle.paddingLeft) + parseFloat(rowStyle.paddingRight);
-      const rowAvailable = row.clientWidth - rowPad - brand.offsetWidth - social.offsetWidth - 48;
-      const rowOverflow = links.offsetWidth > rowAvailable;
-      const barStyle = getComputedStyle(bar);
-      const barPad = parseFloat(barStyle.paddingLeft) + parseFloat(barStyle.paddingRight);
-      const barInner = Math.min(bar.clientWidth - barPad, 1800);
-      const barOverflow = links.offsetWidth > barInner;
-      const tucked = !showHomeHero || menuDocked;
-      const nextCollapsed = tucked ? rowOverflow : barOverflow;
+      const rowHalf = (row.clientWidth - rowPad) / 2;
+      const sideRoom = rowHalf - Math.max(brand.offsetWidth, social.offsetWidth) - 24;
+      const nextCollapsed = links.offsetWidth / 2 > sideRoom;
       setNavCollapsed(nextCollapsed);
-      setMenuBarFits(!barOverflow);
       if (!nextCollapsed && mobileMenuOpen) {
         setMobileMenuOpen(false);
         requestAnimationFrame(() => headerRef.current?.querySelector<HTMLAnchorElement>('a[href="/"]')?.focus({ preventScroll: true }));
@@ -269,10 +261,9 @@ export default function App() {
     observer.observe(brand);
     observer.observe(social);
     observer.observe(links);
-    observer.observe(bar);
     document.fonts?.ready.then(measure);
     return () => observer.disconnect();
-  }, [showHomeHero, menuDocked, mobileMenuOpen]);
+  }, [mobileMenuOpen]);
 
   const dismissMobileMenu = () => {
     setMobileMenuOpen(false);
@@ -288,10 +279,7 @@ export default function App() {
   const scrollToSection = useCallback((id: string) => {
     const element = document.getElementById(id);
     if (!element) return;
-    const header = headerRef.current;
-    const bar = header?.querySelector('#portfolio-menu-header');
-    const barHangs = bar instanceof HTMLElement && getComputedStyle(bar).position === 'absolute';
-    const navOffset = (header?.offsetHeight ?? 88) + (barHangs ? bar.offsetHeight : 0) + 16;
+    const navOffset = (headerRef.current?.offsetHeight ?? 88) + 16;
     const y = element.getBoundingClientRect().top + window.scrollY - navOffset;
     window.scrollTo({ top: y, behavior: reduceMotion ? 'instant' : 'smooth' });
   }, [reduceMotion]);
@@ -385,11 +373,6 @@ export default function App() {
         style={{ fontFamily: 'var(--font-lato)' }}
       >
         <div
-          ref={navBarMeasureRef}
-          aria-hidden="true"
-          className="pointer-events-none invisible absolute inset-x-0 top-0 h-px px-4 md:px-16"
-        />
-        <div
           ref={navGroupMeasureRef}
           aria-hidden="true"
           className={`pointer-events-none invisible absolute top-0 left-0 flex w-max flex-nowrap gap-6 sm:gap-8 md:gap-12 ${MENU_LINK_METRICS}`}
@@ -398,7 +381,7 @@ export default function App() {
             <span key={id}>{label}</span>
           ))}
         </div>
-        <div ref={headerRowRef} className="max-w-[1800px] mx-auto px-4 sm:px-8 md:px-16 py-4 sm:py-6 flex justify-between items-center">
+        <div ref={headerRowRef} className="relative mx-auto flex h-[var(--portfolio-nav-height)] max-w-[1800px] items-center justify-between px-4 sm:px-8 md:px-16">
           <motion.a
             ref={brandRef}
             href="/"
@@ -441,16 +424,18 @@ export default function App() {
             </AnimatePresence>
           </motion.a>
           {(!showHomeHero || menuDocked) && !navCollapsed && (
-            <motion.nav
-              id="portfolio-menu-header"
-              aria-label="Portfolio menu"
-              initial={showHomeHero && !reduceMotion ? { opacity: 0, y: 6 } : false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: showHomeHero && !reduceMotion ? 0.32 : 0, ease: [0.22, 1, 0.36, 1] }}
-              className="flex shrink-0 items-center gap-6 sm:gap-8 md:gap-12"
-            >
-              <PortfolioMenuLinks menuCurrent={menuCurrent} onActivate={activateMenuLink} onHover={setHoveredNavItem} />
-            </motion.nav>
+            <div className="pointer-events-none absolute inset-y-0 left-1/2 flex -translate-x-1/2 items-center">
+              <motion.nav
+                id="portfolio-menu-header"
+                aria-label="Portfolio menu"
+                initial={showHomeHero && !reduceMotion ? { opacity: 0, y: 6 } : false}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: showHomeHero && !reduceMotion ? 0.32 : 0, ease: [0.22, 1, 0.36, 1] }}
+                className="pointer-events-auto flex shrink-0 items-center gap-6 sm:gap-8 md:gap-12"
+              >
+                <PortfolioMenuLinks menuCurrent={menuCurrent} onActivate={activateMenuLink} onHover={setHoveredNavItem} />
+              </motion.nav>
+            </div>
           )}
           <div className="flex shrink-0 gap-3 items-center">
             {navCollapsed && (
@@ -706,12 +691,12 @@ export default function App() {
 
         {/* Section navigation shares its order and destinations with the mobile menu. */}
         {showHomeHero && (
-          <div ref={menuSlotRef} className={menuBarFits ? 'min-h-[69px]' : undefined}>
+          <div ref={menuSlotRef} className={navCollapsed ? undefined : 'h-[calc(var(--portfolio-nav-height)+1px)]'}>
             {!menuDocked && !navCollapsed && (
               <nav
                 id="portfolio-menu"
                 aria-label="Portfolio menu"
-                className="z-40 flex min-h-[69px] items-center border-t border-border/40 bg-background px-4 shadow-sm md:px-16"
+                className="z-40 box-content flex h-[var(--portfolio-nav-height)] items-center border-t border-border/40 bg-background px-4 shadow-sm sm:px-8 md:px-16"
                 style={{ fontFamily: 'var(--font-lato)' }}
               >
                 <div className="mx-auto flex w-full max-w-[1800px] items-center justify-center gap-6 sm:gap-8 md:gap-12">

@@ -31,11 +31,11 @@ export function AboutSection() {
             srcSet={`${workshopPhotoSmall} 480w, ${workshopPhoto} 960w`}
             sizes="(max-width: 1023px) calc(100vw - 2rem), 28rem"
             width={960}
-            height={640}
+            height={800}
             alt="Roxanne Mustafa discussing design at a workshop"
             loading="lazy"
             decoding="async"
-            className="aspect-[3/2] w-full max-w-md rounded-sm object-cover object-[center_48%] lg:col-span-4 lg:col-start-1 lg:row-start-2"
+            className="aspect-[6/5] w-full max-w-md rounded-sm object-cover object-[center_58%] lg:col-span-4 lg:col-start-1 lg:row-start-2 lg:w-[min(28rem,calc(100%+3rem))] lg:max-w-none"
           />
         </div>
       </div>

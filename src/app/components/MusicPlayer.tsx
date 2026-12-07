@@ -68,17 +68,18 @@ export function MusicPlayer() {
           >
             {/* Title Bar */}
             <div className="flex items-center justify-between px-5 py-3 border-b border-foreground/10">
-              <h3
+              <p
                 style={{
                   fontFamily: 'var(--font-lato)',
                   fontSize: '12px',
                   fontWeight: 600,
                   letterSpacing: '0.05em',
-                  textTransform: 'uppercase'
+                  textTransform: 'uppercase',
+                  color: 'var(--subheading-ink)',
                 }}
               >
                 My Music Credits
-              </h3>
+              </p>
               <motion.button
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.95 }}

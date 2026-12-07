@@ -1,5 +1,6 @@
 import { usePortfolioReducedMotion } from '../hooks/usePortfolioReducedMotion';
 import { motion } from "motion/react";
+import { Link } from "react-router-dom";
 import type { Project } from "../../data/projects";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { DistributedTracingVisual } from "./DistributedTracingVisual";
@@ -14,38 +15,53 @@ import { CommentsAndCollaborationVisual } from "./CommentsAndCollaborationVisual
 
 interface ProjectDetailProps {
   project: Project;
+  previousHref?: string;
   nextHref: string;
 }
 
-function ProjectNavigation({ nextHref, position }: { nextHref: string; position: 'top' | 'bottom' }) {
+function ProjectNavigation({ previousHref, nextHref, position }: { previousHref?: string; nextHref: string; position: 'top' | 'bottom' }) {
   const isTop = position === 'top';
   return (
     <nav
       aria-label={isTop ? 'Project navigation' : 'Project navigation footer'}
-      className={`flex flex-wrap items-center justify-between gap-x-2 gap-y-3 sm:gap-x-4 ${isTop ? 'mb-16' : 'mt-32'}`}
+      className={isTop
+        ? 'mb-10 flex min-h-8 items-center justify-between gap-4'
+        : 'mt-32 flex flex-wrap items-center justify-between gap-x-2 gap-y-3 sm:gap-x-4'}
     >
-      <PortfolioBackLink to="/#work" label="Back to Work" animateEntrance={false} />
-      <PortfolioNextLink to={nextHref} label="Next Project" animateEntrance={false} className="ml-auto" />
+      {previousHref ? (
+        <PortfolioBackLink to={previousHref} label="Last Project" animateEntrance={false} />
+      ) : (
+        <span />
+      )}
+      <PortfolioNextLink to={nextHref} label="Next Project" animateEntrance={false} />
     </nav>
   );
 }
 
-export function ProjectDetail({ project, nextHref }: ProjectDetailProps) {
+export function ProjectDetail({ project, previousHref, nextHref }: ProjectDetailProps) {
   const reduceMotion = usePortfolioReducedMotion();
   return (
     <div className="fixed inset-0 bg-background z-[100] overflow-y-auto">
       {/* Content */}
-      <div className="portfolio-page-start max-w-[1800px] mx-auto px-6 pb-24 sm:px-8 md:px-16 md:pb-32">
+      <div className="portfolio-page-start portfolio-second-level">
         <motion.div
           initial={reduceMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: reduceMotion ? 0 : 0.2, ease: 'easeOut' }}
         >
-          <ProjectNavigation nextHref={nextHref} position="top" />
-
-          <p className="portfolio-section-heading">Work</p>
-
-          <h1 className="portfolio-display-heading mt-2 mb-3">{project.title}</h1>
+          <header className="mb-12">
+            <ProjectNavigation previousHref={previousHref} nextHref={nextHref} position="top" />
+            <nav aria-label="Breadcrumb" className="portfolio-section-heading portfolio-breadcrumb">
+              <ol className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                <li>
+                  <Link to="/#work">Home</Link>
+                </li>
+                <li aria-hidden="true">/</li>
+                <li aria-current="page">Work</li>
+              </ol>
+            </nav>
+            <h1 className="portfolio-display-heading portfolio-display-heading--ink mt-2">{project.title}</h1>
+          </header>
 
           {/* Project Meta */}
           <div className="mb-8">
@@ -172,7 +188,7 @@ export function ProjectDetail({ project, nextHref }: ProjectDetailProps) {
             </p>
           </motion.div>
 
-          <ProjectNavigation nextHref={nextHref} position="bottom" />
+          <ProjectNavigation previousHref={previousHref} nextHref={nextHref} position="bottom" />
         </motion.div>
       </div>
     </div>

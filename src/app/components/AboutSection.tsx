@@ -11,23 +11,12 @@ export function AboutSection() {
         <p className="portfolio-section-heading mb-8">
           {ABOUT_LABEL}
         </p>
-        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-20">
-          <img
-            src={workshopPhoto}
-            srcSet={`${workshopPhotoSmall} 480w, ${workshopPhoto} 960w`}
-            sizes="(max-width: 479px) calc(100vw - 2rem), 448px"
-            width={960}
-            height={1280}
-            alt="Roxanne Mustafa discussing design at a workshop"
-            loading="lazy"
-            decoding="async"
-            className="aspect-[4/5] w-full max-w-md rounded-sm object-cover object-center lg:col-span-4"
-          />
-          <div className="lg:col-span-8">
-            <h2 id="home-about-title" className="portfolio-display-heading max-w-2xl">
-              Design is the art of creating balance
-            </h2>
-            <p className="portfolio-body-copy mt-6 max-w-2xl text-foreground">
+        <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-x-20 lg:gap-y-8">
+          <h2 id="home-about-title" className="portfolio-display-heading lg:col-span-4 lg:col-start-1 lg:row-start-1">
+            Design is the art of creating balance
+          </h2>
+          <div className="max-w-2xl lg:col-span-8 lg:col-start-5 lg:row-span-2 lg:row-start-1">
+            <p className="portfolio-body-copy text-foreground">
               I'm motivated by a simple belief that technology should expand human capability, not erode it. The most transformative tools in my life are not the most advanced, but the ones that are founded in real need that are reliable, honest, and empowering.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -37,6 +26,17 @@ export function AboutSection() {
               </PortfolioPrimaryLink>
             </div>
           </div>
+          <img
+            src={workshopPhoto}
+            srcSet={`${workshopPhotoSmall} 480w, ${workshopPhoto} 960w`}
+            sizes="(max-width: 1023px) calc(100vw - 2rem), 28rem"
+            width={960}
+            height={640}
+            alt="Roxanne Mustafa discussing design at a workshop"
+            loading="lazy"
+            decoding="async"
+            className="aspect-[3/2] w-full max-w-md rounded-sm object-cover object-[center_48%] lg:col-span-4 lg:col-start-1 lg:row-start-2"
+          />
         </div>
       </div>
     </section>

@@ -20,7 +20,7 @@ class RouteBoundary extends Component<{ children: ReactNode }, { failed: boolean
   render() {
     if (this.state.failed) {
       return (
-        <section className="portfolio-page-start mx-auto max-w-[1200px] px-6 pb-20 sm:px-10 lg:px-16">
+        <section className="portfolio-page-start portfolio-second-level">
           <h1 className="portfolio-section-heading mb-4">This page couldn’t load</h1>
           <p className="portfolio-body-copy mb-6">Reload to try again.</p>
           <PortfolioActionButton type="button" onClick={() => window.location.reload()}>Reload page</PortfolioActionButton>
@@ -30,7 +30,7 @@ class RouteBoundary extends Component<{ children: ReactNode }, { failed: boolean
 
     return (
       <Suspense fallback={
-        <p role="status" className="portfolio-page-start portfolio-body-copy mx-auto max-w-[1200px] px-6 sm:px-10 lg:px-16">
+        <p role="status" className="portfolio-page-start portfolio-second-level portfolio-body-copy">
           Loading page…
         </p>
       }>

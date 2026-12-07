@@ -47,6 +47,40 @@ type LandingSection = typeof LANDING_SECTIONS[number];
 
 const navIcons: Record<string, string> = Object.fromEntries(MENU_ITEMS.map(({ id, icon }) => [id, icon]));
 
+const MENU_LINK_METRICS = 'whitespace-nowrap text-sm font-black uppercase tracking-[0.1em]';
+
+function PortfolioMenuLinks({
+  menuCurrent,
+  onActivate,
+  onHover,
+}: {
+  menuCurrent: (id: string) => 'page' | 'location' | undefined;
+  onActivate: (event: ReactMouseEvent<HTMLAnchorElement>, href: string) => void;
+  onHover: (id: string | null) => void;
+}) {
+  return (
+    <>
+      {MENU_ITEMS.map(({ id, label, href }) => (
+        <a
+          key={id}
+          href={href}
+          data-menu-item={id}
+          aria-current={menuCurrent(id)}
+          className={`portfolio-header-link group relative ${MENU_LINK_METRICS} hover:text-brand-accent-readable focus-visible:text-brand-accent-readable`}
+          onClick={(event) => onActivate(event, href)}
+          onMouseEnter={() => onHover(id)}
+          onMouseLeave={() => onHover(null)}
+          onFocus={() => onHover(id)}
+          onBlur={() => onHover(null)}
+        >
+          {label}
+          <span aria-hidden="true" className="absolute bottom-0 left-0 h-px w-0 bg-brand-accent-readable transition-all duration-100 group-hover:w-full" />
+        </a>
+      ))}
+    </>
+  );
+}
+
 export default function App() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -64,6 +98,13 @@ export default function App() {
   const [menuDocked, setMenuDocked] = useState(false);
   const [activeLandingSection, setActiveLandingSection] = useState<LandingSection | null>(null);
   const headerRef = useRef<HTMLElement>(null);
+  const headerRowRef = useRef<HTMLDivElement>(null);
+  const brandRef = useRef<HTMLAnchorElement>(null);
+  const socialRef = useRef<HTMLDivElement>(null);
+  const navGroupMeasureRef = useRef<HTMLDivElement>(null);
+  const navBarMeasureRef = useRef<HTMLDivElement>(null);
+  const [navCollapsed, setNavCollapsed] = useState(false);
+  const [menuBarFits, setMenuBarFits] = useState(true);
   const menuToggleRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDialogElement>(null);
   const mainRef = useRef<HTMLElement>(null);
@@ -83,7 +124,9 @@ export default function App() {
   const selectedProject = workSegment
     ? (projects.find((p) => p.slug === workSegment || String(p.id) === workSegment) ?? null)
     : null;
-  const nextProject = selectedProject ? projects[(projects.indexOf(selectedProject) + 1) % projects.length] : null;
+  const projectIndex = selectedProject ? projects.indexOf(selectedProject) : -1;
+  const previousProject = projectIndex > 0 ? projects[projectIndex - 1] : null;
+  const nextProject = projectIndex >= 0 ? projects[(projectIndex + 1) % projects.length] : null;
   const showHomeHero =
     !selectedProject &&
     !showDetailPage &&
@@ -191,16 +234,45 @@ export default function App() {
     } else if (!mobileMenuOpen && drawer.open) {
       drawer.close();
     }
-    if (!mobileMenuOpen) return;
-    const desktop = window.matchMedia('(min-width: 768px)');
-    const onResize = () => {
-      if (!desktop.matches) return;
-      setMobileMenuOpen(false);
-      requestAnimationFrame(() => headerRef.current?.querySelector<HTMLAnchorElement>('a[href="/"]')?.focus({ preventScroll: true }));
-    };
-    desktop.addEventListener('change', onResize);
-    return () => desktop.removeEventListener('change', onResize);
   }, [mobileMenuOpen]);
+
+  useLayoutEffect(() => {
+    const row = headerRowRef.current;
+    const brand = brandRef.current;
+    const social = socialRef.current;
+    const links = navGroupMeasureRef.current;
+    const bar = navBarMeasureRef.current;
+    if (!row || !brand || !social || !links || !bar) return;
+
+    const measure = () => {
+      const rowStyle = getComputedStyle(row);
+      const rowPad = parseFloat(rowStyle.paddingLeft) + parseFloat(rowStyle.paddingRight);
+      const rowAvailable = row.clientWidth - rowPad - brand.offsetWidth - social.offsetWidth - 48;
+      const rowOverflow = links.offsetWidth > rowAvailable;
+      const barStyle = getComputedStyle(bar);
+      const barPad = parseFloat(barStyle.paddingLeft) + parseFloat(barStyle.paddingRight);
+      const barInner = Math.min(bar.clientWidth - barPad, 1800);
+      const barOverflow = links.offsetWidth > barInner;
+      const tucked = !showHomeHero || menuDocked;
+      const nextCollapsed = tucked ? rowOverflow : barOverflow;
+      setNavCollapsed(nextCollapsed);
+      setMenuBarFits(!barOverflow);
+      if (!nextCollapsed && mobileMenuOpen) {
+        setMobileMenuOpen(false);
+        requestAnimationFrame(() => headerRef.current?.querySelector<HTMLAnchorElement>('a[href="/"]')?.focus({ preventScroll: true }));
+      }
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(row);
+    observer.observe(brand);
+    observer.observe(social);
+    observer.observe(links);
+    observer.observe(bar);
+    document.fonts?.ready.then(measure);
+    return () => observer.disconnect();
+  }, [showHomeHero, menuDocked, mobileMenuOpen]);
 
   const dismissMobileMenu = () => {
     setMobileMenuOpen(false);
@@ -216,7 +288,10 @@ export default function App() {
   const scrollToSection = useCallback((id: string) => {
     const element = document.getElementById(id);
     if (!element) return;
-    const navOffset = (headerRef.current?.offsetHeight ?? 88) + 16;
+    const header = headerRef.current;
+    const bar = header?.querySelector('#portfolio-menu-header');
+    const barHangs = bar instanceof HTMLElement && getComputedStyle(bar).position === 'absolute';
+    const navOffset = (header?.offsetHeight ?? 88) + (barHangs ? bar.offsetHeight : 0) + 16;
     const y = element.getBoundingClientRect().top + window.scrollY - navOffset;
     window.scrollTo({ top: y, behavior: reduceMotion ? 'instant' : 'smooth' });
   }, [reduceMotion]);
@@ -306,14 +381,29 @@ export default function App() {
         initial={reduceMotion ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={reduceMotion ? { duration: 0 } : { duration: 1, delay: 0.2 }}
-        className="fixed top-0 left-0 right-0 z-[110] bg-background border-b border-border/40"
+        className="fixed top-0 left-0 right-0 z-[110] border-b border-border/40 bg-background"
         style={{ fontFamily: 'var(--font-lato)' }}
       >
-        <div className="max-w-[1800px] mx-auto px-4 sm:px-8 md:px-16 py-4 sm:py-6 flex justify-between items-center">
+        <div
+          ref={navBarMeasureRef}
+          aria-hidden="true"
+          className="pointer-events-none invisible absolute inset-x-0 top-0 h-px px-4 md:px-16"
+        />
+        <div
+          ref={navGroupMeasureRef}
+          aria-hidden="true"
+          className={`pointer-events-none invisible absolute top-0 left-0 flex w-max flex-nowrap gap-6 sm:gap-8 md:gap-12 ${MENU_LINK_METRICS}`}
+        >
+          {MENU_ITEMS.map(({ id, label }) => (
+            <span key={id}>{label}</span>
+          ))}
+        </div>
+        <div ref={headerRowRef} className="max-w-[1800px] mx-auto px-4 sm:px-8 md:px-16 py-4 sm:py-6 flex justify-between items-center">
           <motion.a
+            ref={brandRef}
             href="/"
             whileHover={{ color: 'var(--brand-accent-readable)' }}
-            className="group/header-brand relative flex cursor-pointer items-center gap-2 transition-colors duration-100"
+            className="group/header-brand relative flex shrink-0 cursor-pointer items-center gap-2 transition-colors duration-100"
             onClick={(event) => {
               if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
               event.preventDefault();
@@ -350,36 +440,25 @@ export default function App() {
               )}
             </AnimatePresence>
           </motion.a>
-          {(!showHomeHero || menuDocked) && (
+          {(!showHomeHero || menuDocked) && !navCollapsed && (
             <motion.nav
               id="portfolio-menu-header"
               aria-label="Portfolio menu"
-              initial={showHomeHero && !reduceMotion ? { opacity: 0, y: 36 } : false}
+              initial={showHomeHero && !reduceMotion ? { opacity: 0, y: 6 } : false}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: reduceMotion ? 0 : 0.24, ease: 'easeOut' }}
-              className="hidden items-center gap-4 md:flex lg:gap-7"
+              transition={{ duration: showHomeHero && !reduceMotion ? 0.32 : 0, ease: [0.22, 1, 0.36, 1] }}
+              className="flex shrink-0 items-center gap-6 sm:gap-8 md:gap-12"
             >
-              {MENU_ITEMS.map(({ id, label, href }) => (
-                <a
-                  key={id}
-                  href={href}
-                  data-menu-item={id}
-                  aria-current={menuCurrent(id)}
-                  className="portfolio-header-link whitespace-nowrap text-xs font-black tracking-[0.1em] uppercase hover:text-brand-accent-readable focus-visible:text-brand-accent-readable"
-                  onClick={(event) => activateMenuLink(event, href)}
-                >
-                  {label}
-                </a>
-              ))}
+              <PortfolioMenuLinks menuCurrent={menuCurrent} onActivate={activateMenuLink} onHover={setHoveredNavItem} />
             </motion.nav>
           )}
-          <div className="flex gap-3 items-center">
-            {/* Hamburger Menu Button - Visible on md and below */}
+          <div className="flex shrink-0 gap-3 items-center">
+            {navCollapsed && (
             <motion.button
               ref={menuToggleRef}
               whileHover={{ opacity: 0.5 }}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden w-9 h-9 rounded-full border-2 border-foreground flex flex-col items-center justify-center gap-[6px] transition-all duration-100 p-2"
+              className="flex w-9 h-9 rounded-full border-2 border-foreground flex-col items-center justify-center gap-[6px] transition-all duration-100 p-2"
               aria-label="Menu"
               aria-expanded={mobileMenuOpen}
               aria-haspopup="dialog"
@@ -396,11 +475,14 @@ export default function App() {
                 className="w-full h-[2px] bg-foreground origin-center"
               />
             </motion.button>
+            )}
 
-            <SocialLinks onEmail={() => {
-              setMobileMenuOpen(false);
-              setShowContactForm(true);
-            }} />
+            <div ref={socialRef}>
+              <SocialLinks onEmail={() => {
+                setMobileMenuOpen(false);
+                setShowContactForm(true);
+              }} />
+            </div>
           </div>
         </div>
       </motion.header>
@@ -426,7 +508,7 @@ export default function App() {
           event.preventDefault();
           dismissMobileMenu();
         }}
-        className="portfolio-mobile-drawer fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none border-0 bg-transparent p-0 text-foreground backdrop:bg-transparent md:hidden"
+        className="portfolio-mobile-drawer fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none border-0 bg-transparent p-0 text-foreground backdrop:bg-transparent"
       >
         {mobileMenuOpen && (
           <>
@@ -624,36 +706,18 @@ export default function App() {
 
         {/* Section navigation shares its order and destinations with the mobile menu. */}
         {showHomeHero && (
-          <div ref={menuSlotRef} className="md:h-[69px]">
-            {!menuDocked && (
-              <motion.nav
+          <div ref={menuSlotRef} className={menuBarFits ? 'min-h-[69px]' : undefined}>
+            {!menuDocked && !navCollapsed && (
+              <nav
                 id="portfolio-menu"
                 aria-label="Portfolio menu"
-                className="z-40 hidden h-full border-t border-border/40 bg-background px-4 shadow-sm md:flex md:items-center md:px-16"
+                className="z-40 flex min-h-[69px] items-center border-t border-border/40 bg-background px-4 shadow-sm md:px-16"
                 style={{ fontFamily: 'var(--font-lato)' }}
               >
-                <div className="mx-auto flex max-w-[1800px] justify-center gap-6 sm:gap-8 md:gap-12">
-                  {MENU_ITEMS.map(({ id, label, href }) => (
-                    <motion.a
-                      key={id}
-                      whileHover={{ color: 'var(--brand-accent-readable)' }}
-                      transition={reduceMotion ? { duration: 0 } : { duration: 0.1 }}
-                      href={href}
-                      data-menu-item={id}
-                      aria-current={menuCurrent(id)}
-                      className="portfolio-header-link group relative text-sm font-black tracking-[0.1em] uppercase"
-                      onClick={(event) => activateMenuLink(event, href)}
-                      onMouseEnter={() => setHoveredNavItem(id)}
-                      onMouseLeave={() => setHoveredNavItem(null)}
-                      onFocus={() => setHoveredNavItem(id)}
-                      onBlur={() => setHoveredNavItem(null)}
-                    >
-                      {label}
-                      <span aria-hidden="true" className="absolute bottom-0 left-0 h-px w-0 bg-brand-accent-readable transition-all duration-100 group-hover:w-full" />
-                    </motion.a>
-                  ))}
+                <div className="mx-auto flex w-full max-w-[1800px] items-center justify-center gap-6 sm:gap-8 md:gap-12">
+                  <PortfolioMenuLinks menuCurrent={menuCurrent} onActivate={activateMenuLink} onHover={setHoveredNavItem} />
                 </div>
-              </motion.nav>
+              </nav>
             )}
           </div>
         )}
@@ -726,6 +790,7 @@ export default function App() {
           <ProjectDetail
             key={selectedProject.id}
             project={selectedProject}
+            previousHref={previousProject ? workPath(previousProject) : undefined}
             nextHref={workPath(nextProject)}
           />
         )}

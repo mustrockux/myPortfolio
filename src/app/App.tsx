@@ -250,7 +250,8 @@ export default function App() {
       const barPad = parseFloat(barStyle.paddingLeft) + parseFloat(barStyle.paddingRight);
       const barInner = Math.min(bar.clientWidth - barPad, 1800);
       const barOverflow = links.offsetWidth > barInner;
-      const nextCollapsed = showHomeHero ? barOverflow : rowOverflow;
+      const tucked = !showHomeHero || menuDocked;
+      const nextCollapsed = tucked ? rowOverflow : barOverflow;
       setNavCollapsed(nextCollapsed);
       if (!nextCollapsed && mobileMenuOpen) {
         setMobileMenuOpen(false);
@@ -376,7 +377,7 @@ export default function App() {
         initial={reduceMotion ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={reduceMotion ? { duration: 0 } : { duration: 1, delay: 0.2 }}
-        className={`fixed top-0 left-0 right-0 z-[110] bg-background ${showHomeHero && menuDocked && !navCollapsed ? '' : 'border-b border-border/40'}`}
+        className="fixed top-0 left-0 right-0 z-[110] border-b border-border/40 bg-background"
         style={{ fontFamily: 'var(--font-lato)' }}
       >
         <div
@@ -435,10 +436,17 @@ export default function App() {
               )}
             </AnimatePresence>
           </motion.a>
-          {!showHomeHero && !navCollapsed && (
-            <nav id="portfolio-menu-header" aria-label="Portfolio menu" className="flex shrink-0 items-center gap-6 sm:gap-8 md:gap-12">
+          {(!showHomeHero || menuDocked) && !navCollapsed && (
+            <motion.nav
+              id="portfolio-menu-header"
+              aria-label="Portfolio menu"
+              initial={showHomeHero && !reduceMotion ? { opacity: 0, y: 6 } : false}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: showHomeHero && !reduceMotion ? 0.32 : 0, ease: [0.22, 1, 0.36, 1] }}
+              className="flex shrink-0 items-center gap-6 sm:gap-8 md:gap-12"
+            >
               <PortfolioMenuLinks menuCurrent={menuCurrent} onActivate={activateMenuLink} onHover={setHoveredNavItem} />
-            </nav>
+            </motion.nav>
           )}
           <div className="flex shrink-0 gap-3 items-center">
             {navCollapsed && (
@@ -473,21 +481,6 @@ export default function App() {
             </div>
           </div>
         </div>
-        {showHomeHero && menuDocked && !navCollapsed && (
-          <motion.nav
-            id="portfolio-menu-header"
-            aria-label="Portfolio menu"
-            initial={reduceMotion ? false : { opacity: 0, y: 36 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: reduceMotion ? 0 : 0.24, ease: 'easeOut' }}
-            className="absolute left-0 right-0 top-full z-[110] flex min-h-[69px] items-center border-y border-border/40 bg-background px-4 shadow-sm md:px-16"
-            style={{ fontFamily: 'var(--font-lato)' }}
-          >
-            <div className="mx-auto flex w-full max-w-[1800px] items-center justify-center gap-6 sm:gap-8 md:gap-12">
-              <PortfolioMenuLinks menuCurrent={menuCurrent} onActivate={activateMenuLink} onHover={setHoveredNavItem} />
-            </div>
-          </motion.nav>
-        )}
       </motion.header>
 
       <dialog
@@ -709,7 +702,7 @@ export default function App() {
 
         {/* Section navigation shares its order and destinations with the mobile menu. */}
         {showHomeHero && (
-          <div ref={menuSlotRef} className={navCollapsed ? undefined : 'min-h-[69px]'}>
+          <div ref={menuSlotRef} className={!navCollapsed || menuDocked ? 'min-h-[69px]' : undefined}>
             {!menuDocked && !navCollapsed && (
               <nav
                 id="portfolio-menu"

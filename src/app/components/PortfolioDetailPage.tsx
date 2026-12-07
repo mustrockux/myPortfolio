@@ -1,11 +1,13 @@
 import type { ReactNode } from 'react';
 import { motion } from 'motion/react';
+import { Link } from 'react-router-dom';
 import { PortfolioBackLink } from './PortfolioBackLink';
 
 interface PortfolioDetailPageProps {
   id: string;
-  label: string;
+  label?: string;
   labelClassName?: string;
+  breadcrumb?: { to: string; parent: string; current: string };
   title: string;
   displayTitle?: boolean;
   subtitle?: string;
@@ -16,19 +18,31 @@ interface PortfolioDetailPageProps {
   children: ReactNode;
 }
 
-export function PortfolioDetailPage({ id, label, labelClassName = 'text-xs font-black tracking-widest uppercase', title, displayTitle = false, subtitle, intro, actions, divider = true, back, children }: PortfolioDetailPageProps) {
+export function PortfolioDetailPage({ id, label, labelClassName = 'text-xs font-black tracking-widest uppercase', breadcrumb, title, displayTitle = false, subtitle, intro, actions, divider = true, back, children }: PortfolioDetailPageProps) {
   const titleId = `${id}-title`;
   return (
     <motion.article
       aria-labelledby={titleId}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="portfolio-page-start mx-auto min-h-screen max-w-[1200px] px-6 pb-20 sm:px-10 lg:px-16"
+      className="portfolio-page-start portfolio-second-level min-h-screen"
       style={{ fontFamily: 'var(--font-lato)' }}
     >
       <header className={divider ? "mb-12 border-b border-border pb-8" : "mb-12"}>
-        {back && <PortfolioBackLink {...back} className="mb-16" />}
-        <p className={labelClassName}>{label}</p>
+        {back && !breadcrumb && <PortfolioBackLink {...back} className="mb-16" />}
+        {breadcrumb ? (
+          <nav aria-label="Breadcrumb" className="portfolio-section-heading portfolio-breadcrumb">
+            <ol className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+              <li>
+                <Link to={breadcrumb.to}>{breadcrumb.parent}</Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page">{breadcrumb.current}</li>
+            </ol>
+          </nav>
+        ) : (
+          label ? <p className={labelClassName}>{label}</p> : null
+        )}
         <h1 id={titleId} className={`mt-2 ${displayTitle ? "portfolio-display-heading" : "portfolio-section-heading"}`}>{title}</h1>
         {subtitle && <p className="portfolio-h4 mt-4">{subtitle}</p>}
         {intro && <p className="portfolio-body-copy mt-4 max-w-3xl">{intro}</p>}

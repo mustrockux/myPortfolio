@@ -22,10 +22,12 @@ function ProjectNavigation({ nextHref, position }: { nextHref: string; position:
   return (
     <nav
       aria-label={isTop ? 'Project navigation' : 'Project navigation footer'}
-      className={`flex flex-wrap items-center justify-between gap-x-2 gap-y-3 sm:gap-x-4 ${isTop ? 'mb-16' : 'mt-32'}`}
+      className={isTop
+        ? 'flex flex-wrap items-center gap-x-6 gap-y-3'
+        : 'mt-32 flex flex-wrap items-center justify-between gap-x-2 gap-y-3 sm:gap-x-4'}
     >
       <PortfolioBackLink to="/#work" label="Back to Work" animateEntrance={false} />
-      <PortfolioNextLink to={nextHref} label="Next Project" animateEntrance={false} className="ml-auto" />
+      <PortfolioNextLink to={nextHref} label="Next Project" animateEntrance={false} className={isTop ? undefined : 'ml-auto'} />
     </nav>
   );
 }
@@ -35,17 +37,19 @@ export function ProjectDetail({ project, nextHref }: ProjectDetailProps) {
   return (
     <div className="fixed inset-0 bg-background z-[100] overflow-y-auto">
       {/* Content */}
-      <div className="portfolio-page-start max-w-[1800px] mx-auto px-6 pb-24 sm:px-8 md:px-16 md:pb-32">
+      <div className="portfolio-page-start portfolio-second-level">
         <motion.div
           initial={reduceMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: reduceMotion ? 0 : 0.2, ease: 'easeOut' }}
         >
-          <ProjectNavigation nextHref={nextHref} position="top" />
-
-          <p className="portfolio-section-heading">Work</p>
-
-          <h1 className="portfolio-display-heading mt-2 mb-3">{project.title}</h1>
+          <header className="mb-12">
+            <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-4">
+              <p className="portfolio-section-heading">Work</p>
+              <ProjectNavigation nextHref={nextHref} position="top" />
+            </div>
+            <h1 className="portfolio-display-heading portfolio-display-heading--ink mt-2">{project.title}</h1>
+          </header>
 
           {/* Project Meta */}
           <div className="mb-8">

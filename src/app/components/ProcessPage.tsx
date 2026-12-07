@@ -1,4 +1,3 @@
-import { PROCESS_LABEL } from '../../seo/config';
 import { motion } from 'motion/react';
 import { useState } from 'react';
 import { DetailSectionHeading, DetailSubheading, PortfolioDetailPage } from './PortfolioDetailPage';
@@ -93,12 +92,10 @@ export function ProcessPage() {
   return (
     <PortfolioDetailPage
       id="process"
-      label={PROCESS_LABEL}
-      labelClassName="portfolio-section-heading"
+      breadcrumb={{ to: '/#process', parent: 'Process', current: 'My Process' }}
       title="Design with Clarity and Purpose"
       displayTitle
       divider={false}
-      back={{ to: "/#process", label: "Back to Process" }}
     >
       <p className="portfolio-body-copy mb-12">
         My process blends traditional design thinking with cutting-edge AI capabilities, creating a collaborative workflow that's both human-centered and technologically empowered.

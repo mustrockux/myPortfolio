@@ -19,9 +19,9 @@ export function BlogList({ posts }: BlogListProps) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.4 }}
-      className="portfolio-page-start min-h-screen pb-24 px-8 md:px-16"
+      className="portfolio-page-start portfolio-second-level min-h-screen"
     >
-      <div className="max-w-[1400px] mx-auto">
+      <div>
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}

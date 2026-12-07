@@ -255,6 +255,43 @@ html:has(.portfolio-mobile-drawer[open]) {
   padding-top: var(--portfolio-page-top);
 }
 
+/* Shared column for second-level pages so section headers share an x position. */
+.portfolio-second-level {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  padding-bottom: 5rem;
+}
+
+@media (min-width: 40rem) {
+  .portfolio-second-level {
+    padding-inline: 2.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .portfolio-second-level {
+    padding-inline: 4rem;
+  }
+}
+
+.portfolio-breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 200ms;
+}
+
+.portfolio-breadcrumb a:hover,
+.portfolio-breadcrumb a:focus-visible {
+  color: var(--brand-accent-readable);
+}
+
+.portfolio-breadcrumb a:focus-visible {
+  outline: 2px solid var(--brand-accent-readable);
+  outline-offset: 4px;
+}
+
 .portfolio-header-link[aria-current] {
   color: var(--brand-accent-readable);
   text-decoration: underline;

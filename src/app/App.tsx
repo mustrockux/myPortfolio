@@ -123,7 +123,9 @@ export default function App() {
   const selectedProject = workSegment
     ? (projects.find((p) => p.slug === workSegment || String(p.id) === workSegment) ?? null)
     : null;
-  const nextProject = selectedProject ? projects[(projects.indexOf(selectedProject) + 1) % projects.length] : null;
+  const projectIndex = selectedProject ? projects.indexOf(selectedProject) : -1;
+  const previousProject = projectIndex > 0 ? projects[projectIndex - 1] : null;
+  const nextProject = projectIndex >= 0 ? projects[(projectIndex + 1) % projects.length] : null;
   const showHomeHero =
     !selectedProject &&
     !showDetailPage &&
@@ -786,6 +788,7 @@ export default function App() {
           <ProjectDetail
             key={selectedProject.id}
             project={selectedProject}
+            previousHref={previousProject ? workPath(previousProject) : undefined}
             nextHref={workPath(nextProject)}
           />
         )}

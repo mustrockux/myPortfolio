@@ -381,12 +381,12 @@ export default function App() {
             <span key={id}>{label}</span>
           ))}
         </div>
-        <div ref={headerRowRef} className="relative mx-auto flex h-[var(--portfolio-nav-height)] max-w-[1800px] items-center justify-between px-4 sm:px-8 md:px-16">
+        <div ref={headerRowRef} className="relative mx-auto flex h-[var(--portfolio-nav-height)] max-w-[1800px] items-center justify-between gap-3 px-4 sm:px-8 md:px-16">
           <motion.a
             ref={brandRef}
             href="/"
             whileHover={{ color: 'var(--brand-accent-readable)' }}
-            className="group/header-brand relative flex shrink-0 cursor-pointer items-center gap-2 transition-colors duration-100"
+            className="group/header-brand relative flex min-w-0 cursor-pointer items-center gap-2 transition-colors duration-100"
             onClick={(event) => {
               if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
               event.preventDefault();
@@ -400,28 +400,14 @@ export default function App() {
               height={28}
               className="h-7 w-6 shrink-0 object-contain grayscale transition-[filter] duration-200 group-hover/header-brand:grayscale-0 group-focus-visible/header-brand:grayscale-0 motion-reduce:transition-none"
             />
-            <span className="flex flex-col">
-              <span className="text-xs font-black tracking-[0.1em]">
+            <span className="flex min-w-0 flex-col">
+              <span className="truncate text-[clamp(10px,3.1vw,12px)] font-black tracking-[0.1em]">
                 ROXANNE MUSTAFA
               </span>
-              <span className="hidden whitespace-nowrap text-[11px] font-bold uppercase leading-4 tracking-[0.1em] text-muted-foreground xl:inline" data-header-tagline="wide">
+              <span className="truncate text-[clamp(7.5px,2.2vw,11px)] font-bold uppercase leading-4 tracking-[0.05em] text-muted-foreground sm:tracking-[0.1em]">
                 Product Designer &amp; Creative Leader
               </span>
             </span>
-            <AnimatePresence initial={false}>
-              {showHomeHero && !menuDocked && (
-                <motion.span
-                  initial={reduceMotion ? false : { opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0, y: reduceMotion ? 0 : -4 }}
-                  transition={{ duration: reduceMotion ? 0 : 0.14 }}
-                  className="pointer-events-none absolute left-full ml-3 hidden whitespace-nowrap text-xs font-black uppercase tracking-[0.1em] text-muted-foreground sm:inline xl:hidden"
-                  data-header-tagline="inline"
-                >
-                  Product Designer &amp; Creative Leader
-                </motion.span>
-              )}
-            </AnimatePresence>
           </motion.a>
           {(!showHomeHero || menuDocked) && !navCollapsed && (
             <div className="pointer-events-none absolute inset-y-0 left-1/2 flex -translate-x-1/2 items-center">
@@ -437,13 +423,13 @@ export default function App() {
               </motion.nav>
             </div>
           )}
-          <div className="flex shrink-0 gap-3 items-center">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             {navCollapsed && (
             <motion.button
               ref={menuToggleRef}
               whileHover={{ opacity: 0.5 }}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="flex w-9 h-9 rounded-full border-2 border-foreground flex-col items-center justify-center gap-[6px] transition-all duration-100 p-2"
+              className="flex h-8 w-8 sm:h-9 sm:w-9 rounded-full border-2 border-foreground flex-col items-center justify-center gap-[6px] transition-all duration-100 p-2"
               aria-label="Menu"
               aria-expanded={mobileMenuOpen}
               aria-haspopup="dialog"

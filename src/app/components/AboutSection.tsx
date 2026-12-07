@@ -15,11 +15,14 @@ export function AboutSection() {
           <h2 id="home-about-title" className="portfolio-display-heading lg:col-span-4 lg:col-start-1 lg:row-start-1">
             Design is the art of creating balance
           </h2>
-          <div className="max-w-2xl lg:col-span-8 lg:col-start-5 lg:row-span-2 lg:row-start-1">
+          <div className="max-w-2xl space-y-6 lg:col-span-8 lg:col-start-5 lg:row-span-2 lg:row-start-1">
             <p className="portfolio-body-copy text-foreground">
-              I'm motivated by a simple belief that technology should expand human capability, not erode it. The most transformative tools in my life are not the most advanced, but the ones that are founded in real need that are reliable, honest, and empowering.
+              Balance between users and platforms, vision and constraints, humans and machines. I design experiences that keep people grounded and in control, no matter the complexity.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <p className="portfolio-body-copy text-foreground">
+              The most transformative tools in my life aren't necessarily the most advanced ones. They're the ones built on real human need: reliable, honest, and empowering. I believe these are the tools that will expand human capability, not erode it.
+            </p>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               <PortfolioPrimaryLink to={ABOUT_PATH}>
                 About Me
                 <ChevronRight size={16} aria-hidden="true" className="portfolio-action-chevron" />

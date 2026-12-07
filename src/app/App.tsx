@@ -104,6 +104,7 @@ export default function App() {
   const navGroupMeasureRef = useRef<HTMLDivElement>(null);
   const navBarMeasureRef = useRef<HTMLDivElement>(null);
   const [navCollapsed, setNavCollapsed] = useState(false);
+  const [menuBarFits, setMenuBarFits] = useState(true);
   const menuToggleRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDialogElement>(null);
   const mainRef = useRef<HTMLElement>(null);
@@ -255,6 +256,7 @@ export default function App() {
       const tucked = !showHomeHero || menuDocked;
       const nextCollapsed = tucked ? rowOverflow : barOverflow;
       setNavCollapsed(nextCollapsed);
+      setMenuBarFits(!barOverflow);
       if (!nextCollapsed && mobileMenuOpen) {
         setMobileMenuOpen(false);
         requestAnimationFrame(() => headerRef.current?.querySelector<HTMLAnchorElement>('a[href="/"]')?.focus({ preventScroll: true }));
@@ -704,7 +706,7 @@ export default function App() {
 
         {/* Section navigation shares its order and destinations with the mobile menu. */}
         {showHomeHero && (
-          <div ref={menuSlotRef} className={!navCollapsed || menuDocked ? 'min-h-[69px]' : undefined}>
+          <div ref={menuSlotRef} className={menuBarFits ? 'min-h-[69px]' : undefined}>
             {!menuDocked && !navCollapsed && (
               <nav
                 id="portfolio-menu"

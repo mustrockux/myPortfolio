@@ -11,7 +11,7 @@ export function MyProcess() {
         </p>
         <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-20">
           <h2 id="home-process-title" className="portfolio-display-heading lg:col-span-4">
-            Design with clarity and purpose
+            Building with Clarity and Purpose
           </h2>
           <div className="max-w-2xl space-y-6 lg:col-span-8">
             <p className="portfolio-body-copy text-foreground">

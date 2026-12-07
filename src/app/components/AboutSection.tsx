@@ -35,7 +35,7 @@ export function AboutSection() {
             alt="Roxanne Mustafa discussing design at a workshop"
             loading="lazy"
             decoding="async"
-            className="aspect-[3/2] w-full max-w-md rounded-sm object-cover object-[center_22%] lg:col-span-4 lg:col-start-1 lg:row-start-2"
+            className="aspect-[3/2] w-full max-w-md rounded-sm object-cover object-[center_48%] lg:col-span-4 lg:col-start-1 lg:row-start-2"
           />
         </div>
       </div>

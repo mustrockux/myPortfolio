@@ -1,10 +1,10 @@
 import { ChevronRight } from 'lucide-react';
-import { PortfolioPrimaryLink } from './PortfolioActions';
+import { PortfolioActionButton, PortfolioPrimaryLink } from './PortfolioActions';
 import workshopPhotoSmall from '../../assets/about-workshop-480.webp';
 import workshopPhoto from '../../assets/about-workshop-960.webp';
 import { ABOUT_LABEL, ABOUT_PATH } from '../../seo/config';
 
-export function AboutSection() {
+export function AboutSection({ onContact }: { onContact: () => void }) {
   return (
     <section id="about" aria-labelledby="home-about-title" className="px-4 py-12 sm:px-8 md:px-16 md:py-16">
       <div className="mx-auto max-w-[1800px]">
@@ -24,9 +24,13 @@ export function AboutSection() {
             </p>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               <PortfolioPrimaryLink to={ABOUT_PATH}>
-                About Me
+                Learn more
                 <ChevronRight size={16} aria-hidden="true" className="portfolio-action-chevron" />
               </PortfolioPrimaryLink>
+              <PortfolioActionButton variant="secondary" type="button" aria-haspopup="dialog" onClick={onContact}>
+                Contact me
+                <ChevronRight size={16} aria-hidden="true" className="portfolio-action-chevron" />
+              </PortfolioActionButton>
             </div>
           </div>
           <img

@@ -9,7 +9,6 @@ import { BlogList, BlogPost, ProcessPage, Resume, WhatShapesMe } from './Seconda
 import { ComingSoon } from './components/ComingSoon';
 import { SocialLinks } from './components/SocialLinks';
 import { AboutSection } from './components/AboutSection';
-import { MyProcess } from './components/MyProcess';
 import { ContactForm } from './components/ContactForm';
 import { blogPosts } from '../data/blogPosts';
 import { projects } from '../data/projects';
@@ -17,6 +16,7 @@ import { Seo } from '../seo/Seo';
 import {
   ABOUT_LABEL,
   ABOUT_PATH,
+  PROCESS_LABEL,
   PROCESS_PATH,
   IDEAS_LABEL,
   IDEAS_PATH,
@@ -36,13 +36,13 @@ import resumeIcon from "figma:asset/9db0df807aed7acc3ac181bebee92c4292e50e26.png
 
 const MENU_ITEMS = [
   { id: 'work', label: 'Work', href: '/#work', icon: penIcon },
-  { id: 'process', label: 'Process', href: '/#process', icon: processIcon },
+  { id: 'process', label: PROCESS_LABEL, href: PROCESS_PATH, icon: processIcon },
   { id: 'about', label: ABOUT_LABEL, href: '/#about', icon: silhouetteIcon },
   { id: 'resume', label: 'Résumé', href: '/resume', icon: resumeIcon },
   { id: 'ideas', label: IDEAS_LABEL, href: IDEAS_PATH, icon: ideasIcon },
 ] as const;
 
-const LANDING_SECTIONS = ['work', 'process', 'about'] as const;
+const LANDING_SECTIONS = ['work', 'about'] as const;
 type LandingSection = typeof LANDING_SECTIONS[number];
 
 const navIcons: Record<string, string> = Object.fromEntries(MENU_ITEMS.map(({ id, icon }) => [id, icon]));
@@ -150,7 +150,7 @@ export default function App() {
     if (id === 'ideas' && selectedPost) return 'location';
     if (id === 'work' && selectedProject) return 'location';
     if (id === 'about' && showWhatShapesMe) return 'location';
-    if (id === 'process' && showProcessPage) return 'location';
+    if (id === 'process' && showProcessPage) return 'page';
     if (showHomeHero && id === activeLandingSection) return 'location';
     return undefined;
   };
@@ -309,9 +309,13 @@ export default function App() {
     if (!showHomeHero) return;
     const id = location.hash.replace(/^#/, '');
     if (!id) return;
+    if (id === 'process') {
+      navigate(PROCESS_PATH, { replace: true });
+      return;
+    }
     const timer = window.setTimeout(() => scrollToSection(id), 80);
     return () => window.clearTimeout(timer);
-  }, [path, showHomeHero, location.hash, scrollToSection]);
+  }, [path, showHomeHero, location.hash, scrollToSection, navigate]);
 
   const filterCategories = [
     "AI-Workflow",
@@ -772,12 +776,7 @@ export default function App() {
           />
         )}
 
-        {showHomeHero && (
-          <>
-            <MyProcess />
-            <AboutSection onContact={() => setShowContactForm(true)} />
-          </>
-        )}
+        {showHomeHero && <AboutSection onContact={() => setShowContactForm(true)} />}
       </main>
 
       {showHomeHero && (

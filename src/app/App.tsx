@@ -1,6 +1,6 @@
 import { usePortfolioReducedMotion } from './hooks/usePortfolioReducedMotion';
 import { useCallback, useState, useRef, useEffect, useLayoutEffect, Fragment } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useMotionValue } from 'motion/react';
 import type { MouseEvent as ReactMouseEvent } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { ProjectGrid } from './components/ProjectGrid';
@@ -96,6 +96,7 @@ export default function App() {
   const [selectedFilters, setSelectedFilters] = useState<string[]>([]);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [menuDocked, setMenuDocked] = useState(false);
+  const headerMenuY = useMotionValue(0);
   const [activeLandingSection, setActiveLandingSection] = useState<LandingSection | null>(null);
   const headerRef = useRef<HTMLElement>(null);
   const headerRowRef = useRef<HTMLDivElement>(null);
@@ -181,7 +182,11 @@ export default function App() {
         setActiveLandingSection(activeSection);
       }
 
-      const next = slot.getBoundingClientRect().top <= headerBottom + 12;
+      // The bar has a 1px top border, so its links sit 1px lower than the header row's.
+      const rowHeight = headerRowRef.current?.offsetHeight ?? header.offsetHeight;
+      const tuck = Math.min(Math.max(slot.getBoundingClientRect().top - header.getBoundingClientRect().top + 1, 0), rowHeight);
+      headerMenuY.set(tuck);
+      const next = tuck <= rowHeight / 2;
       if (next === dockingRef.current) return;
       const active = document.activeElement;
       const oldMenu = next ? slot : header.querySelector('#portfolio-menu-header');
@@ -206,7 +211,7 @@ export default function App() {
       resize.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [showHomeHero, setHoveredNavItem]);
+  }, [showHomeHero, setHoveredNavItem, headerMenuY]);
 
   useLayoutEffect(() => {
     const id = menuFocus.current;
@@ -409,15 +414,15 @@ export default function App() {
               </span>
             </span>
           </motion.a>
-          {(!showHomeHero || menuDocked) && !navCollapsed && (
-            <div className="pointer-events-none absolute inset-y-0 left-1/2 flex -translate-x-1/2 items-center">
+          {(!showHomeHero || menuDocked || !reduceMotion) && !navCollapsed && (
+            // Clipped so the links rise in from the header's bottom edge as the lower bar slides under it.
+            <div className="pointer-events-none absolute inset-y-0 left-1/2 flex -translate-x-1/2 items-center overflow-hidden">
               <motion.nav
                 id="portfolio-menu-header"
                 aria-label="Portfolio menu"
-                initial={showHomeHero && !reduceMotion ? { opacity: 0, y: 6 } : false}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: showHomeHero && !reduceMotion ? 0.32 : 0, ease: [0.22, 1, 0.36, 1] }}
-                className="pointer-events-auto flex shrink-0 items-center gap-6 sm:gap-8 md:gap-12"
+                inert={showHomeHero && !menuDocked}
+                style={{ y: showHomeHero && !reduceMotion ? headerMenuY : 0 }}
+                className={`${showHomeHero && !menuDocked ? '' : 'pointer-events-auto '}flex shrink-0 items-center gap-6 sm:gap-8 md:gap-12`}
               >
                 <PortfolioMenuLinks menuCurrent={menuCurrent} onActivate={activateMenuLink} onHover={setHoveredNavItem} />
               </motion.nav>
@@ -678,10 +683,11 @@ export default function App() {
         {/* Section navigation shares its order and destinations with the mobile menu. */}
         {showHomeHero && (
           <div ref={menuSlotRef} className={navCollapsed ? undefined : 'h-[calc(var(--portfolio-nav-height)+1px)]'}>
-            {!menuDocked && !navCollapsed && (
+            {!navCollapsed && (
               <nav
                 id="portfolio-menu"
                 aria-label="Portfolio menu"
+                inert={menuDocked}
                 className="z-40 box-content flex h-[var(--portfolio-nav-height)] items-center border-t border-border/40 bg-background px-4 shadow-sm sm:px-8 md:px-16"
                 style={{ fontFamily: 'var(--font-lato)' }}
               >

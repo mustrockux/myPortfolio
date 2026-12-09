@@ -78,11 +78,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         </p>
 
         {/* Tags */}
-        <div className={`flex flex-wrap gap-1.5 ${
-          project.title.includes("Comments &") || project.title.includes("Trace Control Plane")
-            ? "mb-8" 
-            : "mb-4"
-        }`}>
+        <div className="mb-4 flex flex-wrap gap-1.5">
           {project.tags.map((tag, tagIndex) => (
             <WorkTag key={tagIndex} label={tag} />
           ))}

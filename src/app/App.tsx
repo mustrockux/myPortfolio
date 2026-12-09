@@ -775,7 +775,7 @@ export default function App() {
         {showHomeHero && (
           <>
             <MyProcess />
-            <AboutSection />
+            <AboutSection onContact={() => setShowContactForm(true)} />
           </>
         )}
       </main>

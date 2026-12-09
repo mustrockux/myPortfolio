@@ -165,11 +165,13 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 }
 
 export function ProjectGrid({ projects }: ProjectGridProps) {
+  // Filtering moves cards without a scroll event, so remount them to re-measure their scroll-linked parallax.
+  const layoutKey = projects.map((project) => project.id).join('-');
   return (
     <div className="relative grid grid-cols-1 gap-x-16 gap-y-16 lg:grid-cols-2 lg:gap-y-20 xl:grid-cols-3 xl:gap-x-12">
       {projects.map((project, index) => (
         <ProjectCard
-          key={project.id}
+          key={`${layoutKey}:${project.id}`}
           project={project}
           index={index}
         />

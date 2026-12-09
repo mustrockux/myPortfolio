@@ -29,7 +29,6 @@ export function AboutSection({ onContact }: { onContact: () => void }) {
               </PortfolioPrimaryLink>
               <PortfolioActionButton variant="secondary" type="button" aria-haspopup="dialog" onClick={onContact}>
                 Contact me
-                <ChevronRight size={16} aria-hidden="true" className="portfolio-action-chevron" />
               </PortfolioActionButton>
             </div>
           </div>

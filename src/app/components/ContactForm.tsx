@@ -95,7 +95,7 @@ export function ContactForm({ isOpen, onClose }: ContactFormProps) {
             id="contact-dialog-title"
             className="portfolio-section-heading"
           >
-            {CONTACT_LABEL.toUpperCase()}
+            {CONTACT_LABEL}
           </h2>
           <p className="mt-2 text-3xl leading-tight text-brand-accent" style={{ fontFamily: '"EB Garamond", Georgia, serif' }}>
             Let's work together

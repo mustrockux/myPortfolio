@@ -3,6 +3,7 @@ import { useCallback, useState, useRef, useEffect, useLayoutEffect, Fragment } f
 import { motion, AnimatePresence, useMotionValue } from 'motion/react';
 import type { MouseEvent as ReactMouseEvent } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import { ProjectGrid } from './components/ProjectGrid';
 import { ProjectDetail } from './components/ProjectDetail';
 import { BlogList, BlogPost, ProcessPage, Resume, WhatShapesMe } from './SecondaryRoutes';
@@ -792,6 +793,9 @@ export default function App() {
 
       {/* Contact Form Modal */}
       <ContactForm isOpen={showContactForm} onClose={() => setShowContactForm(false)} />
+      
+      {/* Vercel Web Analytics */}
+      <Analytics />
     </div>
   );
 }

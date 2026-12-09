@@ -69,7 +69,7 @@ export function ProcessPage() {
       displayTitle
       divider={false}
     >
-      <div className="max-w-3xl space-y-6">
+      <div className="space-y-6">
         <p className="portfolio-body-copy text-foreground">
           I help teams understand the people who use complex technical products. I bring research, systems thinking, and AI-assisted analysis together to make problems clearer and design responsibly.
         </p>

@@ -42,7 +42,7 @@ export const HOME_INTRO =
 export const ABOUT_LABEL = 'About'
 export const ABOUT_PAGE_LABEL = 'About me'
 export const ABOUT_PATH = '/about'
-export const PROCESS_LABEL = 'My Process'
+export const PROCESS_LABEL = 'Process'
 export const PROCESS_PATH = '/process'
 export const CONTACT_LABEL = 'Contact'
 export const IDEAS_LABEL = 'Ideas'
@@ -261,7 +261,7 @@ export function getSeoPage(pathname: string): SeoPage {
     return {
       path: PROCESS_PATH,
       title: `${PROCESS_LABEL} | Roxanne Mustafa`,
-      description: HOME_DESCRIPTION,
+      description: 'How Roxanne Mustafa helps teams understand the people who use complex technical products, bringing research, systems thinking, and AI-assisted analysis together to design responsibly.',
       ogType: 'website',
       jsonLd: [personJsonLd()],
     }

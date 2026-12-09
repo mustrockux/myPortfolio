@@ -1,265 +1,130 @@
-import { motion } from 'motion/react';
-import { useState } from 'react';
 import { DetailSectionHeading, DetailSubheading, PortfolioDetailPage } from './PortfolioDetailPage';
-import { Lightbulb, Pencil, Zap, Search, Settings, Wrench, Users } from 'lucide-react';
+import { PROCESS_LABEL } from '../../seo/config';
+
+const PROCESS_PHASES = [
+  {
+    title: 'Discovery & Research',
+    subtitle: 'Understanding the problem space',
+    description: 'I start by immersing myself in the problem space through user research, competitive analysis, and stakeholder interviews. AI-assisted analysis helps me find sentiment and patterns in large datasets.',
+    practices: [
+      'User interviews & ethnographic research',
+      'Competitive audits & benchmarking',
+      'AI-enhanced data analysis',
+      'Stakeholder alignment workshops',
+      'Journey mapping & pain point identification',
+    ],
+  },
+  {
+    title: 'Ideation & Synthesis',
+    subtitle: 'Collaborative problem-solving',
+    description: 'Through design studios and collaborative workshops, I bring cross-functional teams together to generate and refine ideas. AI helps with rapid prototyping and exploring design variations.',
+    practices: [
+      'Design studios & brainstorming sessions',
+      'AI-generated design explorations',
+      'Collaborative workshopping',
+      'Rapid concept sketching',
+      'Design system integration',
+    ],
+  },
+  {
+    title: 'Design & Prototype',
+    subtitle: 'Crafting the experience',
+    description: 'I create high-fidelity designs and interactive prototypes that bring ideas to life. Modern tools and AI design assistants help keep the work consistent while I explore creative solutions.',
+    practices: [
+      'High-fidelity UI design',
+      'Interactive prototyping',
+      'Design system development',
+      'AI-assisted component generation',
+      'Accessibility & inclusive design',
+    ],
+  },
+  {
+    title: 'Test & Iterate',
+    subtitle: 'Validating with users',
+    description: "Small releases and continuous feedback loops make sure we're building the right thing. AI helps analyze behavior patterns and spot friction before it reaches users.",
+    practices: [
+      'Usability testing & A/B testing',
+      'Early access programs',
+      'AI-powered analytics & insights',
+      'Iterative refinement',
+      'Cross-functional collaboration',
+    ],
+  },
+];
+
+const TOOL_CATEGORIES = [
+  { category: 'Methodologies', tools: ['Design Thinking', 'Product Development', 'User-Centered Design', 'MCP Protocol', 'Data Analysis'] },
+  { category: 'Skills', tools: ['User Research', 'Visual Design', 'Interaction Design', 'Facilitation', 'Prototyping'] },
+  { category: 'People Skills', tools: ['Empathy', 'Communication', 'Collaboration', 'Mentorship', 'Stakeholder Management'] },
+  { category: 'AI Tools', tools: ['LLMs', 'Vibe Design', 'Deep Research & Synthesis', 'Agents & Automation', 'Prompting & Evaluation'] },
+];
 
 export function ProcessPage() {
-  const [activePhase, setActivePhase] = useState<number | null>(null);
-  const [activeToolCategory, setActiveToolCategory] = useState<string | null>(null);
-
-  const processPhases = [
-    {
-      icon: Search,
-      title: 'Discovery & Research',
-      subtitle: 'Understanding the problem space',
-      color: 'hsl(301, 68%, 69%)',
-      description: 'I start by immersing myself in the problem space through user research, competitive analysis, and stakeholder interviews. I leverage AI-powered tools for sentiment analysis and pattern recognition in large datasets.',
-      practices: [
-        'User Interviews & Ethnographic Research',
-        'Competitive Audits & Benchmarking',
-        'AI-Enhanced Data Analysis',
-        'Stakeholder Alignment Workshops',
-        'Journey Mapping & Pain Point Identification'
-      ]
-    },
-    {
-      icon: Lightbulb,
-      title: 'Ideation & Synthesis',
-      subtitle: 'Collaborative problem-solving',
-      color: 'hsl(271, 68%, 69%)',
-      description: 'Through design studios and collaborative workshops, I bring cross-functional teams together to generate and refine ideas. AI assists in rapid prototyping and exploring design variations.',
-      practices: [
-        'Design Studios & Brainstorming Sessions',
-        'AI-Generated Design Explorations',
-        'Collaborative Workshopping',
-        'Rapid Concept Sketching',
-        'Design System Integration'
-      ]
-    },
-    {
-      icon: Pencil,
-      title: 'Design & Prototype',
-      subtitle: 'Crafting the experience',
-      color: 'hsl(241, 68%, 69%)',
-      description: 'I create high-fidelity designs and interactive prototypes that bring ideas to life. Modern tools and AI-powered design assistants help maintain consistency while exploring creative solutions.',
-      practices: [
-        'High-Fidelity UI Design',
-        'Interactive Prototyping',
-        'Design System Development',
-        'AI-Assisted Component Generation',
-        'Accessibility & Inclusive Design'
-      ]
-    },
-    {
-      icon: Zap,
-      title: 'Test & Iterate',
-      subtitle: 'Validating with users',
-      color: 'hsl(211, 68%, 69%)',
-      description: 'Small releases and continuous feedback loops ensure we\'re building the right thing. AI helps analyze user behavior patterns and predict potential friction points before they impact users.',
-      practices: [
-        'Usability Testing & A/B Testing',
-        'Early Access Programs',
-        'AI-Powered Analytics & Insights',
-        'Iterative Refinement',
-        'Cross-functional Collaboration'
-      ]
-    }
-  ];
-
-  const toolCategories = [
-    {
-      category: 'Methodologies',
-      icon: Search,
-      tools: ['Design Thinking', 'Product Development', 'User-Centered Design', 'MCP Protocol', 'Data Analysis']
-    },
-    {
-      category: 'Skills',
-      icon: Settings,
-      tools: ['User Research', 'Visual Design', 'Interaction Design', 'Facilitation', 'Prototyping']
-    },
-    {
-      category: 'People Skills',
-      icon: Users,
-      tools: ['Empathy', 'Communication', 'Collaboration', 'Mentorship', 'Stakeholder Management']
-    },
-    {
-      category: 'AI Tools',
-      icon: Wrench,
-      tools: ['LLMs', 'Vibe Design', 'Deep research & Synthesis', 'Agents & Automation', 'Prompting and Evaluation']
-    }
-  ];
-
   return (
     <PortfolioDetailPage
       id="process"
-      breadcrumb={{ to: '/#process', parent: 'Process', current: 'My Process' }}
-      title="Design with Clarity and Purpose"
+      label={PROCESS_LABEL}
+      labelClassName="portfolio-section-heading"
+      title="Building with Clarity and Purpose"
       displayTitle
       divider={false}
     >
-      <p className="portfolio-body-copy mb-12">
-        My process blends traditional design thinking with cutting-edge AI capabilities, creating a collaborative workflow that's both human-centered and technologically empowered.
-      </p>
+      <div className="max-w-3xl space-y-6">
+        <p className="portfolio-body-copy text-foreground">
+          I help teams understand the people who use complex technical products. I bring research, systems thinking, and AI-assisted analysis together to make problems clearer and design responsibly.
+        </p>
+        <p className="portfolio-body-copy text-foreground">
+          Every feature I design is measured by its impact, its clarity, and its respect for the people using it. Whether I'm working on observability, developer experience, or AI-assisted workflows, my aim is the same: create tools that make difficult work feel supported, intuitive, and meaningful.
+        </p>
+      </div>
 
-      {/* Process Phases - Interactive */}
-      <section className="mb-12" aria-labelledby="process-phases">
-        <DetailSectionHeading divider={false} id="process-phases">Process phases</DetailSectionHeading>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {processPhases.map((phase, index) => {
-            const Icon = phase.icon;
-            const isActive = activePhase === index;
-
-            return (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                whileHover={{ y: -4 }}
-                onClick={() => setActivePhase(isActive ? null : index)}
-                className="group cursor-pointer border-2 border-border/40 rounded-lg p-8 hover:border-brand-accent transition-all duration-300"
-                style={{
-                  backgroundColor: isActive ? 'hsl(301, 68%, 69%, 0.05)' : 'transparent',
-                  borderColor: isActive ? phase.color : undefined
-                }}
-              >
-                <div className="flex items-start gap-6 mb-6">
-                  <div
-                    className="p-4 rounded-full transition-all duration-300"
-                    style={{
-                      backgroundColor: isActive ? phase.color : 'hsl(301, 68%, 69%, 0.1)',
-                      color: isActive ? 'white' : phase.color
-                    }}
-                  >
-                    <Icon size={32} />
-                  </div>
-                  <div className="flex-1">
-                    <DetailSubheading>{phase.title}</DetailSubheading>
-                    <p
-                      className="portfolio-body-copy text-foreground/60"
-                    >
-                      {phase.subtitle}
-                    </p>
-                  </div>
-                </div>
-
-                <motion.div
-                  initial={false}
-                  animate={{
-                    height: isActive ? 'auto' : 0,
-                    opacity: isActive ? 1 : 0
-                  }}
-                  className="overflow-hidden"
-                >
-                  <p
-                    className="portfolio-body-copy mb-6 text-foreground/90"
-                  >
-                    {phase.description}
-                  </p>
-                  <div className="space-y-3">
-                    {phase.practices.map((practice, i) => (
-                      <motion.div
-                        key={i}
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: i * 0.05 }}
-                        className="flex items-center gap-3"
-                      >
-                        <div
-                          className="w-2 h-2 rounded-full"
-                          style={{ backgroundColor: phase.color }}
-                        />
-                        <span
-                          className="portfolio-body-copy"
-                        >
-                          {practice}
-                        </span>
-                      </motion.div>
-                    ))}
-                  </div>
-                </motion.div>
-
-                {!isActive && (
-                  <div
-                    className="mt-6 text-sm text-foreground/60 group-hover:text-brand-accent-readable transition-colors"
-                    style={{ fontFamily: 'var(--font-lato)', fontWeight: 700, letterSpacing: '0.1em' }}
-                  >
-                    CLICK TO LEARN MORE →
-                  </div>
-                )}
-              </motion.div>
-            );
-          })}
-        </div>
+      <section className="mt-16" aria-labelledby="process-phases">
+        <DetailSectionHeading id="process-phases">How I work</DetailSectionHeading>
+        <ol>
+          {PROCESS_PHASES.map((phase, index) => (
+            <li key={phase.title} className="grid gap-4 border-b border-border py-8 last:border-b-0 lg:grid-cols-12 lg:gap-x-12">
+              <div className="lg:col-span-4">
+                <p className="portfolio-h4" aria-hidden="true">{String(index + 1).padStart(2, '0')}</p>
+                <DetailSubheading>{phase.title}</DetailSubheading>
+                <p className="portfolio-body-copy text-foreground/75">{phase.subtitle}</p>
+              </div>
+              <div className="max-w-3xl lg:col-span-8">
+                <p className="portfolio-body-copy text-foreground">{phase.description}</p>
+                <ul className="mt-4 grid gap-x-8 gap-y-1 sm:grid-cols-2">
+                  {phase.practices.map((practice) => (
+                    <li key={practice} className="portfolio-body-copy flex gap-3 text-foreground before:mt-[0.7em] before:size-1.5 before:shrink-0 before:rounded-full before:bg-brand-accent before:content-['']">
+                      {practice}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      {/* AI Integration Callout */}
-      <motion.section
-        aria-labelledby="process-ai"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="border-2 border-brand-accent rounded-lg p-6 sm:p-8 bg-brand-accent/5 mb-12"
-      >
-        <div className="flex flex-col items-start gap-4 sm:flex-row sm:gap-6">
-          <div className="p-4 bg-brand-accent rounded-full">
-            <Zap size={32} className="text-white" />
-          </div>
-          <div>
-            <DetailSectionHeading divider={false} id="process-ai">AI-Augmented Design</DetailSectionHeading>
-            <p
-              className="portfolio-body-copy"
-            >
-              Throughout my process, I leverage AI as a collaborative partner. From research to release, I integrate AI tools to augment—not replace—creative problem-solving, ensuring every decision is backed by both data and human insight. This enhances my ability to work faster, explore deeper, and make more informed decisions. The result is a process that's both deeply human-centered and technologically sophisticated, creating products that truly understand and serve their users.
-            </p>
-          </div>
+      <section className="mt-16 grid gap-4 lg:grid-cols-12 lg:gap-x-12" aria-labelledby="process-ai">
+        <div className="lg:col-span-4">
+          <DetailSectionHeading divider={false} id="process-ai">AI-augmented design</DetailSectionHeading>
         </div>
-      </motion.section>
+        <p className="portfolio-body-copy max-w-3xl text-foreground lg:col-span-8">
+          Throughout my process, I treat AI as a collaborative partner. From research to release, I use AI tools to augment creative problem-solving, not replace it, so every decision is backed by both data and human insight. It helps me work faster, explore deeper, and make more informed decisions while keeping the work grounded in the people it serves.
+        </p>
+      </section>
 
-      {/* Tool Belt - Interactive */}
-      <section aria-labelledby="process-tools">
-        <DetailSectionHeading divider={false} id="process-tools">Tool belt</DetailSectionHeading>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {toolCategories.map((category, index) => {
-            const Icon = category.icon;
-            const isActive = activeToolCategory === category.category;
-
-            return (
-              <motion.div
-                key={category.category}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                whileHover={{ y: -4, borderColor: 'hsl(301, 68%, 69%)' }}
-                onClick={() => setActiveToolCategory(isActive ? null : category.category)}
-                className="border-2 border-border/40 rounded-lg p-6 cursor-pointer transition-all duration-300"
-                style={{
-                  backgroundColor: isActive ? 'hsl(301, 68%, 69%, 0.05)' : 'transparent'
-                }}
-              >
-                <div className="flex items-center gap-4 mb-4">
-                  <Icon
-                    size={24}
-                    className="text-[hsl(301,68%,69%)]"
-                  />
-                  <DetailSubheading>{category.category}</DetailSubheading>
-                </div>
-                <div className="space-y-2">
-                  {category.tools.map((tool, i) => (
-                    <div
-                      key={i}
-                      className="text-sm px-3 py-2 bg-[hsl(301,68%,69%,0.1)] rounded"
-                      style={{ fontFamily: 'var(--font-lato)', fontWeight: 600 }}
-                    >
-                      {tool}
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-            );
-          })}
+      <section className="mt-16" aria-labelledby="process-tools">
+        <DetailSectionHeading id="process-tools">Tool belt</DetailSectionHeading>
+        <div className="grid gap-8 pt-3 sm:grid-cols-2 lg:grid-cols-4">
+          {TOOL_CATEGORIES.map(({ category, tools }) => (
+            <div key={category}>
+              <DetailSubheading>{category}</DetailSubheading>
+              <ul className="mt-2 space-y-1">
+                {tools.map((tool) => (
+                  <li key={tool} className="portfolio-body-copy text-foreground">{tool}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </section>
     </PortfolioDetailPage>

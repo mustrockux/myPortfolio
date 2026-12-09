@@ -65,10 +65,10 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
     >
       <Link
         to={workPath(project)}
-        className="cursor-pointer block text-inherit no-underline"
+        className="cursor-pointer flex h-full flex-col text-inherit no-underline"
       >
       {/* Project Info - Minimal */}
-      <div className="mb-1">
+      <div className="mb-1 flex flex-1 flex-col">
         <h3 className="portfolio-display-heading portfolio-display-heading--ink">
           {project.title}
         </h3>
@@ -89,7 +89,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         </div>
 
         {/* Divider Line */}
-        <div className="h-[1px] bg-border mb-4"></div>
+        <div className="mt-auto h-[1px] bg-border mb-4"></div>
       </div>
 
       {/* Image Container - Photography Focused with Parallax */}
@@ -166,7 +166,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
 export function ProjectGrid({ projects }: ProjectGridProps) {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-16 lg:gap-y-20 relative">
+    <div className="relative grid grid-cols-1 gap-x-16 gap-y-16 lg:grid-cols-2 lg:gap-y-20 xl:grid-cols-3 xl:gap-x-12">
       {projects.map((project, index) => (
         <ProjectCard
           key={project.id}

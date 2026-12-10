@@ -85,7 +85,7 @@ export function VoiceRecallGraphic() {
         <path d="M30 42 l-4 -7 m28 7 l4 -7" stroke={primary} strokeOpacity=".7" strokeWidth="1.75" />
         <circle cx="26" cy="35" r="2" fill={secondary} /><circle cx="58" cy="35" r="2" fill={secondary} />
       </motion.g>
-      <path d="M72 38 h30 a6 6 0 0 1 6 6 v18 a6 6 0 0 1 -6 6 h-20 l-8 7 v-7 a6 6 0 0 1 -6 -6 v-18 a6 6 0 0 1 6 -6z" fill="#181422" stroke={secondary} strokeOpacity=".7" strokeWidth="1.5" />
+      <path d="M74 38 h28 a6 6 0 0 1 6 6 v18 a6 6 0 0 1 -6 6 h-20 l-8 7 v-7 a6 6 0 0 1 -6 -6 v-18 a6 6 0 0 1 6 -6z" fill="#181422" stroke={secondary} strokeOpacity=".7" strokeWidth="1.5" />
       {[0, 1, 2, 3, 4].map((index) => (
         <motion.rect
           key={index}

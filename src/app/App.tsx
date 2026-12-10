@@ -5,7 +5,7 @@ import type { MouseEvent as ReactMouseEvent } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { ProjectGrid } from './components/ProjectGrid';
 import { ProjectDetail } from './components/ProjectDetail';
-import { BlogList, BlogPost, ProcessPage, Resume, WhatShapesMe } from './SecondaryRoutes';
+import { BlogList, BlogPost, ExperimentsPage, ProcessPage, Resume, WhatShapesMe } from './SecondaryRoutes';
 import { ComingSoon } from './components/ComingSoon';
 import { SocialLinks } from './components/SocialLinks';
 import { AboutSection } from './components/AboutSection';
@@ -20,6 +20,8 @@ import {
   PROCESS_PATH,
   IDEAS_LABEL,
   IDEAS_PATH,
+  EXPERIMENTS_LABEL,
+  EXPERIMENTS_PATH,
   HOME_FOCUS_AREAS,
   HOME_H1,
   getSeoPage,
@@ -27,6 +29,7 @@ import {
   workPath,
 } from '../seo/config';
 import ideasIcon from '../assets/ideas-hero-icon.svg';
+import experimentsIcon from '../assets/experiments-hero-icon.svg';
 import faviconMark from '../imports/image.png';
 import balanceIcon from 'figma:asset/92bce02428686bcce9c41d88339ae8a5646ebba0.png';
 import penIcon from "figma:asset/6cd455197da7d4377698c1048f1f62600c81c809.png";
@@ -34,18 +37,41 @@ import processIcon from "figma:asset/69f971fcb27c459905b38880b1dd3f5e80470fc3.pn
 import silhouetteIcon from "figma:asset/536f24100731a9befdf4d6309a65b02ad3e752a4.png";
 import resumeIcon from "figma:asset/9db0df807aed7acc3ac181bebee92c4292e50e26.png";
 
-const MENU_ITEMS = [
+type MenuItem = { id: string; label: string; href: string; icon: string; badge?: string };
+
+const MENU_ITEMS: readonly MenuItem[] = [
   { id: 'work', label: 'Work', href: '/#work', icon: penIcon },
   { id: 'process', label: PROCESS_LABEL, href: PROCESS_PATH, icon: processIcon },
   { id: 'about', label: ABOUT_LABEL, href: '/#about', icon: silhouetteIcon },
   { id: 'resume', label: 'Résumé', href: '/resume', icon: resumeIcon },
+  { id: 'experiments', label: EXPERIMENTS_LABEL, href: EXPERIMENTS_PATH, icon: experimentsIcon, badge: 'coming soon' },
   { id: 'ideas', label: IDEAS_LABEL, href: IDEAS_PATH, icon: ideasIcon },
-] as const;
+];
 
 const LANDING_SECTIONS = ['work', 'about'] as const;
 type LandingSection = typeof LANDING_SECTIONS[number];
 
 const navIcons: Record<string, string> = Object.fromEntries(MENU_ITEMS.map(({ id, icon }) => [id, icon]));
+
+function MenuLabel({ label, badge, compact = false }: Pick<MenuItem, 'label' | 'badge'> & { compact?: boolean }) {
+  if (!badge) return label;
+  if (!compact) {
+    return (
+      <>
+        {label}
+        <span className="ml-1.5 text-[0.72em] font-bold tracking-[0.06em] text-foreground/65">({badge})</span>
+      </>
+    );
+  }
+  // The header row is width-limited, so the badge shrinks to a superscript there.
+  return (
+    <>
+      {label}
+      <sup aria-hidden="true" className="ml-1 align-super text-[9px] leading-none tracking-[0.08em] text-brand-accent-readable">Soon</sup>
+      <span className="sr-only"> ({badge})</span>
+    </>
+  );
+}
 
 const MENU_LINK_METRICS = 'whitespace-nowrap text-sm font-black uppercase tracking-[0.1em]';
 
@@ -60,7 +86,7 @@ function PortfolioMenuLinks({
 }) {
   return (
     <>
-      {MENU_ITEMS.map(({ id, label, href }) => (
+      {MENU_ITEMS.map(({ id, label, href, badge }) => (
         <a
           key={id}
           href={href}
@@ -73,7 +99,7 @@ function PortfolioMenuLinks({
           onFocus={() => onHover(id)}
           onBlur={() => onHover(null)}
         >
-          {label}
+          <MenuLabel label={label} badge={badge} compact />
           <span aria-hidden="true" className="absolute bottom-0 left-0 h-px w-0 bg-brand-accent-readable transition-all duration-100 group-hover:w-full" />
         </a>
       ))}
@@ -117,8 +143,9 @@ export default function App() {
   const selectedPost = blogPosts.find((post) => path === ideasPostPath(post)) ?? null;
   const showResume = path === '/resume';
   const showProcessPage = path === PROCESS_PATH;
+  const showExperiments = path === EXPERIMENTS_PATH;
   const showWhatShapesMe = path === ABOUT_PATH || path === '/about-me';
-  const showDetailPage = showResume || showProcessPage || showWhatShapesMe;
+  const showDetailPage = showResume || showProcessPage || showWhatShapesMe || showExperiments;
   const workSegment = path.startsWith('/work/') ? path.slice('/work/'.length) : '';
   const selectedProject = workSegment
     ? (projects.find((p) => p.slug === workSegment || String(p.id) === workSegment) ?? null)
@@ -151,6 +178,7 @@ export default function App() {
     if (id === 'work' && selectedProject) return 'location';
     if (id === 'about' && showWhatShapesMe) return 'location';
     if (id === 'process' && showProcessPage) return 'page';
+    if (id === 'experiments' && showExperiments) return 'page';
     if (showHomeHero && id === activeLandingSection) return 'location';
     return undefined;
   };
@@ -384,10 +412,10 @@ export default function App() {
         <div
           ref={navGroupMeasureRef}
           aria-hidden="true"
-          className={`pointer-events-none invisible absolute top-0 left-0 flex w-max flex-nowrap gap-6 sm:gap-8 md:gap-12 ${MENU_LINK_METRICS}`}
+          className={`pointer-events-none invisible absolute top-0 left-0 flex w-max flex-nowrap gap-6 sm:gap-8 md:gap-9 2xl:gap-12 ${MENU_LINK_METRICS}`}
         >
-          {MENU_ITEMS.map(({ id, label }) => (
-            <span key={id}>{label}</span>
+          {MENU_ITEMS.map(({ id, label, badge }) => (
+            <span key={id}><MenuLabel label={label} badge={badge} compact /></span>
           ))}
         </div>
         <div ref={headerRowRef} className="relative mx-auto flex h-[var(--portfolio-nav-height)] max-w-[1800px] items-center justify-between gap-3 px-4 sm:px-8 md:px-16">
@@ -426,7 +454,7 @@ export default function App() {
                 aria-label="Portfolio menu"
                 inert={showHomeHero && !menuDocked}
                 style={{ y: showHomeHero && !reduceMotion ? headerMenuY : 0 }}
-                className={`${showHomeHero && !menuDocked ? '' : 'pointer-events-auto '}flex shrink-0 items-center gap-6 sm:gap-8 md:gap-12`}
+                className={`${showHomeHero && !menuDocked ? '' : 'pointer-events-auto '}flex shrink-0 items-center gap-6 sm:gap-8 md:gap-9 2xl:gap-12`}
               >
                 <PortfolioMenuLinks menuCurrent={menuCurrent} onActivate={activateMenuLink} onHover={setHoveredNavItem} />
               </motion.nav>
@@ -503,7 +531,7 @@ export default function App() {
               className="absolute bottom-0 right-0 top-[88px] w-[85%] max-w-[400px] border-l border-border/40 bg-background shadow-2xl"
             >
               <nav id="portfolio-menu-mobile" aria-label="Portfolio menu" className="flex h-full flex-col gap-6 overflow-y-auto overscroll-contain p-8" style={{ fontFamily: 'var(--font-lato)' }}>
-                {MENU_ITEMS.map(({ id, label, href }) => (
+                {MENU_ITEMS.map(({ id, label, href, badge }) => (
                   <motion.a
                     key={id}
                     whileHover={{ x: reduceMotion ? 0 : 8, color: 'var(--brand-accent-readable)' }}
@@ -512,7 +540,7 @@ export default function App() {
                     className="portfolio-header-link border-b border-border/30 py-3 text-lg font-black tracking-[0.1em] uppercase"
                     onClick={(event) => activateMenuLink(event, href)}
                   >
-                    {label}
+                    <MenuLabel label={label} badge={badge} />
                   </motion.a>
                 ))}
               </nav>
@@ -695,7 +723,7 @@ export default function App() {
                 className="z-40 box-content flex h-[var(--portfolio-nav-height)] items-center border-t border-border/40 bg-background px-4 shadow-sm sm:px-8 md:px-16"
                 style={{ fontFamily: 'var(--font-lato)' }}
               >
-                <div className="mx-auto flex w-full max-w-[1800px] items-center justify-center gap-6 sm:gap-8 md:gap-12">
+                <div className="mx-auto flex w-full max-w-[1800px] items-center justify-center gap-6 sm:gap-8 md:gap-9 2xl:gap-12">
                   <PortfolioMenuLinks menuCurrent={menuCurrent} onActivate={activateMenuLink} onHover={setHoveredNavItem} />
                 </div>
               </nav>
@@ -707,6 +735,7 @@ export default function App() {
         {showResume && <Resume />}
         {showProcessPage && <ProcessPage />}
         {showWhatShapesMe && <WhatShapesMe />}
+        {showExperiments && <ExperimentsPage onContact={() => setShowContactForm(true)} />}
 
         {/* Mount project routes immediately so the prior grid never lingers during navigation. */}
         {showHomeHero && (

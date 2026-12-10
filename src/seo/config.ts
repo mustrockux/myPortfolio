@@ -46,6 +46,8 @@ export const PROCESS_LABEL = 'Process'
 export const PROCESS_PATH = '/process'
 export const CONTACT_LABEL = 'Contact Me'
 export const IDEAS_LABEL = 'Ideas'
+export const EXPERIMENTS_LABEL = 'Experiments'
+export const EXPERIMENTS_PATH = '/experiments'
 export const IDEAS_PATH = '/ideas'
 
 export function ideasPostPath({ id }: { id: string }): string {
@@ -199,7 +201,7 @@ export function workSlugForId(id: number): string {
 }
 
 export const INDEXABLE_PATHS = [
-  '/', ABOUT_PATH, '/resume', PROCESS_PATH, IDEAS_PATH,
+  '/', ABOUT_PATH, '/resume', PROCESS_PATH, IDEAS_PATH, EXPERIMENTS_PATH,
   ...blogPosts.map(ideasPostPath),
   ...CASE_STUDY_PATHS,
 ] as const
@@ -262,6 +264,16 @@ export function getSeoPage(pathname: string): SeoPage {
       path: PROCESS_PATH,
       title: `${PROCESS_LABEL} | Roxanne Mustafa`,
       description: 'How Roxanne Mustafa helps teams understand the people who use complex technical products, bringing research, systems thinking, and AI-assisted analysis together to design responsibly.',
+      ogType: 'website',
+      jsonLd: [personJsonLd()],
+    }
+  }
+
+  if (path === EXPERIMENTS_PATH) {
+    return {
+      path: EXPERIMENTS_PATH,
+      title: `${EXPERIMENTS_LABEL} | Roxanne Mustafa`,
+      description: 'Coming soon: prototypes and side projects where Roxanne Mustafa explores how AI should behave, how people come to trust it, and what designers bring to the systems behind the screen.',
       ogType: 'website',
       jsonLd: [personJsonLd()],
     }

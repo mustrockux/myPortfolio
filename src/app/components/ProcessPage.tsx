@@ -129,10 +129,16 @@ function ToolBelt() {
   const { tools } = TOOL_CATEGORIES[active];
 
   const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
-    const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
-    if (!step) return;
+    const last = TOOL_CATEGORIES.length - 1;
+    const targets: Record<string, number> = {
+      ArrowRight: active === last ? 0 : active + 1,
+      ArrowLeft: active === 0 ? last : active - 1,
+      Home: 0,
+      End: last,
+    };
+    if (!(event.key in targets)) return;
     event.preventDefault();
-    const next = (active + step + TOOL_CATEGORIES.length) % TOOL_CATEGORIES.length;
+    const next = targets[event.key];
     setActive(next);
     tabRefs.current[next]?.focus();
   };

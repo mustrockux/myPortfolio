@@ -11,7 +11,7 @@ const RADIUS = 192;
 const GRAB_BAND = 44;
 const DRAG_THRESHOLD = 6;
 
-const wrapDegrees = (degrees: number) => ((degrees + 540) % 360) - 180;
+const wrapDegrees = (degrees: number) => ((((degrees + 180) % 360) + 360) % 360) - 180;
 const pad = (value: number) => String(value).padStart(2, '0');
 
 const LABEL_PLACEMENT = [
@@ -150,7 +150,7 @@ export function LoopDial({ dial, items, label, idPrefix, panelId, hint = 'Drag t
           />
         </svg>
 
-        <div role="tablist" aria-label={label} aria-orientation="horizontal" className="absolute inset-0">
+        <div role="tablist" aria-label={label} aria-orientation="horizontal" className="pointer-events-none absolute inset-0">
           {items.map((item, index) => {
             const radians = (index * step * Math.PI) / 180;
             const x = CENTER + RADIUS * Math.sin(radians);
@@ -168,7 +168,7 @@ export function LoopDial({ dial, items, label, idPrefix, panelId, hint = 'Drag t
                 tabIndex={selected ? 0 : -1}
                 onClick={() => dial.select(index)}
                 onKeyDown={onTabKeyDown}
-                className="group absolute flex size-11 touch-none -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent-readable"
+                className="group pointer-events-auto absolute flex size-11 touch-none -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent-readable"
                 style={{ left: `${(x / SIZE) * 100}%`, top: `${(y / SIZE) * 100}%` }}
               >
                 <span

@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { animate, useMotionValue, type MotionValue } from 'motion/react';
 import { usePortfolioReducedMotion } from './usePortfolioReducedMotion';
 
-export const LOOP_DIAL_SPRING = { type: 'spring', stiffness: 170, damping: 21 } as const;
+// Critically damped: an overshoot past a full turn would flash the whole progress arc.
+export const LOOP_DIAL_SPRING = { type: 'spring', stiffness: 170, damping: 27 } as const;
 export const LOOP_DIAL_EASE = [0.22, 1, 0.36, 1] as const;
 
 export type LoopDialItem = { label: string; shortLabel?: string };

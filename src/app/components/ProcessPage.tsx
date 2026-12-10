@@ -211,15 +211,21 @@ export function ProcessPage() {
         <ProcessLoop />
       </section>
 
-      <section className="mt-14 grid gap-12 border-t border-border pt-10 lg:grid-cols-12 lg:gap-x-16">
+      <section className="mt-14 grid gap-12 lg:grid-cols-12 lg:gap-x-16">
         <div className="lg:col-span-5" aria-labelledby="process-ai" role="group">
-          <h2 id="process-ai" className="portfolio-section-heading mb-4">AI-augmented design</h2>
+          <DetailSectionHeading id="process-ai">AI-augmented design</DetailSectionHeading>
           <p className="portfolio-body-copy text-foreground">
             Throughout my process, I treat AI as a collaborative partner. From research to release, I use AI tools to augment creative problem-solving, not replace it, so every decision is backed by both data and human insight. It helps me work faster, explore deeper, and make more informed decisions while keeping the work grounded in the people it serves.
           </p>
         </div>
         <div className="lg:col-span-7" aria-labelledby="process-tools" role="group">
-          <h2 id="process-tools" className="portfolio-section-heading mb-4">Tool belt</h2>
+          <h2
+            id="process-tools"
+            className="mb-3 text-[11px] font-bold uppercase tracking-[0.1em] text-foreground/60"
+            style={{ fontFamily: 'var(--font-lato)' }}
+          >
+            Tool belt
+          </h2>
           <ToolBelt />
         </div>
       </section>

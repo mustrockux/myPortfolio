@@ -1,15 +1,54 @@
 import { motion, useScroll, useTransform } from 'motion/react';
-import { useRef } from 'react';
+import { useRef, type CSSProperties } from 'react';
 import { ABOUT_BIO } from '../../seo/config';
-import conferenceImage from 'figma:asset/d231690d168aace877e3590ec36899953d768ba4.png';
-import audioEngineeringImage from 'figma:asset/0179ede01c91262d3f5550b376a8f81b794d6ec9.png';
-import designWorkshopImage from 'figma:asset/ef0510e639a02617380b3548f142a950929c046c.png';
-import kidsAtPivotalImage from 'figma:asset/e64221f38f3d884005335a99c1bcedc3ecd4607b.png';
-import blackAtPivotalImage from 'figma:asset/1a3283812975bd23af5f207fbbf7403ffc4ccf6b.png';
-import lunaImage from 'figma:asset/02cd229a66b5954de261d79b9af7f820e8815149.png';
-import photographyImage from 'figma:asset/b71724627bb5524a0a7b7c276879db6974227be3.png';
+import conferenceSmall from '../../assets/about/conference-700.webp';
+import conferenceLarge from '../../assets/about/conference-1400.webp';
+import audioEngineeringSmall from '../../assets/about/audio-engineering-700.webp';
+import audioEngineeringLarge from '../../assets/about/audio-engineering-1400.webp';
+import designWorkshopSmall from '../../assets/about/design-workshop-700.webp';
+import designWorkshopLarge from '../../assets/about/design-workshop-1400.webp';
+import kidsAtPivotalSmall from '../../assets/about/kids-at-pivotal-700.webp';
+import kidsAtPivotalLarge from '../../assets/about/kids-at-pivotal-1400.webp';
+import blackAtPivotalSmall from '../../assets/about/black-at-pivotal-700.webp';
+import blackAtPivotalLarge from '../../assets/about/black-at-pivotal-1400.webp';
+import lunaSmall from '../../assets/about/luna-700.webp';
+import lunaLarge from '../../assets/about/luna-1400.webp';
+import photographySmall from '../../assets/about/photography-site-700.webp';
+import photographyLarge from '../../assets/about/photography-site-1400.webp';
 import { MusicPlayer } from './MusicPlayer';
 import { DetailSubheading, PortfolioDetailPage } from './PortfolioDetailPage';
+
+type AboutPhotoSource = { small: string; large: string; width: number; height: number };
+
+const photo = (small: string, large: string, width: number, height: number): AboutPhotoSource => ({ small, large, width, height });
+
+const PHOTOS = {
+  audioEngineering: photo(audioEngineeringSmall, audioEngineeringLarge, 1400, 788),
+  designWorkshop: photo(designWorkshopSmall, designWorkshopLarge, 1400, 788),
+  photography: photo(photographySmall, photographyLarge, 1400, 788),
+  kidsAtPivotal: photo(kidsAtPivotalSmall, kidsAtPivotalLarge, 1400, 934),
+  blackAtPivotal: photo(blackAtPivotalSmall, blackAtPivotalLarge, 1400, 786),
+  conference: photo(conferenceSmall, conferenceLarge, 1400, 788),
+  luna: photo(lunaSmall, lunaLarge, 1400, 1866),
+};
+
+function AboutPhoto({ source, alt, eager = false, style }: { source: AboutPhotoSource; alt: string; eager?: boolean; style?: CSSProperties }) {
+  return (
+    <img
+      src={source.large}
+      srcSet={`${source.small} 700w, ${source.large} 1400w`}
+      sizes="(max-width: 704px) calc(100vw - 2rem), 42rem"
+      width={source.width}
+      height={source.height}
+      alt={alt}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      fetchPriority={eager ? 'high' : undefined}
+      className="h-auto w-full object-cover"
+      style={{ aspectRatio: `${source.width} / ${source.height}`, ...style }}
+    />
+  );
+}
 
 export function WhatShapesMe() {
 
@@ -87,15 +126,7 @@ export function WhatShapesMe() {
                 style={{ y: y1 }}
                 className="w-full h-full"
               >
-                <img
-                  src={audioEngineeringImage}
-                  alt="Audio engineering"
-                  className="w-full h-full object-cover"
-                  style={{
-                    aspectRatio: '16/9',
-                    imageRendering: 'crisp-edges',
-                  }}
-                />
+                <AboutPhoto source={PHOTOS.audioEngineering} alt="Audio engineering" eager />
               </motion.div>
             </div>
 
@@ -123,15 +154,7 @@ export function WhatShapesMe() {
                 style={{ y: y2 }}
                 className="w-full h-full"
               >
-                <img
-                  src={designWorkshopImage}
-                  alt="Design workshop and collaboration"
-                  className="w-full h-full object-cover"
-                  style={{
-                    aspectRatio: '16/9',
-                    imageRendering: 'crisp-edges',
-                  }}
-                />
+                <AboutPhoto source={PHOTOS.designWorkshop} alt="Design workshop and collaboration" />
               </motion.div>
             </div>
 
@@ -159,15 +182,7 @@ export function WhatShapesMe() {
                 style={{ y: y3 }}
                 className="w-full h-full"
               >
-                <img
-                  src={photographyImage}
-                  alt="Nature photography workshop website"
-                  className="w-full h-full object-cover"
-                  style={{
-                    aspectRatio: '16/9',
-                    imageRendering: 'crisp-edges',
-                  }}
-                />
+                <AboutPhoto source={PHOTOS.photography} alt="Nature photography workshop website" />
               </motion.div>
             </div>
 
@@ -195,15 +210,7 @@ export function WhatShapesMe() {
                 style={{ y: y4 }}
                 className="w-full h-full"
               >
-                <img
-                  src={kidsAtPivotalImage}
-                  alt="Bringing my kids to work at Pivotal"
-                  className="w-full h-full object-cover"
-                  style={{
-                    aspectRatio: '3/2',
-                    imageRendering: 'crisp-edges',
-                  }}
-                />
+                <AboutPhoto source={PHOTOS.kidsAtPivotal} alt="Bringing my kids to work at Pivotal" />
               </motion.div>
             </div>
 
@@ -226,15 +233,7 @@ export function WhatShapesMe() {
                 style={{ y: y5 }}
                 className="w-full h-full"
               >
-                <img
-                  src={blackAtPivotalImage}
-                  alt="Black at Pivotal community"
-                  className="w-full h-full object-cover"
-                  style={{
-                    aspectRatio: '16/9',
-                    imageRendering: 'crisp-edges',
-                  }}
-                />
+                <AboutPhoto source={PHOTOS.blackAtPivotal} alt="Black at Pivotal community" />
               </motion.div>
             </div>
 
@@ -257,16 +256,7 @@ export function WhatShapesMe() {
                 style={{ y: y6 }}
                 className="w-full h-full"
               >
-                <img
-                  src={conferenceImage}
-                  alt="Write Speak Code Conference"
-                  className="w-full h-full object-cover"
-                  style={{
-                    aspectRatio: '16/9',
-                    filter: 'grayscale(0.3)',
-                    imageRendering: 'crisp-edges',
-                  }}
-                />
+                <AboutPhoto source={PHOTOS.conference} alt="Write Speak Code Conference" style={{ filter: 'grayscale(0.3)' }} />
               </motion.div>
             </div>
           </section>
@@ -281,15 +271,7 @@ export function WhatShapesMe() {
                 style={{ y: y7 }}
                 className="w-full h-full"
               >
-                <img
-                  src={lunaImage}
-                  alt="Luna, our husky mix"
-                  className="w-full h-full object-cover"
-                  style={{
-                    aspectRatio: '3/4',
-                    imageRendering: 'crisp-edges',
-                  }}
-                />
+                <AboutPhoto source={PHOTOS.luna} alt="Luna, our husky mix" />
               </motion.div>
             </div>
 

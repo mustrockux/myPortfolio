@@ -24,6 +24,8 @@ import {
   HOME_H1,
   getSeoPage,
   ideasPostPath,
+  canonicalWorkSegment,
+  LEGACY_IDEAS_IDS,
   workPath,
 } from '../seo/config';
 import ideasIcon from '../assets/ideas-hero-icon.svg';
@@ -114,14 +116,15 @@ export default function App() {
   // Derive page state from URL
   const path = location.pathname;
   const showIdeas = path === IDEAS_PATH;
-  const selectedPost = blogPosts.find((post) => path === ideasPostPath(post)) ?? null;
+  const legacyPostId = path.startsWith(`${IDEAS_PATH}/`) ? LEGACY_IDEAS_IDS[path.slice(IDEAS_PATH.length + 1)] : undefined;
+  const selectedPost = blogPosts.find((post) => path === ideasPostPath(post) || post.id === legacyPostId) ?? null;
   const showResume = path === '/resume';
   const showProcessPage = path === PROCESS_PATH;
   const showWhatShapesMe = path === ABOUT_PATH || path === '/about-me';
   const showDetailPage = showResume || showProcessPage || showWhatShapesMe;
   const workSegment = path.startsWith('/work/') ? path.slice('/work/'.length) : '';
   const selectedProject = workSegment
-    ? (projects.find((p) => p.slug === workSegment || String(p.id) === workSegment) ?? null)
+    ? (projects.find((p) => p.slug === canonicalWorkSegment(workSegment) || String(p.id) === workSegment) ?? null)
     : null;
   const projectIndex = selectedProject ? projects.indexOf(selectedProject) : -1;
   const previousProject = projectIndex > 0 ? projects[projectIndex - 1] : null;
@@ -137,12 +140,11 @@ export default function App() {
       navigate(ABOUT_PATH, { replace: true });
       return;
     }
-    if (!workSegment || !selectedProject) return;
-    const canonical = workPath(selectedProject);
-    if (canonical !== path) {
+    const canonical = selectedPost ? ideasPostPath(selectedPost) : selectedProject ? workPath(selectedProject) : null;
+    if (canonical && canonical !== path) {
       navigate(canonical, { replace: true });
     }
-  }, [path, workSegment, selectedProject, navigate]);
+  }, [path, selectedPost, selectedProject, navigate]);
 
   const menuCurrent = (id: string) => {
     if (id === 'resume' && showResume) return 'page';

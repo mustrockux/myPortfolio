@@ -52,6 +52,12 @@ export function ideasPostPath({ id }: { id: string }): string {
   return `${IDEAS_PATH}/${id}`
 }
 
+/** Earlier Ideas URLs, kept so old links redirect. Mirror new entries in vercel.json. */
+export const LEGACY_IDEAS_IDS: Record<string, string> = {
+  'designers-should-look-at-ai-evals': 'i-built-my-own-ai-evals-course',
+  'thinking-beyond-screens': 'designers-have-to-think-beyond-screens',
+}
+
 export const ABOUT_TITLE = `${ABOUT_PAGE_LABEL} | Roxanne Mustafa`
 
 export const ABOUT_DESCRIPTION = IDENTITY_DESCRIPTION
@@ -106,70 +112,70 @@ export const WORK_PAGES = [
   WORK_PREVIEWS.baton,
   {
     id: 1,
-    slug: 'onboarding',
+    slug: 'developer-onboarding',
     title: 'Developer Onboarding',
     description:
       'Designed a comprehensive onboarding experience that guides new developers through the Chronosphere platform. Created interactive tutorials, contextual help, and progressive disclosure patterns that reduce time-to-value and increase product adoption across engineering teams.',
   },
   {
     id: 2,
-    slug: 'alerts',
+    slug: 'alert-deciphering',
     title: 'Alert Deciphering',
     description:
       'Designed an intelligent alert management system that helps teams quickly understand and respond to critical system issues. The interface prioritizes clarity and actionability in high-pressure situations.',
   },
   {
     id: 3,
-    slug: 'comments',
+    slug: 'comments-and-collaboration',
     title: 'Comments & Collaboration',
     description:
       'Created an intuitive commenting and collaboration interface that enables teams to discuss metrics, traces, and alerts in context. Designed threaded conversations and @mentions to facilitate asynchronous team communication and decision-making around observability data.',
   },
   {
     id: 4,
-    slug: 'control-plane',
+    slug: 'trace-control-plane',
     title: 'Trace Control Plane',
     description:
       'Led the design of a sophisticated control plane for managing distributed tracing at scale. Created intuitive controls for sampling strategies, data retention policies, and trace routing that empower platform teams to optimize observability costs while maintaining critical visibility.',
   },
   {
     id: 5,
-    slug: 'ddx',
+    slug: 'differential-diagnosis',
     title: 'Differential Diagnosis (DDx)',
     description:
       'Led the design of an advanced differential diagnosis tool that empowers SREs to compare system states and pinpoint root causes. Established a cohesive design system for data-dense interfaces while maintaining clarity and usability.',
   },
   {
     id: 6,
-    slug: 'tracing',
+    slug: 'distributed-tracing',
     title: 'Distributed Tracing',
     description:
       'Designed an intuitive distributed tracing interface that helps engineers quickly identify performance bottlenecks across microservices. Created a visual language that transforms complex trace data into actionable insights, reducing mean time to resolution by 60%.',
   },
   {
     id: 7,
-    slug: 'insights',
+    slug: 'data-and-insights',
     title: 'Data & Insights',
     description:
       "As a Design Lead, I helped lead the creation of a comprehensive data visualization and analytics platform that empowers experimentation engineers, data scientists and machine learning engineers to understand their audience. I also managed product designers to work with cross-functional teams that deliver internal tools that drive strategic insights for Spotify's Engineering Community that serves millions of creators and listeners worldwide.",
   },
   {
     id: 8,
-    slug: 'tanzu',
+    slug: 'tanzu-app-transformer',
     title: 'Tanzu App Transformer',
     description:
       'As Product Design Lead, designed an innovative platform that helps enterprises modernize legacy applications for cloud-native environments. Translated complex technical workflows into intuitive experiences that accelerate digital transformation initiatives.',
   },
   {
     id: 9,
-    slug: 'tracker',
+    slug: 'tracker-redesign',
     title: 'Tracker Redesign',
     description:
       'Served as Product Design Lead and Manager for a complete platform redesign. Modernized the agile project management experience while maintaining the speed and efficiency that teams depend on. Led design strategy, user research, and execution across web and mobile.',
   },
   {
     id: 10,
-    slug: 'rioja',
+    slug: 'project-rioja',
     title: 'Project Rioja',
     description:
       'Led product design for a sophisticated investment management platform serving institutional clients. Created elegant interfaces for complex financial instruments while ensuring regulatory compliance and building trust through thoughtful design decisions.',
@@ -184,9 +190,28 @@ export function workPath(project: { slug: string }): string {
   return `/work/${project.slug}`
 }
 
+/** Earlier case study slugs, kept so old links redirect. Mirror new entries in vercel.json. */
+export const LEGACY_WORK_SLUGS: Record<string, string> = {
+  'onboarding': 'developer-onboarding',
+  'alerts': 'alert-deciphering',
+  'comments': 'comments-and-collaboration',
+  'control-plane': 'trace-control-plane',
+  'ddx': 'differential-diagnosis',
+  'tracing': 'distributed-tracing',
+  'insights': 'data-and-insights',
+  'tanzu': 'tanzu-app-transformer',
+  'tracker': 'tracker-redesign',
+  'rioja': 'project-rioja',
+}
+
+export function canonicalWorkSegment(segment: string): string {
+  return LEGACY_WORK_SLUGS[segment] ?? segment
+}
+
 export function findWorkPage(segment: string) {
+  const slug = canonicalWorkSegment(segment)
   return WORK_PAGES.find(
-    (project) => project.slug === segment || String(project.id) === segment,
+    (project) => project.slug === slug || String(project.id) === slug,
   )
 }
 

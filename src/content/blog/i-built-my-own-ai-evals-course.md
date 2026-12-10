@@ -1,5 +1,5 @@
 ---
-id: designers-should-look-at-ai-evals
+id: i-built-my-own-ai-evals-course
 title: I Built My Own AI Evals Course to Learn How Evals Work
 subtitle: Why AI evaluation is an exciting place for designers to bring their expertise.
 date: October 2026

@@ -23,7 +23,17 @@
     },
     {
       "source": "/blog/designers-stop-thinking-in-screens",
-      "destination": "/ideas/thinking-beyond-screens",
+      "destination": "/ideas/designers-have-to-think-beyond-screens",
+      "permanent": true
+    },
+    {
+      "source": "/blog/designers-should-look-at-ai-evals",
+      "destination": "/ideas/i-built-my-own-ai-evals-course",
+      "permanent": true
+    },
+    {
+      "source": "/blog/thinking-beyond-screens",
+      "destination": "/ideas/designers-have-to-think-beyond-screens",
       "permanent": true
     },
     {
@@ -38,52 +48,112 @@
     },
     {
       "source": "/work/1",
-      "destination": "/work/onboarding",
+      "destination": "/work/developer-onboarding",
       "permanent": true
     },
     {
       "source": "/work/2",
-      "destination": "/work/alerts",
+      "destination": "/work/alert-deciphering",
       "permanent": true
     },
     {
       "source": "/work/3",
-      "destination": "/work/comments",
+      "destination": "/work/comments-and-collaboration",
       "permanent": true
     },
     {
       "source": "/work/4",
-      "destination": "/work/control-plane",
+      "destination": "/work/trace-control-plane",
       "permanent": true
     },
     {
       "source": "/work/5",
-      "destination": "/work/ddx",
+      "destination": "/work/differential-diagnosis",
       "permanent": true
     },
     {
       "source": "/work/6",
-      "destination": "/work/tracing",
+      "destination": "/work/distributed-tracing",
       "permanent": true
     },
     {
       "source": "/work/7",
-      "destination": "/work/insights",
+      "destination": "/work/data-and-insights",
       "permanent": true
     },
     {
       "source": "/work/8",
-      "destination": "/work/tanzu",
+      "destination": "/work/tanzu-app-transformer",
       "permanent": true
     },
     {
       "source": "/work/9",
-      "destination": "/work/tracker",
+      "destination": "/work/tracker-redesign",
       "permanent": true
     },
     {
       "source": "/work/10",
-      "destination": "/work/rioja",
+      "destination": "/work/project-rioja",
+      "permanent": true
+    },
+    {
+      "source": "/ideas/designers-should-look-at-ai-evals",
+      "destination": "/ideas/i-built-my-own-ai-evals-course",
+      "permanent": true
+    },
+    {
+      "source": "/ideas/thinking-beyond-screens",
+      "destination": "/ideas/designers-have-to-think-beyond-screens",
+      "permanent": true
+    },
+    {
+      "source": "/work/onboarding",
+      "destination": "/work/developer-onboarding",
+      "permanent": true
+    },
+    {
+      "source": "/work/alerts",
+      "destination": "/work/alert-deciphering",
+      "permanent": true
+    },
+    {
+      "source": "/work/comments",
+      "destination": "/work/comments-and-collaboration",
+      "permanent": true
+    },
+    {
+      "source": "/work/control-plane",
+      "destination": "/work/trace-control-plane",
+      "permanent": true
+    },
+    {
+      "source": "/work/ddx",
+      "destination": "/work/differential-diagnosis",
+      "permanent": true
+    },
+    {
+      "source": "/work/tracing",
+      "destination": "/work/distributed-tracing",
+      "permanent": true
+    },
+    {
+      "source": "/work/insights",
+      "destination": "/work/data-and-insights",
+      "permanent": true
+    },
+    {
+      "source": "/work/tanzu",
+      "destination": "/work/tanzu-app-transformer",
+      "permanent": true
+    },
+    {
+      "source": "/work/tracker",
+      "destination": "/work/tracker-redesign",
+      "permanent": true
+    },
+    {
+      "source": "/work/rioja",
+      "destination": "/work/project-rioja",
       "permanent": true
     }
   ]

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 480">
+  <defs>
+    <linearGradient id="silver" x1="102" y1="51" x2="466" y2="432" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#dedede"/>
+      <stop offset="1" stop-color="#bcbcbc"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#silver)">
+    <path fill-rule="evenodd" d="M226 60h108v26h-14v104l92 168c13 24-4 54-32 54H180c-28 0-45-30-32-54l92-168V86h-14V60Zm40 26v112l-38 70h104l-38-70V86h-28Z"/>
+    <circle cx="246" cy="342" r="16"/>
+    <circle cx="300" cy="312" r="10"/>
+    <circle cx="318" cy="366" r="13"/>
+    <path d="M430 92c5 29 16 38 48 42-31 7-41 19-46 49-6-30-19-41-49-47 29-5 43-16 47-44ZM128 150c4 22 12 29 36 32-23 5-31 14-35 37-4-23-14-31-37-36 22-4 32-12 36-33Z"/>
+  </g>
+</svg>

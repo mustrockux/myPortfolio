@@ -48,6 +48,8 @@ export const CONTACT_LABEL = 'Contact Me'
 export const IDEAS_LABEL = 'Ideas'
 export const EXPERIMENTS_LABEL = 'Experiments'
 export const EXPERIMENTS_PATH = '/experiments'
+export const AGENTIC_EXPERIENCE_LABEL = 'Agentic Experience'
+export const AGENTIC_EXPERIENCE_PATH = `${EXPERIMENTS_PATH}/agentic-experience`
 export const IDEAS_PATH = '/ideas'
 
 export function ideasPostPath({ id }: { id: string }): string {
@@ -201,7 +203,7 @@ export function workSlugForId(id: number): string {
 }
 
 export const INDEXABLE_PATHS = [
-  '/', ABOUT_PATH, '/resume', PROCESS_PATH, IDEAS_PATH, EXPERIMENTS_PATH,
+  '/', ABOUT_PATH, '/resume', PROCESS_PATH, IDEAS_PATH, EXPERIMENTS_PATH, AGENTIC_EXPERIENCE_PATH,
   ...blogPosts.map(ideasPostPath),
   ...CASE_STUDY_PATHS,
 ] as const
@@ -273,7 +275,17 @@ export function getSeoPage(pathname: string): SeoPage {
     return {
       path: EXPERIMENTS_PATH,
       title: `${EXPERIMENTS_LABEL} | Roxanne Mustafa`,
-      description: 'Coming soon: prototypes and side projects where Roxanne Mustafa explores how AI should behave, how people come to trust it, and what designers bring to the systems behind the screen.',
+      description: 'Prototypes, frameworks, and side projects where Roxanne Mustafa explores how AI should behave, how people come to trust it, and what designers bring to the systems behind the screen.',
+      ogType: 'website',
+      jsonLd: [personJsonLd()],
+    }
+  }
+
+  if (path === AGENTIC_EXPERIENCE_PATH) {
+    return {
+      path: AGENTIC_EXPERIENCE_PATH,
+      title: `${AGENTIC_EXPERIENCE_LABEL} | Roxanne Mustafa`,
+      description: 'A four-step framework for deciding when to make a workflow agentic. Repeatable steps, runs at scale, measurable results, then add the agent.',
       ogType: 'website',
       jsonLd: [personJsonLd()],
     }

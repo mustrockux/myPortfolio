@@ -170,19 +170,21 @@ function ToolBelt() {
           );
         })}
       </div>
-      <ul id="process-tool-panel" role="tabpanel" aria-labelledby={`process-tool-tab-${active}`} className="mt-6 flex min-h-[6.5rem] flex-wrap content-start gap-2">
-        {tools.map((tool, index) => (
-          <motion.li
-            key={`${active}-${tool}`}
-            initial={reduceMotion ? false : { opacity: 0, scale: 0.9, y: 6 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={reduceMotion ? { duration: 0 } : { duration: 0.3, delay: index * 0.04, ease: LOOP_DIAL_EASE }}
-            className="portfolio-body-copy rounded-full bg-brand-accent/10 px-4 py-1.5 text-foreground"
-          >
-            {tool}
-          </motion.li>
-        ))}
-      </ul>
+      <div id="process-tool-panel" role="tabpanel" aria-labelledby={`process-tool-tab-${active}`} className="mt-6 min-h-[6.5rem]">
+        <ul className="flex flex-wrap content-start gap-2">
+          {tools.map((tool, index) => (
+            <motion.li
+              key={`${active}-${tool}`}
+              initial={reduceMotion ? false : { opacity: 0, scale: 0.9, y: 6 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={reduceMotion ? { duration: 0 } : { duration: 0.3, delay: index * 0.04, ease: LOOP_DIAL_EASE }}
+              className="portfolio-body-copy rounded-full bg-brand-accent/10 px-4 py-1.5 text-foreground"
+            >
+              {tool}
+            </motion.li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
-import { AnimatePresence, animate, motion, useMotionValue, useTransform } from 'motion/react';
-import { ChevronLeft, ChevronRight, RotateCw } from 'lucide-react';
+import { useRef, useState, type KeyboardEvent } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { LoopDial, LoopDialMessage } from './LoopDial';
+import { LOOP_DIAL_EASE, useLoopDial } from '../hooks/useLoopDial';
 import { DetailSectionHeading, PortfolioDetailPage } from './PortfolioDetailPage';
 import { usePortfolioReducedMotion } from '../hooks/usePortfolioReducedMotion';
 import { PROCESS_LABEL } from '../../seo/config';
@@ -67,246 +69,27 @@ const TOOL_CATEGORIES = [
   { category: 'AI Tools', tools: ['LLMs', 'Vibe Design', 'Deep Research & Synthesis', 'Agents & Automation', 'Prompting & Evaluation'] },
 ];
 
-const PHASES = PROCESS_PHASES.length;
-const STEP = 360 / PHASES;
-// SVG user units; the ring scales with its container.
-const SIZE = 440;
-const CENTER = SIZE / 2;
-const RADIUS = 192;
-const EASE_OUT = [0.22, 1, 0.36, 1] as const;
-
-const phaseOf = (turn: number) => ((turn % PHASES) + PHASES) % PHASES;
-const wrapDegrees = (degrees: number) => ((degrees + 540) % 360) - 180;
-const nodePosition = (index: number) => {
-  const radians = (index * STEP * Math.PI) / 180;
-  return { x: CENTER + RADIUS * Math.sin(radians), y: CENTER - RADIUS * Math.cos(radians) };
-};
-const LABEL_PLACEMENT = [
-  'bottom-full left-1/2 mb-3 -translate-x-1/2 text-center',
-  'left-full top-1/2 ml-3 -translate-y-1/2 text-left',
-  'left-1/2 top-full mt-3 -translate-x-1/2 text-center',
-  'right-full top-1/2 mr-3 -translate-y-1/2 text-right',
-];
+const PHASE_ITEMS = PROCESS_PHASES.map(({ title, short }) => ({ label: title, shortLabel: short }));
 
 function ProcessLoop() {
   const reduceMotion = usePortfolioReducedMotion();
-  const [turn, setTurn] = useState(0);
-  const [loops, setLoops] = useState(0);
-  const [hasInteracted, setHasInteracted] = useState(false);
-  const turnRef = useRef(0);
-  const angle = useMotionValue(0);
-  const arc = useTransform(angle, (degrees) => {
-    const progress = (((degrees % 360) + 360) % 360) / 360;
-    return progress === 0 ? 0.0001 : progress;
-  });
-  const ringRef = useRef<HTMLDivElement>(null);
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const drag = useRef<{ last: number; x: number; y: number; moved: boolean } | null>(null);
-  const active = phaseOf(turn);
+  const dial = useLoopDial(PROCESS_PHASES.length);
+  const { active } = dial;
   const phase = PROCESS_PHASES[active];
-
-  useEffect(() => {
-    if (!loops) return;
-    const timer = window.setTimeout(() => setLoops(0), 2600);
-    return () => window.clearTimeout(timer);
-  }, [loops]);
-
-  const track = (nextTurn: number) => {
-    if (nextTurn === turnRef.current) return;
-    if (Math.floor(nextTurn / PHASES) > Math.floor(turnRef.current / PHASES)) setLoops((count) => count + 1);
-    turnRef.current = nextTurn;
-    setTurn(nextTurn);
-  };
-
-  const goTo = (nextTurn: number, focus = false) => {
-    setHasInteracted(true);
-    track(nextTurn);
-    const target = nextTurn * STEP;
-    if (reduceMotion) angle.set(target);
-    else animate(angle, target, { type: 'spring', stiffness: 170, damping: 21 });
-    if (focus) tabRefs.current[phaseOf(nextTurn)]?.focus();
-  };
-
-  const select = (index: number) => {
-    let delta = (index - active + PHASES) % PHASES;
-    if (delta > PHASES / 2) delta -= PHASES;
-    goTo(turn + delta);
-  };
-
-  const onTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
-    const moves: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
-    if (event.key in moves) {
-      event.preventDefault();
-      goTo(turn + moves[event.key], true);
-    } else if (event.key === 'Home' || event.key === 'End') {
-      event.preventDefault();
-      const target = event.key === 'Home' ? 0 : PHASES - 1;
-      goTo(turn + (target - active), true);
-    }
-  };
-
-  const pointerAngle = (event: ReactPointerEvent) => {
-    const box = ringRef.current!.getBoundingClientRect();
-    const x = event.clientX - (box.left + box.width / 2);
-    const y = event.clientY - (box.top + box.height / 2);
-    return (Math.atan2(x, -y) * 180) / Math.PI;
-  };
-
-  const onRingDown = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (event.button !== 0) return;
-    const box = ringRef.current!.getBoundingClientRect();
-    const scale = box.width / SIZE;
-    const distance = Math.hypot(event.clientX - (box.left + box.width / 2), event.clientY - (box.top + box.height / 2));
-    if (distance < (RADIUS - 44) * scale || distance > (RADIUS + 44) * scale) return;
-    drag.current = { last: pointerAngle(event), x: event.clientX, y: event.clientY, moved: false };
-  };
-
-  const onRingMove = (event: ReactPointerEvent<HTMLDivElement>) => {
-    const current = drag.current;
-    if (!current) return;
-    const pointer = pointerAngle(event);
-    if (!current.moved) {
-      // Below this distance the press stays a click on the phase button.
-      if (Math.hypot(event.clientX - current.x, event.clientY - current.y) < 6) return;
-      current.moved = true;
-      event.currentTarget.setPointerCapture(event.pointerId);
-      setHasInteracted(true);
-      angle.stop();
-      angle.set(angle.get() + wrapDegrees(pointer - angle.get()));
-    } else {
-      angle.set(angle.get() + wrapDegrees(pointer - current.last));
-    }
-    current.last = pointer;
-    track(Math.round(angle.get() / STEP));
-  };
-
-  const onRingUp = () => {
-    const current = drag.current;
-    drag.current = null;
-    if (current?.moved) goTo(Math.round(angle.get() / STEP));
-  };
 
   const panelMotion = reduceMotion
     ? { initial: false as const, animate: { opacity: 1 }, exit: { opacity: 0, transition: { duration: 0 } } }
     : {
       initial: { opacity: 0, y: 10, filter: 'blur(6px)' },
-      animate: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.35, ease: EASE_OUT } },
+      animate: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.35, ease: LOOP_DIAL_EASE } },
       exit: { opacity: 0, y: -8, filter: 'blur(6px)', transition: { duration: 0.18 } },
     };
 
   return (
     <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-x-16">
       <div className="lg:col-span-6">
-        <div className="mx-auto w-full max-w-[36rem] px-[4.25rem] py-12 sm:px-20">
-          <div
-            ref={ringRef}
-            className="relative aspect-square w-full select-none"
-            onPointerDown={onRingDown}
-            onPointerMove={onRingMove}
-            onPointerUp={onRingUp}
-            onPointerCancel={onRingUp}
-          >
-            <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="absolute inset-0 size-full overflow-visible" aria-hidden="true">
-              <circle cx={CENTER} cy={CENTER} r={RADIUS} fill="none" className="stroke-border" strokeWidth={1.5} />
-              <motion.circle
-                cx={CENTER}
-                cy={CENTER}
-                r={RADIUS}
-                fill="none"
-                className="stroke-brand-accent"
-                strokeWidth={3}
-                strokeLinecap="round"
-                transform={`rotate(-90 ${CENTER} ${CENTER})`}
-                style={{ pathLength: arc }}
-              />
-              <motion.g style={{ rotate: angle, transformOrigin: `${CENTER}px ${CENTER}px`, transformBox: 'view-box' }}>
-                <circle cx={CENTER} cy={CENTER - RADIUS} r={22} className="fill-brand-accent" opacity={0.18} />
-                <circle cx={CENTER} cy={CENTER - RADIUS} r={9} className="fill-brand-accent" />
-              </motion.g>
-              <circle
-                cx={CENTER}
-                cy={CENTER}
-                r={RADIUS}
-                fill="none"
-                stroke="transparent"
-                strokeWidth={56}
-                pointerEvents="stroke"
-                className="cursor-grab touch-none active:cursor-grabbing"
-              />
-            </svg>
-
-            <div role="tablist" aria-label="Process phases" aria-orientation="horizontal" className="absolute inset-0">
-              {PROCESS_PHASES.map((item, index) => {
-                const { x, y } = nodePosition(index);
-                const selected = index === active;
-                return (
-                  <button
-                    key={item.title}
-                    ref={(node) => { tabRefs.current[index] = node; }}
-                    type="button"
-                    role="tab"
-                    id={`process-tab-${index}`}
-                    aria-selected={selected}
-                    aria-controls="process-phase-panel"
-                    tabIndex={selected ? 0 : -1}
-                    onClick={() => select(index)}
-                    onKeyDown={onTabKeyDown}
-                    className="group absolute flex size-11 touch-none -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent-readable"
-                    style={{ left: `${(x / SIZE) * 100}%`, top: `${(y / SIZE) * 100}%` }}
-                  >
-                    <span
-                      className={`flex size-9 items-center justify-center rounded-full border text-xs font-black tracking-[0.04em] transition-colors duration-200 ${selected
-                        ? 'border-brand-accent-readable bg-brand-accent-readable text-white'
-                        : 'border-border bg-background text-foreground group-hover:border-brand-accent-readable group-hover:text-brand-accent-readable'}`}
-                      style={{ fontFamily: 'var(--font-lato)' }}
-                    >
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <span
-                      className={`pointer-events-none absolute w-max max-w-[6.5rem] text-[11px] font-bold uppercase leading-snug tracking-[0.1em] transition-colors duration-200 sm:max-w-[7.5rem] ${LABEL_PLACEMENT[index]} ${selected ? 'text-brand-accent-readable' : 'text-foreground/70 group-hover:text-foreground'}`}
-                      style={{ fontFamily: 'var(--font-lato)' }}
-                    >
-                      <span className="sm:hidden">{item.short}</span>
-                      <span className="hidden sm:inline">{item.title}</span>
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="pointer-events-none absolute inset-[24%] flex flex-col items-center justify-center text-center">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.p
-                  key={active}
-                  {...panelMotion}
-                  className="portfolio-display-heading !text-[clamp(3.25rem,9vw,6rem)] !leading-none tabular-nums"
-                >
-                  {String(active + 1).padStart(2, '0')}
-                </motion.p>
-              </AnimatePresence>
-              <p className="portfolio-h4 mt-2">of {String(PHASES).padStart(2, '0')}</p>
-              <p className={`portfolio-h4 mt-3 !text-[11px] transition-opacity duration-300 ${hasInteracted ? 'opacity-0' : 'opacity-100'}`}>
-                Drag the dot
-              </p>
-            </div>
-          </div>
-        </div>
-        <p aria-live="polite" className="flex h-6 items-center justify-center gap-2 text-sm font-bold text-brand-accent-readable" style={{ fontFamily: 'var(--font-lato)' }}>
-          <AnimatePresence>
-            {loops > 0 && (
-              <motion.span
-                key={loops}
-                className="inline-flex items-center gap-2"
-                initial={reduceMotion ? false : { opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, transition: { duration: reduceMotion ? 0 : 0.3 } }}
-              >
-                <RotateCw size={14} aria-hidden="true" />
-                And around again. Iterating is the process.
-              </motion.span>
-            )}
-          </AnimatePresence>
-        </p>
+        <LoopDial dial={dial} items={PHASE_ITEMS} label="Process phases" idPrefix="process" panelId="process-phase-panel" />
+        <LoopDialMessage dial={dial}>And around again. Iterating is the process.</LoopDialMessage>
       </div>
 
       <div id="process-phase-panel" role="tabpanel" aria-labelledby={`process-tab-${active}`} className="lg:col-span-6 lg:min-h-[36rem]">
@@ -325,12 +108,12 @@ function ProcessLoop() {
           </motion.div>
         </AnimatePresence>
         <div className="mt-8 flex items-center gap-6">
-          <button type="button" onClick={() => goTo(turn - 1)} className="portfolio-secondary-action">
+          <button type="button" onClick={dial.previous} className="portfolio-secondary-action">
             <ChevronLeft size={16} aria-hidden="true" />
             Previous
           </button>
-          <button type="button" onClick={() => goTo(turn + 1)} className="portfolio-secondary-action">
-            {active === PHASES - 1 ? 'Start again' : 'Next'}
+          <button type="button" onClick={dial.next} className="portfolio-secondary-action">
+            {active === PROCESS_PHASES.length - 1 ? 'Start again' : 'Next'}
             <ChevronRight size={16} aria-hidden="true" className="portfolio-action-chevron" />
           </button>
         </div>
@@ -387,7 +170,7 @@ function ToolBelt() {
             key={`${active}-${tool}`}
             initial={reduceMotion ? false : { opacity: 0, scale: 0.9, y: 6 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={reduceMotion ? { duration: 0 } : { duration: 0.3, delay: index * 0.04, ease: EASE_OUT }}
+            transition={reduceMotion ? { duration: 0 } : { duration: 0.3, delay: index * 0.04, ease: LOOP_DIAL_EASE }}
             className="portfolio-body-copy rounded-full bg-brand-accent/10 px-4 py-1.5 text-foreground"
           >
             {tool}

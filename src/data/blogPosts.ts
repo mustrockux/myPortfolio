@@ -9,7 +9,7 @@ export interface BlogPostMeta {
 
 export const blogPosts: BlogPostMeta[] = [
   {
-    id: 'designers-should-look-at-ai-evals',
+    id: 'i-built-my-own-ai-evals-course',
     title: 'I Built My Own AI Evals Course to Learn How Evals Work',
     subtitle: 'Why AI evaluation is an exciting place for designers to bring their expertise.',
     date: 'October 2026',
@@ -17,7 +17,7 @@ export const blogPosts: BlogPostMeta[] = [
     tags: ['AI Evals', 'Product Design', 'AI'],
   },
   {
-    id: 'thinking-beyond-screens',
+    id: 'designers-have-to-think-beyond-screens',
     title: 'Designers Have to Think Beyond Screens',
     subtitle: 'And other things I had to learn the hard way.',
     date: 'July 2026',

@@ -24,7 +24,7 @@ export function AboutSection({ onContact }: { onContact: () => void }) {
             </p>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               <PortfolioPrimaryLink to={ABOUT_PATH}>
-                Learn more
+                Learn more<span className="sr-only"> about me</span>
                 <ChevronRight size={16} aria-hidden="true" className="portfolio-action-chevron" />
               </PortfolioPrimaryLink>
               <PortfolioActionButton variant="secondary" type="button" aria-haspopup="dialog" onClick={onContact}>

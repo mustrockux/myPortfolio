@@ -1,7 +1,7 @@
-import ddxImage from 'figma:asset/59a3acf14a3ec77089ad2f0e718ebacc04bfe3f7.png'
-import pimcoImage from 'figma:asset/39dee249425481024c7c65d018b4c9c60f1ab7e3.png'
-import onboardingImage from 'figma:asset/d10532e2ac62cc0c3ec9f6599a0ed8f441f4b480.png'
-import traceControlImage from 'figma:asset/5d9c8fef4356aa5715e4c3f61ba6f6300045ab81.png'
+import ddxImage from '../assets/work/differential-diagnosis.webp'
+import pimcoImage from '../assets/work/pimco.webp'
+import onboardingImage from '../assets/work/developer-onboarding.webp'
+import traceControlImage from '../assets/work/trace-control-plane.webp'
 import { WORK_PREVIEWS, workSlugForId } from '../seo/config'
 
 export type WorkPreviewKind = keyof typeof WORK_PREVIEWS

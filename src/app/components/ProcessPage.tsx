@@ -219,7 +219,13 @@ export function ProcessPage() {
           </p>
         </div>
         <div className="lg:col-span-7" aria-labelledby="process-tools" role="group">
-          <DetailSectionHeading id="process-tools">Tool belt</DetailSectionHeading>
+          <h2
+            id="process-tools"
+            className="mb-3 text-[11px] font-bold uppercase tracking-[0.1em] text-foreground/60"
+            style={{ fontFamily: 'var(--font-lato)' }}
+          >
+            Tool belt
+          </h2>
           <ToolBelt />
         </div>
       </section>

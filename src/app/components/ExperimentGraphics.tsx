@@ -79,7 +79,7 @@ export function VoiceRecallGraphic() {
           d="M36 67h1m10 0h1"
           stroke={primary}
           strokeWidth="4"
-          style={{ transformOrigin: '42px 67px' }}
+          style={{ originX: '42px', originY: '67px', transformBox: 'view-box' }}
           {...loop({ scaleY: [1, 1, 0.15, 1, 1] }, { duration: 3.6, times: [0, 0.46, 0.5, 0.54, 1] })}
         />
         <path d="M30 42 l-4 -7 m28 7 l4 -7" stroke={primary} strokeOpacity=".7" strokeWidth="1.75" />
@@ -95,7 +95,7 @@ export function VoiceRecallGraphic() {
           height="16"
           rx="1.4"
           fill={index % 2 ? secondary : primary}
-          style={{ transformOrigin: `${77.4 + index * 5.5}px 53px` }}
+          style={{ originX: `${77.4 + index * 5.5}px`, originY: '53px', transformBox: 'view-box' }}
           initial={{ scaleY: [0.5, 0.9, 1, 0.7, 0.4][index] }}
           {...loop({ scaleY: [0.3, 1, 0.45, 0.85, 0.3] }, { duration: 1.6, delay: index * 0.14 })}
         />
@@ -126,7 +126,7 @@ export function LoopGraphic() {
         const radians = (degrees * Math.PI) / 180;
         return <circle key={degrees} cx={60 + 34 * Math.sin(radians)} cy={60 - 34 * Math.cos(radians)} r="5" fill="#181422" stroke={secondary} strokeWidth="1.75" />;
       })}
-      <motion.g style={{ transformOrigin: '60px 60px' }} initial={{ rotate: 216 }} {...loop({ rotate: [0, 360] }, { duration: 6, ease: 'linear' })}>
+      <motion.g style={{ originX: '60px', originY: '60px', transformBox: 'view-box' }} initial={{ rotate: 216 }} {...loop({ rotate: [0, 360] }, { duration: 6, ease: 'linear' })}>
         <circle cx="60" cy="26" r="9" fill={primary} opacity=".3" />
         <circle cx="60" cy="26" r="4.5" fill={primary} />
       </motion.g>
@@ -161,7 +161,7 @@ export function PermissionGraphic() {
       <line x1="72" y1="58" x2="72" y2="90" stroke={INK} strokeOpacity=".7" strokeWidth="2.5" />
       <circle cx="72" cy="58" r="3" fill={INK} fillOpacity=".7" />
       <motion.circle cx="22" cy="76" r="7" fill={secondary} initial={{ x: 38 }} {...loop({ x: [0, 38, 38, 74] }, timing)} />
-      <motion.g style={{ transformOrigin: '72px 36px' }} initial={{ scale: 1, opacity: 1 }} {...loop({ scale: [0.4, 0.4, 1, 0.4], opacity: [0, 0, 1, 0] }, timing)}>
+      <motion.g style={{ originX: '72px', originY: '36px', transformBox: 'view-box' }} initial={{ scale: 1, opacity: 1 }} {...loop({ scale: [0.4, 0.4, 1, 0.4], opacity: [0, 0, 1, 0] }, timing)}>
         <circle cx="72" cy="36" r="12" fill="#123834" stroke={primary} strokeWidth="2" />
         <path d="M66.5 36 l4 4 l7 -8" stroke={primary} strokeWidth="2.75" />
       </motion.g>
@@ -176,7 +176,7 @@ export function ConfidenceGraphic() {
     <Tile palette="haystack">
       <path d="M24 78 a36 36 0 0 1 72 0" stroke={secondary} strokeOpacity=".25" strokeWidth="8" />
       <path d="M24 78 a36 36 0 0 1 52.5 -32" stroke={primary} strokeWidth="8" />
-      <motion.g style={{ transformOrigin: '60px 78px' }} initial={{ rotate: 28 }} {...loop({ rotate: [-60, 50, 18, 34, 28, -60] }, { duration: 5, times: [0, 0.25, 0.4, 0.55, 0.85, 1] })}>
+      <motion.g style={{ originX: '60px', originY: '78px', transformBox: 'view-box' }} initial={{ rotate: 28 }} {...loop({ rotate: [-60, 50, 18, 34, 28, -60] }, { duration: 5, times: [0, 0.25, 0.4, 0.55, 0.85, 1] })}>
         <line x1="60" y1="78" x2="60" y2="50" stroke={INK} strokeWidth="3" />
       </motion.g>
       <circle cx="60" cy="78" r="5" fill={INK} />

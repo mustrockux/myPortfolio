@@ -201,7 +201,6 @@ export function LoopDial({ dial, items, label, idPrefix, panelId, hint = 'Drag t
               {pad(active + 1)}
             </motion.p>
           </AnimatePresence>
-          <p className="portfolio-h4 mt-2">of {pad(count)}</p>
           {hint && (
             <p className={`portfolio-h4 mt-3 !text-[11px] transition-opacity duration-300 ${dial.hasInteracted ? 'opacity-0' : 'opacity-100'}`}>
               {hint}

@@ -4,8 +4,9 @@ import { Link } from 'react-router-dom';
 import { LoopDial, LoopDialMessage } from './LoopDial';
 import { LOOP_DIAL_EASE, useLoopDial } from '../hooks/useLoopDial';
 import { DetailSectionHeading, PortfolioDetailPage } from './PortfolioDetailPage';
+import { PortfolioPrimaryLink } from './PortfolioActions';
 import { usePortfolioReducedMotion } from '../hooks/usePortfolioReducedMotion';
-import { EXPERIMENTS_LABEL, EXPERIMENTS_PATH, WHEN_TO_AGENTIC_LABEL } from '../../seo/config';
+import { EXPERIMENTS_LABEL, EXPERIMENTS_PATH, WHEN_TO_AGENTIC_LABEL, WORK_PREVIEWS, workPath } from '../../seo/config';
 
 const STEPS = [
   {
@@ -40,38 +41,6 @@ const STEPS = [
 
 const STEP_ITEMS = STEPS.map(({ title, short }) => ({ label: title, shortLabel: short }));
 
-const EXAMPLES = [
-  {
-    eyebrow: '01 · Rebuild the context',
-    title: 'Triage failed changes',
-    body: 'When a build or test fails, the agent checks the diff, recent merges, and the test’s flake history, then proposes the likely cause with the evidence attached.',
-    notes: [
-      { label: 'Why it qualifies', text: 'Many steps, many times a day, and the cause can be checked against what the engineer finds.' },
-      { label: 'Human role', text: 'The engineer reviews the evidence and decides.' },
-    ],
-    className: 'border-brand-accent-readable/60 bg-brand-accent/10',
-  },
-  {
-    eyebrow: '02 · Propose next steps',
-    title: 'Draft the fix',
-    body: 'For known failure types, the agent drafts a patch and verifies it in a sandbox before anyone sees it.',
-    notes: [
-      { label: 'Why it qualifies', text: 'Failure patterns repeat, and a sandbox run checks the result before a person does.' },
-      { label: 'Human role', text: 'The engineer approves the merge.' },
-    ],
-    className: 'border-transparent bg-foreground/[0.05]',
-  },
-  {
-    eyebrow: '03 · Future?',
-    title: 'Auto-merge and rollback in production',
-    body: 'Mistakes here reach customers and are hard to undo.',
-    notes: [
-      { label: 'Why it doesn’t qualify yet', text: 'The result can’t be safely checked before the agent acts.' },
-      { label: 'When to revisit', text: 'Once triage and drafts pass the evaluation gate.' },
-    ],
-    className: 'border-dashed border-foreground/30',
-  },
-];
 
 function AgenticLoop() {
   const reduceMotion = usePortfolioReducedMotion();
@@ -147,37 +116,11 @@ export function WhenToAgenticPage() {
         <AgenticLoop />
       </section>
 
-      <section className="mt-14" aria-labelledby="agentic-practice">
-        <DetailSectionHeading id="agentic-practice">In practice: a failed build</DetailSectionHeading>
-        <p className="portfolio-body-copy max-w-3xl text-foreground">
-          I walked each step of a code change’s journey, from a failed build to production, through the framework.
-        </p>
-        <ol className="mt-8 grid gap-4 lg:grid-cols-3">
-          {EXAMPLES.map(({ eyebrow, title, body, notes, className }) => (
-            <li key={title} className={`flex flex-col rounded-lg border p-6 ${className}`}>
-              <p className="text-[11px] font-black uppercase tracking-[0.1em] text-brand-accent-readable">{eyebrow}</p>
-              <h3 className="portfolio-detail-subheading mt-3">{title}</h3>
-              <p className="portfolio-body-copy mt-3 text-foreground/80">{body}</p>
-              <dl className="mt-5 space-y-4 border-t border-border pt-5">
-                {notes.map(({ label, text }) => (
-                  <div key={label}>
-                    <dt className="text-[11px] font-black uppercase tracking-[0.1em] text-brand-accent-readable">{label}</dt>
-                    <dd className="portfolio-body-copy mt-1 text-foreground">{text}</dd>
-                  </div>
-                ))}
-              </dl>
-            </li>
-          ))}
-        </ol>
-        <div className="mt-6 flex flex-col gap-3 rounded-lg bg-foreground px-6 py-5 text-background sm:flex-row sm:items-baseline sm:gap-8">
-          <p className="shrink-0 text-[11px] font-black uppercase tracking-[0.1em] text-brand-accent">To agentify or not</p>
-          <p className="portfolio-display-heading !text-xl !leading-snug !text-background">
-            Agentify a step only if it saves real work, repeats often, and its result can be checked.
-          </p>
-        </div>
-      </section>
-
-      <div className="mt-14">
+      <div className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-4">
+        <PortfolioPrimaryLink to={workPath(WORK_PREVIEWS.baton)}>
+          See this in practice: Baton
+          <ChevronRight size={16} aria-hidden="true" className="portfolio-action-chevron" />
+        </PortfolioPrimaryLink>
         <Link to={EXPERIMENTS_PATH} className="portfolio-secondary-action">
           <ChevronLeft size={16} aria-hidden="true" />
           Back to Experiments

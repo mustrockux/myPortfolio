@@ -14,7 +14,6 @@ export type LoopDialController = {
   turn: number;
   active: number;
   loops: number;
-  hasInteracted: boolean;
   angle: MotionValue<number>;
   goTo: (turn: number) => void;
   /** Updates the active item without animating the angle, for direct manipulation. */
@@ -29,7 +28,6 @@ export function useLoopDial(count: number): LoopDialController {
   const reduceMotion = usePortfolioReducedMotion();
   const [turn, setTurn] = useState(0);
   const [loops, setLoops] = useState(0);
-  const [hasInteracted, setHasInteracted] = useState(false);
   const turnRef = useRef(0);
   const angle = useMotionValue(0);
   const step = 360 / count;
@@ -43,7 +41,6 @@ export function useLoopDial(count: number): LoopDialController {
   }, [loops]);
 
   const track = (nextTurn: number) => {
-    setHasInteracted(true);
     if (nextTurn === turnRef.current) return;
     if (Math.floor(nextTurn / count) > Math.floor(turnRef.current / count)) setLoops((value) => value + 1);
     turnRef.current = nextTurn;
@@ -67,7 +64,6 @@ export function useLoopDial(count: number): LoopDialController {
     turn,
     active,
     loops,
-    hasInteracted,
     angle,
     goTo,
     next: () => goTo(turnRef.current + 1),

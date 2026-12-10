@@ -30,10 +30,9 @@ type LoopDialProps = {
   idPrefix: string;
   /** Id of the element that shows the active item. */
   panelId: string;
-  hint?: string;
 };
 
-export function LoopDial({ dial, items, label, idPrefix, panelId, hint = 'Drag the dot' }: LoopDialProps) {
+export function LoopDial({ dial, items, label, idPrefix, panelId }: LoopDialProps) {
   const reduceMotion = usePortfolioReducedMotion();
   const { angle, active, count } = dial;
   const step = 360 / count;
@@ -201,11 +200,6 @@ export function LoopDial({ dial, items, label, idPrefix, panelId, hint = 'Drag t
               {pad(active + 1)}
             </motion.p>
           </AnimatePresence>
-          {hint && (
-            <p className={`portfolio-h4 mt-3 !text-[11px] transition-opacity duration-300 ${dial.hasInteracted ? 'opacity-0' : 'opacity-100'}`}>
-              {hint}
-            </p>
-          )}
         </div>
       </div>
     </div>

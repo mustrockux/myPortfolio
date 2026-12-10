@@ -15,6 +15,16 @@ import { AlertDecipheringVisual } from "./AlertDecipheringVisual";
 import { CommentsAndCollaborationVisual } from "./CommentsAndCollaborationVisual";
 import { useRef } from "react";
 
+// Animated thumbnails share the rounded frame; static images get the chamfered one.
+const ANIMATED_VISUALS = [
+  ["Distributed Tracing", DistributedTracingVisual],
+  ["Developer Onboarding", DeveloperOnboardingVisual],
+  ["Trace Control Plane", TraceControlPlaneVisual],
+  ["Differential Diagnosis", DifferentialDiagnosisVisual],
+  ["Alert Deciphering", AlertDecipheringVisual],
+  ["Comments", CommentsAndCollaborationVisual],
+] as const;
+
 interface ProjectGridProps {
   projects: Project[];
 }
@@ -29,7 +39,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   });
 
   // Subtle parallax effect - images move slower than scroll
-  const y = useTransform(scrollYProgress, [0, 1], [50, -50]);
+  const y = useTransform(scrollYProgress, [0, 1], [20, -20]);
   const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0.6, 1, 1, 0.6]);
 
   const isChronosphereProject = (client: string) => client === "Chronosphere";
@@ -53,6 +63,12 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
     if (title.includes("Trace Control Plane")) return "center"; // Center the control plane image vertically
     return "top";
   };
+
+  const Visual = project.workPreview ? null : ANIMATED_VISUALS.find(([match]) => project.title.includes(match))?.[1];
+  const animatedVisual = project.workPreview
+    ? <WorkPreview kind={project.workPreview} />
+    : Visual ? <div className="flex size-full items-center justify-center"><Visual /></div> : null;
+  const coverImage = animatedVisual || project.workPreview ? null : project.coverImage;
 
   return (
     <motion.div
@@ -88,73 +104,55 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         <div className="mt-auto h-[1px] bg-border mb-4"></div>
       </div>
 
-      {/* Image Container - Photography Focused with Parallax */}
-      <motion.div 
-        className="relative aspect-[16/9] overflow-hidden bg-transparent flex items-center justify-center"
-        whileHover={reduceMotion ? undefined : { scale: 0.98 }}
-        transition={reduceMotion ? { duration: 0 } : { duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      >
+      {!coverImage ? (
         <motion.div
-          style={{ y: reduceMotion || project.workPreview ? 0 : y, opacity: reduceMotion || project.workPreview ? 1 : opacity, position: 'relative' }}
-          className="w-full h-full"
+          className="relative aspect-[16/9] overflow-hidden rounded-lg"
+          whileHover={reduceMotion ? undefined : { scale: 0.98 }}
+          transition={reduceMotion ? { duration: 0 } : { duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
-          {project.workPreview ? (
-            <div className="w-full h-full rounded-lg overflow-hidden">
-              <WorkPreview kind={project.workPreview} />
-            </div>
-          ) : project.title.includes("Distributed Tracing") ? (
-            <div className="w-full h-full flex items-center justify-center bg-transparent rounded-lg overflow-hidden">
-              <DistributedTracingVisual />
-            </div>
-          ) : project.title.includes("Developer Onboarding") ? (
-            <div className="w-full h-full flex items-center justify-center bg-transparent rounded-lg overflow-hidden">
-              <DeveloperOnboardingVisual />
-            </div>
-          ) : project.title.includes("Trace Control Plane") ? (
-            <div className="w-full h-full flex items-center justify-center bg-transparent rounded-lg overflow-hidden">
-              <TraceControlPlaneVisual />
-            </div>
-          ) : project.title.includes("Differential Diagnosis") ? (
-            <div className="w-full h-full flex items-center justify-center bg-transparent rounded-lg overflow-hidden">
-              <DifferentialDiagnosisVisual />
-            </div>
-          ) : project.title.includes("Alert Deciphering") ? (
-            <div className="w-full h-full flex items-center justify-center bg-transparent rounded-lg overflow-hidden">
-              <AlertDecipheringVisual />
-            </div>
-          ) : project.title.includes("Comments") ? (
-            <div className="w-full h-full flex items-center justify-center bg-transparent rounded-lg overflow-hidden">
-              <CommentsAndCollaborationVisual />
-            </div>
-          ) : isChronosphereProject(project.client ?? '') ? (
-            <ChronosphereThumbnail
-              src={project.coverImage}
-              alt={project.title}
-              zoom={getZoomLevel(project.title)}
-              brightness={getBrightness(project.title)}
-              objectPosition={getObjectPosition(project.title)}
-            />
-          ) : (
-            <motion.div
-              className="w-full h-full flex items-center justify-center"
-              whileHover={reduceMotion ? undefined : { scale: 1.02, y: -4 }}
-              transition={reduceMotion ? { duration: 0 } : { duration: 0.4, ease: "easeOut" }}
-            >
-              <ImageWithFallback
-                src={project.coverImage}
-                alt={project.title}
-                className="w-full h-full object-cover"
-                style={{
-                  filter: isDarkMode(project.client ?? '')
-                    ? 'brightness(1.1) contrast(1.15) saturate(1.05)' 
-                    : `brightness(${getBrightness(project.title)}) contrast(1.1) saturate(1.05)`,
-                  imageRendering: 'crisp-edges',
-                }}
-              />
-            </motion.div>
-          )}
+          {animatedVisual}
         </motion.div>
-      </motion.div>
+      ) : (
+        <motion.div
+          className="portfolio-thumbnail-chamfer relative aspect-[16/9] overflow-hidden"
+          whileHover={reduceMotion ? undefined : { scale: 0.98 }}
+          transition={reduceMotion ? { duration: 0 } : { duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {/* Overscanned so the parallax never pulls the photo away from the frame edges. */}
+          <motion.div
+            style={{ y: reduceMotion ? 0 : y, opacity: reduceMotion ? 1 : opacity }}
+            className="absolute inset-x-0 -inset-y-[20px]"
+          >
+            {isChronosphereProject(project.client ?? '') ? (
+              <ChronosphereThumbnail
+                src={coverImage}
+                alt={project.title}
+                zoom={getZoomLevel(project.title)}
+                brightness={getBrightness(project.title)}
+                objectPosition={getObjectPosition(project.title)}
+              />
+            ) : (
+              <motion.div
+                className="w-full h-full flex items-center justify-center"
+                whileHover={reduceMotion ? undefined : { scale: 1.02, y: -4 }}
+                transition={reduceMotion ? { duration: 0 } : { duration: 0.4, ease: "easeOut" }}
+              >
+                <ImageWithFallback
+                  src={coverImage}
+                  alt={project.title}
+                  className="w-full h-full object-cover"
+                  style={{
+                    filter: isDarkMode(project.client ?? '')
+                      ? 'brightness(1.1) contrast(1.15) saturate(1.05)'
+                      : `brightness(${getBrightness(project.title)}) contrast(1.1) saturate(1.05)`,
+                    imageRendering: 'crisp-edges',
+                  }}
+                />
+              </motion.div>
+            )}
+          </motion.div>
+        </motion.div>
+      )}
       </Link>
     </motion.div>
   );

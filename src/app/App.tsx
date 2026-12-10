@@ -31,7 +31,7 @@ import {
 } from '../seo/config';
 import ideasIcon from '../assets/ideas-hero-icon.svg';
 import experimentsIcon from '../assets/experiments-hero-icon.svg';
-import faviconMark from '../imports/image.png';
+import faviconMark from '../assets/header-mark.webp';
 import balanceIcon from 'figma:asset/92bce02428686bcce9c41d88339ae8a5646ebba0.png';
 import penIcon from "figma:asset/6cd455197da7d4377698c1048f1f62600c81c809.png";
 import processIcon from "figma:asset/69f971fcb27c459905b38880b1dd3f5e80470fc3.png";
@@ -590,6 +590,9 @@ export default function App() {
                       <img
                         src={balanceIcon}
                         alt=""
+                        width={1289}
+                        height={348}
+                        fetchPriority="high"
                         className="h-auto w-full object-contain"
                       />
                     </motion.div>
@@ -604,7 +607,7 @@ export default function App() {
                         fontSize: "11.5px",
                         letterSpacing: "0.14em",
                         textTransform: "uppercase",
-                        color: "hsl(0, 0%, 45%)",
+                        color: "var(--muted-foreground)",
                       }}
                     >
                       {HOME_FOCUS_AREAS.map((area, index) => (

@@ -11,7 +11,7 @@ import {
   ShowYourWorkGraphic,
   VoiceRecallGraphic,
 } from './ExperimentGraphics';
-import { EXPERIMENTS_LABEL, IDEAS_PATH, PROCESS_PATH } from '../../seo/config';
+import { EXPERIMENTS_LABEL, IDEAS_PATH, WHEN_TO_AGENTIC_LABEL, WHEN_TO_AGENTIC_PATH } from '../../seo/config';
 
 type Experiment = {
   title: string;
@@ -35,11 +35,11 @@ const EXPERIMENTS: Experiment[] = [
     Graphic: VoiceRecallGraphic,
   },
   {
-    title: 'A process you can play with',
-    question: 'What if a process diagram invited you to touch it?',
-    teaser: 'My Process page turns a long scroll into one loop you can drag around. Each lap ends back at the start, because iterating is the process.',
+    title: WHEN_TO_AGENTIC_LABEL,
+    question: 'Agentic Experience: a framework for when to make a workflow agentic.',
+    teaser: 'Four steps I walk every workflow through. Is it a set of repeatable steps? Can it run at scale? Can you measure the result? Only then, add the agent.',
     Graphic: LoopGraphic,
-    link: { href: PROCESS_PATH, label: 'Try the loop' },
+    link: { href: WHEN_TO_AGENTIC_PATH, label: 'Explore the framework' },
   },
   {
     title: 'Show your work',
@@ -79,13 +79,6 @@ export function ExperimentsPage({ onContact }: { onContact: () => void }) {
           A few have already shipped; most are still on the bench. Here’s a look at what I’m working through.
         </p>
       </div>
-      <p className="portfolio-h4 mt-8 inline-flex items-center gap-2.5 rounded-full border border-border px-4 py-1.5 text-foreground">
-        <span aria-hidden="true" className="relative flex size-2">
-          <span className="absolute inline-flex size-full rounded-full bg-brand-accent opacity-60 motion-safe:animate-ping" />
-          <span className="relative inline-flex size-2 rounded-full bg-brand-accent" />
-        </span>
-        Coming soon
-      </p>
 
       <section className="mt-16" aria-labelledby="experiments-bench">
         <DetailSectionHeading id="experiments-bench">On the bench</DetailSectionHeading>
@@ -102,11 +95,16 @@ export function ExperimentsPage({ onContact }: { onContact: () => void }) {
               <div className="max-w-3xl lg:col-span-8">
                 <p className="portfolio-display-heading portfolio-display-heading--ink !text-2xl !leading-snug">{question}</p>
                 <p className="portfolio-body-copy mt-3 text-foreground">{teaser}</p>
-                {link && (
+                {link ? (
                   <Link to={link.href} className="portfolio-secondary-action mt-4">
                     {link.label}
                     <ChevronRight size={16} aria-hidden="true" className="portfolio-action-chevron" />
                   </Link>
+                ) : (
+                  <p className="portfolio-h4 mt-4 inline-flex items-center gap-2.5 rounded-full border border-border px-4 py-1.5 text-foreground">
+                    <span aria-hidden="true" className="size-2 rounded-full bg-brand-accent" />
+                    Coming soon
+                  </p>
                 )}
               </div>
             </li>

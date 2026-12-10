@@ -29,7 +29,7 @@ const EXPERIMENTS: Experiment[] = [
     Graphic: EvalsGraphic,
   },
   {
-    title: 'Design sprint with Knowunity',
+    title: 'Voice recall',
     question: 'Could saying it out loud help it stick?',
     teaser: 'A quick, playful sprint with the learning app Knowunity, exploring how voice could help students recall what they’ve studied.',
     Graphic: VoiceRecallGraphic,

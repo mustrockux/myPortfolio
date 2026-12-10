@@ -6,7 +6,7 @@ import { LOOP_DIAL_EASE, useLoopDial } from '../hooks/useLoopDial';
 import { DetailSectionHeading, PortfolioDetailPage } from './PortfolioDetailPage';
 import { PortfolioPrimaryLink } from './PortfolioActions';
 import { usePortfolioReducedMotion } from '../hooks/usePortfolioReducedMotion';
-import { EXPERIMENTS_LABEL, EXPERIMENTS_PATH, WHEN_TO_AGENTIC_LABEL, WORK_PREVIEWS, workPath } from '../../seo/config';
+import { EXPERIMENTS_LABEL, EXPERIMENTS_PATH, AGENTIC_EXPERIENCE_LABEL, WORK_PREVIEWS, workPath } from '../../seo/config';
 
 const STEPS = [
   {
@@ -93,18 +93,18 @@ function AgenticLoop() {
   );
 }
 
-export function WhenToAgenticPage() {
+export function AgenticExperiencePage() {
   return (
     <PortfolioDetailPage
-      id="when-to-agentic"
-      breadcrumb={{ to: EXPERIMENTS_PATH, parent: EXPERIMENTS_LABEL, current: WHEN_TO_AGENTIC_LABEL }}
-      title={WHEN_TO_AGENTIC_LABEL}
+      id="agentic-experience"
+      breadcrumb={{ to: EXPERIMENTS_PATH, parent: EXPERIMENTS_LABEL, current: AGENTIC_EXPERIENCE_LABEL }}
+      title={AGENTIC_EXPERIENCE_LABEL}
       displayTitle
       divider={false}
     >
       <div className="space-y-6">
         <p className="portfolio-display-heading portfolio-display-heading--ink !text-2xl !leading-snug">
-          Agentic Experience: a framework for when to make a workflow agentic.
+          A framework for when to make a workflow agentic.
         </p>
         <p className="portfolio-body-copy text-foreground">
           Not every step should be handed to an agent. The best candidates are multi-step, high-volume, and checkable. I test each step of a workflow against three questions to decide what the agent should do, and what it shouldn’t. Only a step that passes all three gets the agent.

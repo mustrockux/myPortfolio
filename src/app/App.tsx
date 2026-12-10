@@ -5,7 +5,7 @@ import type { MouseEvent as ReactMouseEvent } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { ProjectGrid } from './components/ProjectGrid';
 import { ProjectDetail } from './components/ProjectDetail';
-import { BlogList, BlogPost, ExperimentsPage, ProcessPage, Resume, WhatShapesMe, WhenToAgenticPage } from './SecondaryRoutes';
+import { BlogList, BlogPost, ExperimentsPage, ProcessPage, Resume, WhatShapesMe, AgenticExperiencePage } from './SecondaryRoutes';
 import { ComingSoon } from './components/ComingSoon';
 import { SocialLinks } from './components/SocialLinks';
 import { AboutSection } from './components/AboutSection';
@@ -22,7 +22,7 @@ import {
   IDEAS_PATH,
   EXPERIMENTS_LABEL,
   EXPERIMENTS_PATH,
-  WHEN_TO_AGENTIC_PATH,
+  AGENTIC_EXPERIENCE_PATH,
   HOME_FOCUS_AREAS,
   HOME_H1,
   getSeoPage,
@@ -123,9 +123,9 @@ export default function App() {
   const showResume = path === '/resume';
   const showProcessPage = path === PROCESS_PATH;
   const showExperiments = path === EXPERIMENTS_PATH;
-  const showWhenToAgentic = path === WHEN_TO_AGENTIC_PATH;
+  const showAgenticExperience = path === AGENTIC_EXPERIENCE_PATH;
   const showWhatShapesMe = path === ABOUT_PATH || path === '/about-me';
-  const showDetailPage = showResume || showProcessPage || showWhatShapesMe || showExperiments || showWhenToAgentic;
+  const showDetailPage = showResume || showProcessPage || showWhatShapesMe || showExperiments || showAgenticExperience;
   const workSegment = path.startsWith('/work/') ? path.slice('/work/'.length) : '';
   const selectedProject = workSegment
     ? (projects.find((p) => p.slug === workSegment || String(p.id) === workSegment) ?? null)
@@ -159,7 +159,7 @@ export default function App() {
     if (id === 'about' && showWhatShapesMe) return 'location';
     if (id === 'process' && showProcessPage) return 'page';
     if (id === 'experiments' && showExperiments) return 'page';
-    if (id === 'experiments' && showWhenToAgentic) return 'location';
+    if (id === 'experiments' && showAgenticExperience) return 'location';
     if (showHomeHero && id === activeLandingSection) return 'location';
     return undefined;
   };
@@ -717,7 +717,7 @@ export default function App() {
         {showProcessPage && <ProcessPage />}
         {showWhatShapesMe && <WhatShapesMe />}
         {showExperiments && <ExperimentsPage onContact={() => setShowContactForm(true)} />}
-        {showWhenToAgentic && <WhenToAgenticPage />}
+        {showAgenticExperience && <AgenticExperiencePage />}
 
         {/* Mount project routes immediately so the prior grid never lingers during navigation. */}
         {showHomeHero && (

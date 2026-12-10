@@ -11,7 +11,7 @@ import {
   ShowYourWorkGraphic,
   VoiceRecallGraphic,
 } from './ExperimentGraphics';
-import { EXPERIMENTS_LABEL, IDEAS_PATH, WHEN_TO_AGENTIC_LABEL, WHEN_TO_AGENTIC_PATH } from '../../seo/config';
+import { EXPERIMENTS_LABEL, IDEAS_PATH, AGENTIC_EXPERIENCE_LABEL, AGENTIC_EXPERIENCE_PATH } from '../../seo/config';
 
 type Experiment = {
   title: string;
@@ -35,20 +35,20 @@ const EXPERIMENTS: Experiment[] = [
     Graphic: VoiceRecallGraphic,
   },
   {
-    title: WHEN_TO_AGENTIC_LABEL,
-    question: 'Agentic Experience: a framework for when to make a workflow agentic.',
+    title: AGENTIC_EXPERIENCE_LABEL,
+    question: 'A framework for when to make a workflow agentic.',
     teaser: 'Four steps I walk every workflow through. Is it a set of repeatable steps? Can it run at scale? Can you measure the result? Only then, add the agent.',
     Graphic: LoopGraphic,
-    link: { href: WHEN_TO_AGENTIC_PATH, label: 'Explore the framework' },
+    link: { href: AGENTIC_EXPERIENCE_PATH, label: 'Explore the framework' },
   },
   {
-    title: 'Show your work',
+    title: 'Interface as Evidence',
     question: 'How can people see what an AI actually did?',
     teaser: 'Interfaces that reveal which context an assistant used, which tools it reached for, and where to step in and correct it, without reading a log file.',
     Graphic: ShowYourWorkGraphic,
   },
   {
-    title: 'Asking permission well',
+    title: 'Human in the Loop',
     question: 'When should an agent stop and check in?',
     teaser: 'Approval moments that keep people in control of consequential actions without turning every task into a wall of confirmation dialogs.',
     Graphic: PermissionGraphic,

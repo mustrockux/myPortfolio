@@ -48,8 +48,8 @@ export const CONTACT_LABEL = 'Contact Me'
 export const IDEAS_LABEL = 'Ideas'
 export const EXPERIMENTS_LABEL = 'Experiments'
 export const EXPERIMENTS_PATH = '/experiments'
-export const WHEN_TO_AGENTIC_LABEL = 'When to Agentic'
-export const WHEN_TO_AGENTIC_PATH = `${EXPERIMENTS_PATH}/when-to-agentic`
+export const AGENTIC_EXPERIENCE_LABEL = 'Agentic Experience'
+export const AGENTIC_EXPERIENCE_PATH = `${EXPERIMENTS_PATH}/agentic-experience`
 export const IDEAS_PATH = '/ideas'
 
 export function ideasPostPath({ id }: { id: string }): string {
@@ -203,7 +203,7 @@ export function workSlugForId(id: number): string {
 }
 
 export const INDEXABLE_PATHS = [
-  '/', ABOUT_PATH, '/resume', PROCESS_PATH, IDEAS_PATH, EXPERIMENTS_PATH, WHEN_TO_AGENTIC_PATH,
+  '/', ABOUT_PATH, '/resume', PROCESS_PATH, IDEAS_PATH, EXPERIMENTS_PATH, AGENTIC_EXPERIENCE_PATH,
   ...blogPosts.map(ideasPostPath),
   ...CASE_STUDY_PATHS,
 ] as const
@@ -281,11 +281,11 @@ export function getSeoPage(pathname: string): SeoPage {
     }
   }
 
-  if (path === WHEN_TO_AGENTIC_PATH) {
+  if (path === AGENTIC_EXPERIENCE_PATH) {
     return {
-      path: WHEN_TO_AGENTIC_PATH,
-      title: `${WHEN_TO_AGENTIC_LABEL} | Roxanne Mustafa`,
-      description: 'Agentic Experience: a four-step framework for deciding when to make a workflow agentic. Repeatable steps, runs at scale, measurable results, then add the agent.',
+      path: AGENTIC_EXPERIENCE_PATH,
+      title: `${AGENTIC_EXPERIENCE_LABEL} | Roxanne Mustafa`,
+      description: 'A four-step framework for deciding when to make a workflow agentic. Repeatable steps, runs at scale, measurable results, then add the agent.',
       ogType: 'website',
       jsonLd: [personJsonLd()],
     }

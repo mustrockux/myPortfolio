@@ -62,7 +62,7 @@ const EXAMPLES = [
     className: 'border-transparent bg-foreground/[0.05]',
   },
   {
-    eyebrow: '03 · Not yet',
+    eyebrow: '03 · Future?',
     title: 'Auto-merge and rollback in production',
     body: 'Mistakes here reach customers and are hard to undo.',
     notes: [

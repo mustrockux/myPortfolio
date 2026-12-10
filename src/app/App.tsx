@@ -44,8 +44,8 @@ const MENU_ITEMS: readonly MenuItem[] = [
   { id: 'process', label: PROCESS_LABEL, href: PROCESS_PATH, icon: processIcon },
   { id: 'about', label: ABOUT_LABEL, href: '/#about', icon: silhouetteIcon },
   { id: 'resume', label: 'Résumé', href: '/resume', icon: resumeIcon },
-  { id: 'ideas', label: IDEAS_LABEL, href: IDEAS_PATH, icon: ideasIcon },
   { id: 'experiments', label: EXPERIMENTS_LABEL, href: EXPERIMENTS_PATH, icon: experimentsIcon, badge: 'coming soon' },
+  { id: 'ideas', label: IDEAS_LABEL, href: IDEAS_PATH, icon: ideasIcon },
 ];
 
 const LANDING_SECTIONS = ['work', 'about'] as const;

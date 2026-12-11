@@ -17,6 +17,14 @@ export const blogPosts: BlogPostMeta[] = [
     tags: ['AI Evals', 'Product Design', 'AI'],
   },
   {
+    id: 'to-agentify-or-not',
+    title: 'To agentify or Not',
+    subtitle: 'Agentify a step only if it saves real work, repeats often, and its result can be checked.',
+    date: 'September 2026',
+    readTime: '4 min read',
+    tags: ['AI', 'Product Design', 'Workflows'],
+  },
+  {
     id: 'thinking-beyond-screens',
     title: 'Designers Have to Think Beyond Screens',
     subtitle: 'And other things I had to learn the hard way.',
